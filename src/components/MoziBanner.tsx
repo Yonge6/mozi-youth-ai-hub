@@ -116,6 +116,7 @@ export function MoziBanner({ lang }: MoziBannerProps) {
             </div>
           </div>
         </div>
+        <MoziContact lang={lang} />
         <aside id="wodemac" className="wodemac-ad" aria-labelledby="wodemac-ad-title">
           <div className="wodemac-ad-content">
             <div className="wodemac-ad-brand">
@@ -151,7 +152,6 @@ export function MoziBanner({ lang }: MoziBannerProps) {
             />
           </div>
         </aside>
-        <MoziContact lang={lang} />
       </div>
     </section>
   );
