@@ -83,17 +83,17 @@ export function HeroBento({ lang }: HeroBentoProps) {
 
             <p className="mozi-lead-color">
               {lang === 'en'
-                ? 'Learn with Harvard, MIT, Stanford, Google and Code.org. Explore course guides, AI glossaries and lesson plans.'
-                : '精选哈佛、MIT、斯坦福、Google 和 Code.org 课程，附中文导读、中英词汇卡和教案指引。'}
+                ? 'Start with videos and games from Google and Google DeepMind. Explore more courses from Harvard, MIT, Stanford and Code.org.'
+                : '先从 Google 和 Google DeepMind 的视频、游戏入门，再探索哈佛、MIT、斯坦福和 Code.org 的课程。'}
             </p>
 
             <div className="hero-cta-row">
-              <a href="#matcher" className="mozi-btn mozi-btn--dark">
-                <span>{lang === 'en' ? 'Find a course' : '按学段选课'}</span>
+              <a href="#google" className="mozi-btn mozi-btn--dark">
+                <span>{lang === 'en' ? 'Google videos & games' : 'Google 视频与游戏'}</span>
                 <ArrowRight size={16} aria-hidden="true" />
               </a>
-              <a href="#catalog" className="mozi-btn mozi-btn--white">
-                {lang === 'en' ? 'Course library' : '浏览课程库'}
+              <a href="#matcher" className="mozi-btn mozi-btn--white">
+                {lang === 'en' ? 'Find a course' : '按学段选课'}
               </a>
               <a href="#roadmap" className="mozi-btn mozi-btn--white hero-cta-desktop">
                 {lang === 'en' ? 'Learning roadmap' : '分学段学习路线'}

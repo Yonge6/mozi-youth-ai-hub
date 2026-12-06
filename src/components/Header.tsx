@@ -13,6 +13,7 @@ interface HeaderProps {
 }
 
 const NAV_LINKS = [
+  { id: 'google', zh: 'Google 视频与游戏', en: 'Google videos & games' },
   { id: 'matcher', zh: '快速选课', en: 'Quick Pick' },
   { id: 'catalog', zh: '课程库', en: 'Courses' },
   { id: 'videos', zh: '双语视频', en: 'Videos' },

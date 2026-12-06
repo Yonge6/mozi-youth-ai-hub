@@ -288,10 +288,10 @@ export const SITE_STRINGS: SiteStrings = {
     ],
   },
   roadmap: {
-    title: { zh: '分学段学习路线建议', en: 'Age-Based Learning Roadmap' },
+    title: { zh: '从 Google AI 开始的分学段路线', en: 'Start with Google AI by age' },
     desc: {
-      zh: '不知道从哪一个开始？按孩子所在年级循序渐进，点击下方项目名即可打开双语详情',
-      en: 'Not sure where to begin? Follow a step-by-step progression by grade level and click any item to view details.',
+      zh: '小学从小游戏入门，初中用视频和任务理解原理，高中再做模型和编程项目。',
+      en: 'Start with games in primary school, try videos and missions in middle school, then build models and write code in high school.',
     },
   },
   tips: {

@@ -29,6 +29,7 @@ import { VIDEO_LESSONS } from './data/videos';
 import { Header } from './components/Header';
 import { HeroBento } from './components/HeroBento';
 import { CourseMatcher } from './components/CourseMatcher';
+import { GoogleMedia } from './components/GoogleMedia';
 import { CourseCard } from './components/CourseCard';
 import { CourseModal } from './components/CourseModal';
 import { BilingualVideoPlayer } from './components/BilingualVideoPlayer';
@@ -36,14 +37,19 @@ import { LearningPlanDrawer } from './components/LearningPlanDrawer';
 import { MoziBanner } from './components/MoziBanner';
 import { BilingualText } from './components/BilingualText';
 
-/** Curated top-of-catalog order so visitors immediately see the global mix */
+/** Start the catalog with Google's games and hands-on courses. */
 const FEATURED_ORDER = [
+  'ai-quests',
+  'quick-draw',
+  'be-internet-awesome',
+  'teachable-machine',
+  'experience-ai',
+  'ml-crash-course',
+  'ai-literacy-hub',
+  'ai-for-educators',
   'harvard-common-sense',
   'code-org-ai',
-  'ai-quests',
   'mit-day-of-ai',
-  'experience-ai',
-  'teachable-machine',
   'stanford-craft',
   'ml-for-kids',
   'elements-of-ai',
@@ -51,8 +57,8 @@ const FEATURED_ORDER = [
 
 const QUICK_FILTERS = [
   { provider: 'all', coding: 'all', zh: '全部', en: 'All', count: COURSES.length },
-  { provider: 'university', coding: 'all', zh: '名校', en: 'Universities', count: COURSES.filter((c) => c.providerGroup === 'university').length },
   { provider: 'google', coding: 'all', zh: 'Google', en: 'Google', count: COURSES.filter((c) => (c.providerGroup ?? 'google') === 'google').length },
+  { provider: 'university', coding: 'all', zh: '名校', en: 'Universities', count: COURSES.filter((c) => c.providerGroup === 'university').length },
   { provider: 'global-edu', coding: 'all', zh: '教育机构', en: 'Education', count: COURSES.filter((c) => c.providerGroup === 'global-edu').length },
   { provider: 'all', coding: 'coding', zh: 'Python', en: 'Python', count: COURSES.filter((c) => !c.noCodeRequired).length },
 ] as const;
@@ -124,7 +130,7 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    const sectionIds = ['matcher', 'catalog', 'videos', 'roadmap', 'playbook', 'mozi'];
+    const sectionIds = ['matcher', 'catalog', 'google', 'videos', 'roadmap', 'playbook', 'mozi'];
     let frameId = 0;
     const updateScroll = () => {
       frameId = 0;
@@ -243,9 +249,12 @@ export default function App() {
   const orderedCourses = useMemo(() => {
     const rank = new Map(FEATURED_ORDER.map((id, i) => [id, i]));
     return [...COURSES].sort((a, b) => {
-      const ra = rank.has(a.id) ? rank.get(a.id)! : 999;
-      const rb = rank.has(b.id) ? rank.get(b.id)! : 999;
-      return ra - rb;
+      const aIsGoogle = (a.providerGroup ?? 'google') === 'google';
+      const bIsGoogle = (b.providerGroup ?? 'google') === 'google';
+      const byProvider = Number(bIsGoogle) - Number(aIsGoogle);
+      const aRank = rank.get(a.id) ?? FEATURED_ORDER.length;
+      const bRank = rank.get(b.id) ?? FEATURED_ORDER.length;
+      return byProvider || aRank - bRank;
     });
   }, []);
 
@@ -628,6 +637,8 @@ export default function App() {
           </div>
         </section>
 
+        <GoogleMedia lang={lang} />
+
         {/* Bilingual Synced Video Classroom (auto-shown once real videos are published) */}
         {hasPublishedVideos && (
           <BilingualVideoPlayer
@@ -642,9 +653,6 @@ export default function App() {
           <div className="container">
             <div className="section-head">
               <div>
-                <div className="mozi-chip mozi-chip--par">
-                  {lang === 'en' ? 'Step-by-Step Progression' : '循序渐进 · 一关一关往上打'}
-                </div>
                 <h2 className="section-title">
                   <BilingualText text={SITE_STRINGS.roadmap.title} lang={lang} />
                 </h2>
@@ -652,6 +660,10 @@ export default function App() {
                   <BilingualText text={SITE_STRINGS.roadmap.desc} lang={lang} />
                 </p>
               </div>
+              <a href="#google" className="matcher-see-all">
+                {lang === 'en' ? 'See the videos and games' : '看视频与游戏'}
+                <ArrowRight size={15} aria-hidden="true" />
+              </a>
             </div>
 
             <div className="roadmap-grid">

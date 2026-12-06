@@ -2965,6 +2965,72 @@ input {
 }
 
 /* ============================================================================
+   Google video and game picks
+   ============================================================================ */
+.google-media-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.google-media-group {
+  padding: 18px;
+  border-radius: var(--r);
+  border: 1px solid var(--hair);
+  background: var(--kid-soft);
+}
+
+.google-media-group--games {
+  background: var(--parent-soft);
+}
+
+.google-media-group h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  font-size: 18px;
+  line-height: 1.25;
+}
+
+.google-media-group ul {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.google-media-group a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--hair);
+  border-radius: 13px;
+  background: var(--surface);
+  color: var(--ink);
+  line-height: 1.4;
+}
+
+.google-media-group a:hover {
+  border-color: var(--kid-ink);
+}
+
+.google-media-group a svg {
+  flex-shrink: 0;
+  color: var(--kid-ink);
+}
+
+.google-media-detail {
+  display: block;
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* ============================================================================
    Bilingual Video Player (preserved for when real MP4s are added to videos.ts)
    ============================================================================ */
 .video-selector-row {
@@ -4028,8 +4094,18 @@ input {
   }
 
   .roadmap-grid,
+  .google-media-grid,
   .subtitle-grid {
     gap: 12px;
+  }
+
+  .google-media-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .google-media-group {
+    padding: 12px;
+    border-radius: 18px;
   }
 
   .roadmap-card,

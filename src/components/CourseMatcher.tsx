@@ -32,20 +32,20 @@ interface CourseMatcherProps {
 }
 
 const CURATED_PICKS: Record<string, string[]> = {
-  'parent:primary': ['code-org-ai', 'be-internet-awesome', 'ml-for-kids'],
-  'parent:middle': ['harvard-common-sense', 'ai-quests', 'experience-ai'],
-  'parent:high': ['elements-of-ai', 'gemini-cert-students', 'prompting-essentials'],
-  'parent:all': ['code-org-ai', 'harvard-common-sense', 'ai-quests'],
+  'parent:primary': ['quick-draw', 'teachable-machine', 'be-internet-awesome'],
+  'parent:middle': ['ai-quests', 'experience-ai', 'harvard-common-sense'],
+  'parent:high': ['teachable-machine', 'ai-literacy-hub', 'elements-of-ai'],
+  'parent:all': ['quick-draw', 'teachable-machine', 'ai-quests'],
 
-  'student:primary': ['code-org-ai', 'quick-draw', 'ml-for-kids'],
-  'student:middle': ['ai-quests', 'teachable-machine', 'mit-day-of-ai'],
-  'student:high': ['ml-crash-course', 'harvard-cs50-ai', 'kaggle-learn-ai'],
-  'student:all': ['code-org-ai', 'teachable-machine', 'ai-quests'],
+  'student:primary': ['quick-draw', 'teachable-machine', 'code-org-ai'],
+  'student:middle': ['ai-quests', 'teachable-machine', 'experience-ai'],
+  'student:high': ['teachable-machine', 'ml-crash-course', 'kaggle-learn-ai'],
+  'student:all': ['quick-draw', 'ai-quests', 'teachable-machine'],
 
-  'teacher:primary': ['code-org-ai', 'mit-day-of-ai', 'ml-for-kids'],
-  'teacher:middle': ['harvard-common-sense', 'experience-ai', 'ai-quests'],
-  'teacher:high': ['stanford-craft', 'ai-for-educators', 'ai4k12'],
-  'teacher:all': ['harvard-common-sense', 'experience-ai', 'mit-day-of-ai'],
+  'teacher:primary': ['teachable-machine', 'be-internet-awesome', 'mit-day-of-ai'],
+  'teacher:middle': ['experience-ai', 'ai-quests', 'harvard-common-sense'],
+  'teacher:high': ['teachable-machine', 'ai-literacy-hub', 'stanford-craft'],
+  'teacher:all': ['experience-ai', 'ai-quests', 'ai-for-educators'],
 };
 
 const ROLE_OPTIONS: Array<{
@@ -103,11 +103,11 @@ export function CourseMatcher({
         : '最适合现在带孩子开始的 3 门免费 AI 课'
       : role === 'student'
         ? lang === 'en'
-          ? 'Top 3 Hands-On AI Courses Picked for You'
-          : '为你严选的 3 门零焦虑必学 AI 课'
+          ? '3 AI activities to try'
+          : '为你推荐的 3 项 AI 实践'
         : lang === 'en'
-          ? 'Top 3 Classroom-Ready Curricula for Your Grade'
-          : '最适合直接带进课堂的 3 套免费 AI 教案';
+          ? '3 AI resources for your classroom'
+          : '适合带进课堂的 3 项 AI 资源';
 
   return (
     <section id="matcher" className="section matcher-section">
