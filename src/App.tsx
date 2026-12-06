@@ -130,7 +130,7 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    const sectionIds = ['matcher', 'catalog', 'google', 'videos', 'roadmap', 'playbook', 'mozi'];
+    const sectionIds = ['matcher', 'catalog', 'google-videos', 'google-games', 'videos', 'roadmap', 'playbook', 'mozi'];
     let frameId = 0;
     const updateScroll = () => {
       frameId = 0;

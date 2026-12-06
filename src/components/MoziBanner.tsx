@@ -126,7 +126,11 @@ export function MoziBanner({ lang }: MoziBannerProps) {
             <h3 id="wodemac-ad-title">
               {lang === 'en' ? 'Leading AI tools on one Mac' : '一台 Mac，用上全球顶尖 AI'}
             </h3>
-            <p className="wodemac-ad-models">Claude · Gemini · ChatGPT</p>
+            <ul className="wodemac-ad-models" aria-label={lang === 'en' ? 'AI tools' : 'AI 工具'}>
+              <li>Claude</li>
+              <li>Gemini</li>
+              <li>ChatGPT</li>
+            </ul>
             <p>
               {lang === 'en'
                 ? 'Connect remotely to your dedicated Mac mini in California, then sign in to your AI accounts in the browser.'

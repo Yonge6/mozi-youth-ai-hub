@@ -2244,12 +2244,27 @@ input {
   line-height: 1.6;
 }
 
-.wodemac-ad .wodemac-ad-models {
-  margin-bottom: 7px;
-  color: #ffd1a4;
-  font-size: clamp(16px, 2vw, 23px);
-  font-weight: 750;
-  line-height: 1.35;
+.wodemac-ad-models {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 9px;
+  padding: 0;
+  list-style: none;
+}
+
+.wodemac-ad-models li {
+  display: grid;
+  place-items: center;
+  min-height: 38px;
+  padding: 3px 11px;
+  border: 1px solid #8f6651;
+  border-radius: 9px;
+  background: #302017;
+  color: #ffe1c7;
+  font-size: clamp(15px, 1.6vw, 19px);
+  font-weight: 800;
+  line-height: 1.2;
 }
 
 .wodemac-ad-cta {
@@ -3069,67 +3084,181 @@ input {
 /* ============================================================================
    Google video and game picks
    ============================================================================ */
-.google-media-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
+.google-media-jumps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
-.google-media-group {
-  padding: 18px;
-  border-radius: var(--r);
-  border: 1px solid var(--hair);
+.google-media-jumps a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--hair-2);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--kid-ink);
+  font-size: 14px;
+  font-weight: 750;
+}
+
+.google-media-jumps a:hover {
   background: var(--kid-soft);
 }
 
-.google-media-group--games {
-  background: var(--parent-soft);
+.google-media-part {
+  scroll-margin-top: 84px;
 }
 
-.google-media-group h3 {
+.google-media-part + .google-media-part {
+  margin-top: 30px;
+}
+
+.google-media-heading {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin: 0 0 10px;
-  font-size: 18px;
+  margin: 0 0 12px;
+  font-size: 21px;
   line-height: 1.25;
 }
 
-.google-media-group ul {
+.google-media-grid {
   display: grid;
-  gap: 6px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
 }
 
-.google-media-group a {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 10px 12px;
+.google-video-card,
+.google-game-card {
   border: 1px solid var(--hair);
-  border-radius: 13px;
+  border-radius: 18px;
   background: var(--surface);
-  color: var(--ink);
-  line-height: 1.4;
 }
 
-.google-media-group a:hover {
-  border-color: var(--kid-ink);
+.google-video-card {
+  overflow: hidden;
 }
 
-.google-media-group a svg {
-  flex-shrink: 0;
-  color: var(--kid-ink);
+.google-video-frame {
+  position: relative;
+  min-height: 200px;
+  aspect-ratio: 16 / 9;
+  background: #24202e;
 }
 
-.google-media-detail {
-  display: block;
-  margin-top: 3px;
+.google-video-frame iframe,
+.google-video-trigger,
+.google-video-trigger img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.google-video-trigger {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  background: transparent;
+  color: white;
+  cursor: pointer;
+}
+
+.google-video-trigger:focus-visible {
+  outline-offset: -4px;
+}
+
+.google-video-trigger img {
+  object-fit: cover;
+}
+
+.google-video-trigger span {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 15px;
+  border-radius: 999px;
+  background: #151322;
+  color: white;
+  font-size: 14px;
+  font-weight: 750;
+}
+
+.google-video-trigger:hover span {
+  background: var(--kid-ink);
+}
+
+.google-media-body,
+.google-game-card {
+  padding: 13px 14px;
+}
+
+.google-media-body h4,
+.google-game-card h4 {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+.google-media-body p,
+.google-game-card p {
+  margin: 5px 0;
   color: var(--muted);
   font-size: 13px;
+  line-height: 1.5;
+}
+
+.google-video-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+}
+
+.google-video-actions a,
+.google-video-actions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--kid-ink);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.google-video-actions a:hover,
+.google-video-actions button:hover {
+  text-decoration: underline;
+}
+
+.google-game-card {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  background: var(--parent-soft);
+}
+
+.google-game-card:hover {
+  border-color: var(--par-ink);
+}
+
+.google-game-card > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  margin-top: auto;
+  color: var(--par-ink);
+  font-size: 14px;
+  font-weight: 750;
 }
 
 /* ============================================================================
@@ -3910,6 +4039,7 @@ input {
 
   .section,
   .mozi-hero-sec,
+  .google-media-part,
   .wodemac-ad,
   .mozi-contact {
     scroll-margin-top: calc(74px + env(safe-area-inset-top));
@@ -4206,11 +4336,6 @@ input {
     grid-template-columns: 1fr;
   }
 
-  .google-media-group {
-    padding: 12px;
-    border-radius: 18px;
-  }
-
   .roadmap-card,
   .subtitle-card {
     padding: 16px;
@@ -4239,6 +4364,16 @@ input {
 
   .wodemac-ad-content {
     padding: 16px 16px 10px;
+  }
+
+  .wodemac-ad-models {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-width: 360px;
+  }
+
+  .wodemac-ad-models li {
+    padding-inline: 4px;
   }
 
   .wodemac-ad-visual {
