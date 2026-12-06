@@ -124,12 +124,13 @@ export function MoziBanner({ lang }: MoziBannerProps) {
               <span>WodeMac</span>
             </div>
             <h3 id="wodemac-ad-title">
-              {lang === 'en' ? 'A dedicated Mac for AI development' : '给 AI 开发一台独享的 Mac'}
+              {lang === 'en' ? 'Leading AI tools on one Mac' : '一台 Mac，用上全球顶尖 AI'}
             </h3>
+            <p className="wodemac-ad-models">Claude · Gemini · ChatGPT</p>
             <p>
               {lang === 'en'
-                ? 'Rent a Mac mini hosted in California with Claude Code and Codex preinstalled. Connect remotely to build and test your projects.'
-                : '美国加州独享 Mac mini，预装 Claude Code 和 Codex。远程连接，随时写代码、跑构建和测试。'}
+                ? 'Connect remotely to your dedicated Mac mini in California, then sign in to your AI accounts in the browser.'
+                : '美国加州独享 Mac mini。远程连接后，用自己的账号在浏览器里使用这些 AI 工具。'}
             </p>
             <a
               className="wodemac-ad-cta"

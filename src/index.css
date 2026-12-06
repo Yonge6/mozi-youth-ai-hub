@@ -2244,6 +2244,14 @@ input {
   line-height: 1.6;
 }
 
+.wodemac-ad .wodemac-ad-models {
+  margin-bottom: 7px;
+  color: #ffd1a4;
+  font-size: clamp(16px, 2vw, 23px);
+  font-weight: 750;
+  line-height: 1.35;
+}
+
 .wodemac-ad-cta {
   display: inline-flex;
   align-items: center;
