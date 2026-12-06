@@ -87,7 +87,8 @@ function getInitialSavedIds(): string[] {
 }
 
 export default function App() {
-  const [lang, setLang] = useState<LangMode>(getInitialLang);
+  const [lang, setLang] = useState<LangMode>('zh');
+  const [preferencesReady, setPreferencesReady] = useState(false);
   const [matcherRole, setMatcherRole] = useState<Exclude<RoleKey, 'all'>>('parent');
   const [matcherAge, setMatcherAge] = useState<'all' | 'primary' | 'middle' | 'high'>('all');
 
@@ -104,7 +105,7 @@ export default function App() {
   const [query, setQuery] = useState('');
 
   // Saved Learning Plan, Modals & UX Feedback
-  const [savedIds, setSavedIds] = useState<string[]>(getInitialSavedIds);
+  const [savedIds, setSavedIds] = useState<string[]>([]);
   const [planOpen, setPlanOpen] = useState(false);
   const [selectedCourse, setSelectedCourse] = useState<CourseResource | null>(null);
   const [selectedVideoId, setSelectedVideoId] = useState<string>(VIDEO_LESSONS[0].id);
@@ -130,7 +131,7 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    const sectionIds = ['matcher', 'catalog', 'google-videos', 'google-games', 'videos', 'roadmap', 'playbook', 'mozi'];
+    const sectionIds = ['matcher', 'google-videos', 'google-games', 'catalog', 'videos', 'roadmap', 'playbook', 'mozi'];
     let frameId = 0;
     const updateScroll = () => {
       frameId = 0;
@@ -199,21 +200,29 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    setLang(getInitialLang());
+    setSavedIds(getInitialSavedIds());
+    setPreferencesReady(true);
+  }, []);
+
+  useEffect(() => {
+    if (!preferencesReady) return;
     try {
       window.localStorage.setItem('google-youth-ai-lang', lang);
     } catch {
       // ignore
     }
     document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
-  }, [lang]);
+  }, [lang, preferencesReady]);
 
   useEffect(() => {
+    if (!preferencesReady) return;
     try {
       window.localStorage.setItem('global-youth-ai-saved', JSON.stringify(savedIds));
     } catch {
       // ignore
     }
-  }, [savedIds]);
+  }, [savedIds, preferencesReady]);
 
   const toggleSaveCourse = (courseId: string) => {
     const exists = savedIds.includes(courseId);
@@ -389,8 +398,6 @@ export default function App() {
         {/* Clean Mozi-Style Hero Banner + 4 Pastel Stats + Marquee */}
         <HeroBento lang={lang} />
 
-        <GoogleMedia lang={lang} />
-
         {/* Quick Course Matcher (Top 3 Picks) */}
         <CourseMatcher
           role={matcherRole}
@@ -403,6 +410,8 @@ export default function App() {
           onToggleSave={toggleSaveCourse}
           onApplyToCatalog={handleApplyMatcherToCatalog}
         />
+
+        <GoogleMedia lang={lang} />
 
         {/* Streamlined Full Course Catalog */}
         <section id="catalog" className="section catalog-section">

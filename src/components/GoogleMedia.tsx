@@ -3,8 +3,10 @@ import { ArrowUpRight, ChevronDown, Play } from 'lucide-react';
 import { GOOGLE_GAMES, GOOGLE_VIDEOS } from '../data/google-media';
 import type { LangMode } from '../data/i18n';
 
-const PAGE_SIZE = 3;
+const INITIAL_COUNT = 2;
+const PAGE_SIZE = 4;
 const COVER_BASE = import.meta.env.BASE_URL + 'covers/google/';
+const GUIDE_URL = import.meta.env.BASE_URL + 'google-ai/';
 
 function focusAddedCard(id: string) {
   window.requestAnimationFrame(() => {
@@ -38,8 +40,8 @@ function MediaPagination({
 export function GoogleMedia({ lang }: { lang: LangMode }) {
   const [activeVideo, setActiveVideo] = useState<string | null>(null);
   const [failedVideo, setFailedVideo] = useState<string | null>(null);
-  const [videoCount, setVideoCount] = useState(PAGE_SIZE);
-  const [gameCount, setGameCount] = useState(PAGE_SIZE);
+  const [videoCount, setVideoCount] = useState(INITIAL_COUNT);
+  const [gameCount, setGameCount] = useState(INITIAL_COUNT);
   const isEnglish = lang === 'en';
   const playVideo = isEnglish ? 'Play video' : '播放视频';
   const playGame = isEnglish ? 'Play on official site' : '在官网开玩';
@@ -61,6 +63,10 @@ export function GoogleMedia({ lang }: { lang: LangMode }) {
                   : '点击观看 Google 官方演示。YouTube 课程也可直接打开原片。'}
               </p>
             </div>
+            <a className="mozi-btn mozi-btn--white mozi-btn--sm" href={GUIDE_URL}>
+              {isEnglish ? 'Google AI resource guide' : '完整视频与游戏指南'}
+              <ArrowUpRight size={15} aria-hidden="true" />
+            </a>
           </div>
           <div id="google-video-list" className="google-media-grid">
             {GOOGLE_VIDEOS.slice(0, shownVideos).map((video) => {

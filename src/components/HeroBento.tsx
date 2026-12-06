@@ -70,13 +70,13 @@ export function HeroBento({ lang }: HeroBentoProps) {
             <h1 className="mozi-h1">
               {lang === 'en' ? (
                 <>
-                  <span>World-class AI courses</span>
-                  <span className="grad-text">Free for Every Teen</span>
+                  <span>Free AI courses for young learners</span>
+                  <span className="grad-text">Watch, play and build</span>
                 </>
               ) : (
                 <>
-                  <span>全球顶尖 AI 课</span>
-                  <span className="grad-text">免费向每个孩子敞开</span>
+                  <span>青少年免费 AI 课程</span>
+                  <span className="grad-text">看视频、玩游戏、动手学</span>
                 </>
               )}
             </h1>
@@ -84,7 +84,7 @@ export function HeroBento({ lang }: HeroBentoProps) {
             <p className="mozi-lead-color">
               {lang === 'en'
                 ? 'Start with videos and games from Google and Google DeepMind. Explore more courses from Harvard, MIT, Stanford and Code.org.'
-                : '先从 Google 和 Google DeepMind 的视频、游戏入门，再探索哈佛、MIT、斯坦福和 Code.org 的课程。'}
+                : '从 Google 和 Google DeepMind 的人工智能视频、互动游戏入门，再按学段选学 MIT、哈佛、斯坦福和 Code.org 等机构的免费资源。'}
             </p>
 
             <div className="hero-cta-row">
