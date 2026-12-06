@@ -160,8 +160,8 @@ export const SITE_STRINGS: SiteStrings = {
     matchPrefix: { zh: '共匹配', en: 'Showing' },
     matchUnit: { zh: '项资源', en: 'resources' },
     searchPlaceholder: {
-      zh: '搜索课程、名校或主题：哈佛、MIT、斯坦福、Google、Code.org、Scratch、Python...',
-      en: 'Search courses, universities, or topics: Harvard, MIT, Stanford, Google, Code.org, Python...',
+      zh: '搜索课程、机构或主题',
+      en: 'Search courses or topics',
     },
     onlyNoLogin: { zh: '仅看免注册直玩', en: 'No Login Needed' },
     onlyLessonPlans: { zh: '含免费教案/指南', en: 'Includes Lesson Plans' },

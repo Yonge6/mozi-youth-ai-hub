@@ -1,5 +1,6 @@
 import { ArrowUpRight, Sparkles } from 'lucide-react';
 import type { LangMode } from '../data/i18n';
+import { MoziContact } from './MoziContact';
 import { MoziLogo } from './MoziLogo';
 
 interface MoziBannerProps {
@@ -109,10 +110,13 @@ export function MoziBanner({ lang }: MoziBannerProps) {
                 <ArrowUpRight size={17} />
               </a>
 
-              <div className="mozi-promo-url">https://mozi.wonderelian.com/</div>
+              <a className="mozi-promo-contact" href="#contact">
+                {lang === 'en' ? 'Contact & bookings' : '咨询与预约'}
+              </a>
             </div>
           </div>
         </div>
+        <MoziContact lang={lang} />
       </div>
     </section>
   );

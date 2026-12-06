@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowRight,
   ArrowUp,
@@ -49,6 +49,14 @@ const FEATURED_ORDER = [
   'elements-of-ai',
 ];
 
+const QUICK_FILTERS = [
+  { provider: 'all', coding: 'all', zh: '全部', en: 'All', count: COURSES.length },
+  { provider: 'university', coding: 'all', zh: '名校', en: 'Universities', count: COURSES.filter((c) => c.providerGroup === 'university').length },
+  { provider: 'google', coding: 'all', zh: 'Google', en: 'Google', count: COURSES.filter((c) => (c.providerGroup ?? 'google') === 'google').length },
+  { provider: 'global-edu', coding: 'all', zh: '教育机构', en: 'Education', count: COURSES.filter((c) => c.providerGroup === 'global-edu').length },
+  { provider: 'all', coding: 'coding', zh: 'Python', en: 'Python', count: COURSES.filter((c) => !c.noCodeRequired).length },
+] as const;
+
 function getInitialLang(): LangMode {
   try {
     const saved = window.localStorage.getItem('google-youth-ai-lang');
@@ -96,9 +104,11 @@ export default function App() {
   const [selectedVideoId, setSelectedVideoId] = useState<string>(VIDEO_LESSONS[0].id);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
   const [showScrollTop, setShowScrollTop] = useState(false);
-  const [scrollProgress, setScrollProgress] = useState(0);
   const [activeSection, setActiveSection] = useState<string>('');
   const toastTimerRef = useRef<number | null>(null);
+  const progressBarRef = useRef<HTMLDivElement>(null);
+  const closeCourse = useCallback(() => setSelectedCourse(null), []);
+  const closePlan = useCallback(() => setPlanOpen(false), []);
 
   const showToast = (msg: string) => {
     setToastMsg(msg);
@@ -107,15 +117,24 @@ export default function App() {
   };
 
   useEffect(() => {
+    const section = document.getElementById(window.location.hash.slice(1));
+    if (!section) return;
+    const frame = window.requestAnimationFrame(() => section.scrollIntoView({ behavior: 'instant' }));
+    return () => window.cancelAnimationFrame(frame);
+  }, []);
+
+  useEffect(() => {
     const sectionIds = ['matcher', 'catalog', 'videos', 'roadmap', 'playbook', 'mozi'];
-    const onScroll = () => {
+    let frameId = 0;
+    const updateScroll = () => {
+      frameId = 0;
       const y = window.scrollY;
       setShowScrollTop(y > 520);
       const maxScroll = Math.max(
         1,
         document.documentElement.scrollHeight - window.innerHeight
       );
-      setScrollProgress(Math.min(1, Math.max(0, y / maxScroll)));
+      const progress = Math.min(1, Math.max(0, y / maxScroll));
 
       // Determine active section for floating navbar highlight
       let current = '';
@@ -126,15 +145,25 @@ export default function App() {
           const el = document.getElementById(id);
           if (!el) continue;
           const rect = el.getBoundingClientRect();
-          if (rect.top <= 160) current = id;
+          if (rect.top <= 104) current = id;
         }
+      }
+      if (progressBarRef.current) {
+        progressBarRef.current.style.transform = 'scaleX(' + progress + ')';
       }
       setActiveSection(current);
     };
-
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    const scheduleUpdate = () => {
+      if (!frameId) frameId = window.requestAnimationFrame(updateScroll);
+    };
+    updateScroll();
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', scheduleUpdate, { passive: true });
+    return () => {
+      window.cancelAnimationFrame(frameId);
+      window.removeEventListener('scroll', scheduleUpdate);
+      window.removeEventListener('resize', scheduleUpdate);
+    };
   }, []);
 
   // Subtle IntersectionObserver scroll-reveal for sections and pastel bento tiles
@@ -199,8 +228,8 @@ export default function App() {
   const handleApplyMatcherToCatalog = (age: 'all' | 'primary' | 'middle' | 'high') => {
     setSelectedAge(age);
     setShowAllCourses(true);
-    if (age !== 'all') setShowMoreFilters(true);
-    document.getElementById('catalog')?.scrollIntoView({ behavior: 'smooth' });
+    setShowMoreFilters(false);
+    document.getElementById('catalog')?.scrollIntoView();
   };
 
   const savedCourses = useMemo(
@@ -316,8 +345,9 @@ export default function App() {
   const handleJumpToVideo = (videoId: string) => {
     setSelectedVideoId(videoId);
     setSelectedCourse(null);
+    setPlanOpen(false);
     window.setTimeout(() => {
-      document.getElementById('videos')?.scrollIntoView({ behavior: 'smooth' });
+      document.getElementById('videos')?.scrollIntoView();
     }, 60);
   };
 
@@ -330,19 +360,11 @@ export default function App() {
   );
   const hasPublishedVideos = publishedVideos.length > 0;
 
-  const universityCount = COURSES.filter((c) => c.providerGroup === 'university').length;
-  const googleCount = COURSES.filter((c) => (c.providerGroup ?? 'google') === 'google').length;
-  const globalEduCount = COURSES.filter((c) => c.providerGroup === 'global-edu').length;
-  const codingCount = COURSES.filter((c) => !c.noCodeRequired).length;
-
   return (
     <div className="app-shell">
       {/* Subtle Top Scroll Progress Gradient Bar */}
       <div className="scroll-progress-track" aria-hidden="true">
-        <div
-          className="scroll-progress-bar"
-          style={{ transform: `scaleX(${scrollProgress})` }}
-        />
+        <div className="scroll-progress-bar" ref={progressBarRef} />
       </div>
 
       <Header
@@ -376,26 +398,23 @@ export default function App() {
           <div className="container">
             <div className="section-head">
               <div>
-                <div className="mozi-chip mozi-chip--kid">
-                  {lang === 'en' ? 'Curated Directory' : '一眼看全 · 精选课程库'}
-                </div>
                 <h2 className="section-title">
-                  {lang === 'en' ? 'Explore All 23 Free AI Courses' : '全球顶尖青少年 AI 课程库'}
+                  {lang === 'en' ? 'Free AI course library' : '免费 AI 课程库'}
                 </h2>
                 <p className="section-desc">
                   {lang === 'en'
-                    ? 'Click any card for Chinese guides & AI glossaries, or bookmark to build a WeChat-ready plan.'
-                    : '点击封面查看中文攻略与词汇卡，点右上角书签加入学习清单，一键复制发微信群'}
+                    ? 'Find an official course for your age and skill level. Open a course for guides and AI vocabulary.'
+                    : '按学段和门槛找合适的官方课程。每门课都可查看导读和 AI 词汇。'}
                 </p>
               </div>
-              <div className="result-count">
+              <div className="result-count" role="status" aria-live="polite">
                 {lang === 'en' ? (
                   <>
-                    Showing <strong>{filteredCourses.length}</strong> / {COURSES.length}
+                    Showing <strong>{visibleCourses.length}</strong> / {filteredCourses.length}
                   </>
                 ) : (
                   <>
-                    当前显示 <strong>{filteredCourses.length}</strong> / {COURSES.length} 门
+                    显示 <strong>{visibleCourses.length}</strong> / {filteredCourses.length} 门
                   </>
                 )}
               </div>
@@ -415,9 +434,23 @@ export default function App() {
                         ? SITE_STRINGS.catalog.searchPlaceholder.en
                         : SITE_STRINGS.catalog.searchPlaceholder.zh
                     }
-                    aria-label="Search courses"
+                    aria-label={lang === 'en' ? 'Search courses' : '搜索课程'}
                   />
                 </div>
+
+                <button
+                  type="button"
+                  className={`toggle-chip toggle-chip--more ${showMoreFilters || advancedFilterCount > 0 ? 'is-expanded' : ''}`}
+                  onClick={() => setShowMoreFilters((v) => !v)}
+                  aria-expanded={showMoreFilters}
+                  aria-controls="catalog-filters"
+                >
+                  <SlidersHorizontal size={16} aria-hidden="true" />
+                  <span>
+                    {lang === 'en' ? 'Filters' : '筛选'}
+                    {advancedFilterCount > 0 ? ` (${advancedFilterCount})` : ''}
+                  </span>
+                </button>
 
                 <div className="toggle-group">
                   <button
@@ -447,19 +480,6 @@ export default function App() {
                     {onlyLessonPlans && <Check size={14} />}
                     <span>{lang === 'en' ? 'Lesson Plans' : '含教案'}</span>
                   </button>
-                  <button
-                    type="button"
-                    className={`toggle-chip toggle-chip--more ${showMoreFilters || advancedFilterCount > 0 ? 'is-expanded' : ''}`}
-                    onClick={() => setShowMoreFilters((v) => !v)}
-                    aria-expanded={showMoreFilters}
-                  >
-                    <SlidersHorizontal size={14} />
-                    <span>
-                      {lang === 'en' ? 'More Filters' : '学段与门槛'}
-                      {advancedFilterCount > 0 ? ` (${advancedFilterCount})` : ''}
-                    </span>
-                    {showMoreFilters ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
-                  </button>
                   {hasActiveFilters && (
                     <button type="button" className="btn-reset" onClick={resetFilters}>
                       <RotateCcw size={13} />
@@ -470,123 +490,84 @@ export default function App() {
               </div>
 
               {/* Quick Institution & Track Tabs */}
-              <div className="quick-tabs" role="tablist" aria-label="按来源与方向快速切换">
-                <button
-                  type="button"
-                  className={`quick-tab ${selectedProvider === 'all' && selectedCoding === 'all' ? 'is-active' : ''}`}
-                  onClick={() => {
-                    setSelectedProvider('all');
-                    setSelectedCoding('all');
-                  }}
-                >
-                  {lang === 'en' ? `All (${COURSES.length})` : `全部课程 (${COURSES.length})`}
-                </button>
-                <button
-                  type="button"
-                  className={`quick-tab ${selectedProvider === 'university' ? 'is-active' : ''}`}
-                  onClick={() => {
-                    setSelectedProvider('university');
-                    setSelectedCoding('all');
-                  }}
-                >
-                  {lang === 'en'
-                    ? `Harvard · MIT · Stanford (${universityCount})`
-                    : `哈佛 · MIT · 斯坦福等名校 (${universityCount})`}
-                </button>
-                <button
-                  type="button"
-                  className={`quick-tab ${selectedProvider === 'google' ? 'is-active' : ''}`}
-                  onClick={() => {
-                    setSelectedProvider('google');
-                    setSelectedCoding('all');
-                  }}
-                >
-                  {lang === 'en'
-                    ? `Google / DeepMind (${googleCount})`
-                    : `Google / DeepMind (${googleCount})`}
-                </button>
-                <button
-                  type="button"
-                  className={`quick-tab ${selectedProvider === 'global-edu' ? 'is-active' : ''}`}
-                  onClick={() => {
-                    setSelectedProvider('global-edu');
-                    setSelectedCoding('all');
-                  }}
-                >
-                  {lang === 'en'
-                    ? `Code.org · ML for Kids · AI4K12 (${globalEduCount})`
-                    : `Code.org · ML for Kids · AI4K12 (${globalEduCount})`}
-                </button>
-                <button
-                  type="button"
-                  className={`quick-tab ${selectedProvider === 'all' && selectedCoding === 'coding' ? 'is-active' : ''}`}
-                  onClick={() => {
-                    setSelectedProvider('all');
-                    setSelectedCoding('coding');
-                  }}
-                >
-                  {lang === 'en'
-                    ? `Python Coding (${codingCount})`
-                    : `Python 编程进阶 (${codingCount})`}
-                </button>
+              <div className="quick-tabs" role="group" aria-label={lang === 'en' ? 'Course sources and tracks' : '按来源与方向筛选'}>
+                {QUICK_FILTERS.map((filter) => {
+                  const active = selectedProvider === filter.provider
+                    && (filter.provider !== 'all' || selectedCoding === filter.coding);
+                  return (
+                    <button
+                      key={filter.zh}
+                      type="button"
+                      className={active ? 'quick-tab is-active' : 'quick-tab'}
+                      aria-pressed={active}
+                      onClick={() => {
+                        setSelectedProvider(filter.provider);
+                        setSelectedCoding(filter.coding);
+                      }}
+                    >
+                      {filter[lang]} <span className="quick-tab-count">({filter.count})</span>
+                    </button>
+                  );
+                })}
               </div>
 
               {/* Collapsible Advanced Filters */}
-              {showMoreFilters && (
-                <div className="advanced-filters">
-                  <div className="filter-row">
-                    <span className="filter-label">
-                      {lang === 'en' ? 'Age Group' : '适用学段'}
-                    </span>
-                    <div className="chip-list">
-                      {AGE_GROUP_OPTIONS.map((opt) => (
-                        <button
-                          key={opt.key}
-                          type="button"
-                          className={`filter-chip ${selectedAge === opt.key ? 'is-active' : ''}`}
-                          onClick={() => setSelectedAge(opt.key)}
-                        >
-                          {lang === 'en' ? opt.label.en : opt.label.zh}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                  <div className="filter-row">
-                    <span className="filter-label">
-                      {lang === 'en' ? 'Format' : '资源形式'}
-                    </span>
-                    <div className="chip-list">
-                      {FORMAT_OPTIONS.map((opt) => (
-                        <button
-                          key={opt.key}
-                          type="button"
-                          className={`filter-chip ${selectedFormat === opt.key ? 'is-active' : ''}`}
-                          onClick={() => setSelectedFormat(opt.key)}
-                        >
-                          {lang === 'en' ? opt.label.en : opt.label.zh}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                  <div className="filter-row">
-                    <span className="filter-label">
-                      {lang === 'en' ? 'Coding Level' : '编程门槛'}
-                    </span>
-                    <div className="chip-list">
-                      {CODING_LEVEL_OPTIONS.map((opt) => (
-                        <button
-                          key={opt.key}
-                          type="button"
-                          className={`filter-chip ${selectedCoding === opt.key ? 'is-active' : ''}`}
-                          onClick={() => setSelectedCoding(opt.key)}
-                        >
-                          {lang === 'en' ? opt.label.en : opt.label.zh}
-                        </button>
-                      ))}
-                    </div>
+              <div className="advanced-filters" id="catalog-filters" hidden={!showMoreFilters}>
+                <div className="filter-row">
+                  <span className="filter-label">
+                    {lang === 'en' ? 'Age Group' : '适用学段'}
+                  </span>
+                  <div className="chip-list">
+                    {AGE_GROUP_OPTIONS.map((opt) => (
+                      <button
+                        key={opt.key}
+                        type="button"
+                        className={`filter-chip ${selectedAge === opt.key ? 'is-active' : ''}`}
+                        aria-pressed={selectedAge === opt.key}
+                        onClick={() => setSelectedAge(opt.key)}
+                      >
+                        {lang === 'en' ? opt.label.en : opt.label.zh}
+                      </button>
+                    ))}
                   </div>
                 </div>
-              )}
+                <div className="filter-row">
+                  <span className="filter-label">
+                    {lang === 'en' ? 'Format' : '资源形式'}
+                  </span>
+                  <div className="chip-list">
+                    {FORMAT_OPTIONS.map((opt) => (
+                      <button
+                        key={opt.key}
+                        type="button"
+                        className={`filter-chip ${selectedFormat === opt.key ? 'is-active' : ''}`}
+                        aria-pressed={selectedFormat === opt.key}
+                        onClick={() => setSelectedFormat(opt.key)}
+                      >
+                        {lang === 'en' ? opt.label.en : opt.label.zh}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                <div className="filter-row">
+                  <span className="filter-label">
+                    {lang === 'en' ? 'Coding Level' : '编程门槛'}
+                  </span>
+                  <div className="chip-list">
+                    {CODING_LEVEL_OPTIONS.map((opt) => (
+                      <button
+                        key={opt.key}
+                        type="button"
+                        className={`filter-chip ${selectedCoding === opt.key ? 'is-active' : ''}`}
+                        aria-pressed={selectedCoding === opt.key}
+                        onClick={() => setSelectedCoding(opt.key)}
+                      >
+                        {lang === 'en' ? opt.label.en : opt.label.zh}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
             </div>
 
             {visibleCourses.length > 0 ? (
@@ -809,16 +790,16 @@ export default function App() {
         course={selectedCourse}
         lang={lang}
         isSaved={selectedCourse ? savedIds.includes(selectedCourse.id) : false}
-        onClose={() => setSelectedCourse(null)}
+        onClose={closeCourse}
         onToggleSave={toggleSaveCourse}
         onJumpToVideo={handleJumpToVideo}
       />
 
       <LearningPlanDrawer
-        open={planOpen}
+        open={planOpen && !selectedCourse}
         lang={lang}
         courses={savedCourses}
-        onClose={() => setPlanOpen(false)}
+        onClose={closePlan}
         onRemove={toggleSaveCourse}
         onClearAll={() => {
           setSavedIds([]);
@@ -839,7 +820,7 @@ export default function App() {
         <button
           type="button"
           className="scroll-top-fab"
-          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          onClick={() => window.scrollTo({ top: 0 })}
           aria-label={lang === 'en' ? 'Back to top' : '回到顶部'}
           title={lang === 'en' ? 'Back to top' : '回到顶部'}
         >

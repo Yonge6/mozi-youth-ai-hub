@@ -60,11 +60,11 @@ const ROLE_OPTIONS: Array<{
   { key: 'teacher', zh: '我是老师', en: 'Teacher', icon: GraduationCap, accent: 'coral' },
 ];
 
-const AGE_OPTIONS: Array<{ key: MatcherAge; zh: string; en: string }> = [
-  { key: 'all', zh: '不限学段', en: 'All Ages' },
-  { key: 'primary', zh: '小学 (8–11岁)', en: 'Primary (8–11)' },
-  { key: 'middle', zh: '初中 (11–14岁)', en: 'Middle (11–14)' },
-  { key: 'high', zh: '高中 (15–18岁)', en: 'High (15–18)' },
+const AGE_OPTIONS: Array<{ key: MatcherAge; zh: string; en: string; short: Record<LangMode, string> }> = [
+  { key: 'all', zh: '不限学段', en: 'All Ages', short: { zh: '不限', en: 'All' } },
+  { key: 'primary', zh: '小学 (8–11岁)', en: 'Primary (8–11)', short: { zh: '小学', en: 'Primary' } },
+  { key: 'middle', zh: '初中 (11–14岁)', en: 'Middle (11–14)', short: { zh: '初中', en: 'Middle' } },
+  { key: 'high', zh: '高中 (15–18岁)', en: 'High (15–18)', short: { zh: '高中', en: 'High' } },
 ];
 
 export function CourseMatcher({
@@ -116,9 +116,9 @@ export function CourseMatcher({
           <div className="matcher-controls">
             <div className="matcher-step">
               <span className="matcher-step-label">
-                {lang === 'en' ? '1. Who are you?' : '① 选择你的身份'}
+                {lang === 'en' ? 'I’m a…' : '我的身份'}
               </span>
-              <div className="matcher-pills" role="tablist" aria-label="选择身份">
+              <div className="matcher-pills matcher-pills--role" role="group" aria-label={lang === 'en' ? 'Choose a role' : '选择身份'}>
                 {ROLE_OPTIONS.map((item) => {
                   const Icon = item.icon;
                   const active = role === item.key;
@@ -126,8 +126,7 @@ export function CourseMatcher({
                     <button
                       key={item.key}
                       type="button"
-                      role="tab"
-                      aria-selected={active}
+                      aria-pressed={active}
                       className={`matcher-role-btn matcher-role-btn--${item.accent} ${active ? 'is-active' : ''}`}
                       onClick={() => onChangeRole(item.key)}
                     >
@@ -143,18 +142,20 @@ export function CourseMatcher({
 
             <div className="matcher-step">
               <span className="matcher-step-label">
-                {lang === 'en' ? '2. Grade / Age' : '② 选择孩子/学生学段'}
+                {lang === 'en' ? 'Age group' : '适用学段'}
               </span>
-              <div className="matcher-pills" role="group" aria-label="选择学段">
+              <div className="matcher-pills matcher-pills--age" role="group" aria-label={lang === 'en' ? 'Choose an age group' : '选择学段'}>
                 {AGE_OPTIONS.map((item) => (
                   <button
                     key={item.key}
                     type="button"
                     className={`matcher-age-btn ${age === item.key ? 'is-active' : ''}`}
                     aria-pressed={age === item.key}
+                    aria-label={item[lang]}
                     onClick={() => onChangeAge(item.key)}
                   >
-                    {lang === 'en' ? item.en : item.zh}
+                    <span className="matcher-age-full">{item[lang]}</span>
+                    <span className="matcher-age-short">{item.short[lang]}</span>
                   </button>
                 ))}
               </div>
@@ -175,7 +176,7 @@ export function CourseMatcher({
                     : `查看全部 ${COURSES.length} 门课程`
                   : lang === 'en'
                     ? 'Filter catalog by this age'
-                    : '在下方按该学段筛选全部'}
+                    : '查看该学段全部课程'}
               </span>
               <ArrowRight size={15} />
             </button>
@@ -203,6 +204,8 @@ export function CourseMatcher({
                           src={getCourseCover(course)}
                           alt={titleText}
                           className="top3-cover-img"
+                          loading="lazy"
+                          decoding="async"
                         />
                       </button>
                       <div className="cover-badges">
@@ -217,16 +220,16 @@ export function CourseMatcher({
                           </span>
                         )}
                       </div>
-                      <button
-                        type="button"
-                        className={`save-fab ${isSaved ? 'is-saved' : ''}`}
-                        onClick={() => onToggleSave(course.id)}
-                        aria-label={isSaved ? '取消收藏' : '加入学习清单'}
-                        title={isSaved ? '已在学习清单中' : '加入学习清单'}
-                      >
-                        <Bookmark size={15} fill={isSaved ? 'currentColor' : 'none'} />
-                      </button>
                     </div>
+                    <button
+                      type="button"
+                      className={`save-fab ${isSaved ? 'is-saved' : ''}`}
+                      onClick={() => onToggleSave(course.id)}
+                      aria-pressed={isSaved}
+                      aria-label={lang === 'en' ? 'Save to learning plan' : '加入学习清单'}
+                    >
+                      <Bookmark size={17} fill={isSaved ? 'currentColor' : 'none'} />
+                    </button>
                   </div>
 
                   <div className="top3-body">
@@ -238,8 +241,10 @@ export function CourseMatcher({
                         {lang === 'en' ? course.provider.en : course.provider.zh}
                       </span>
                     </div>
-                    <h3 className="top3-title" onClick={() => onInspectCourse(course)}>
-                      {titleText}
+                    <h3 className="top3-title">
+                      <button type="button" className="course-title-button" onClick={() => onInspectCourse(course)}>
+                        {titleText}
+                      </button>
                     </h3>
                     <p className="top3-reason">
                       {lang === 'en'
@@ -252,7 +257,7 @@ export function CourseMatcher({
                         className="btn-soft"
                         onClick={() => onInspectCourse(course)}
                       >
-                        {lang === 'en' ? 'Guide' : '看中文攻略'}
+                        {lang === 'en' ? 'Guide' : '看攻略'}
                       </button>
                       <a
                         href={course.url}

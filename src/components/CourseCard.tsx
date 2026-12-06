@@ -44,6 +44,7 @@ export function CourseCard({
               alt={titleText}
               className="course-cover-img"
               loading="lazy"
+              decoding="async"
             />
           </button>
 
@@ -64,8 +65,8 @@ export function CourseCard({
             type="button"
             className={`save-fab ${isSaved ? 'is-saved' : ''}`}
             onClick={() => onToggleSave(course.id)}
-            aria-label={isSaved ? '移出学习清单' : '加入学习清单'}
-            title={isSaved ? '已在学习清单中' : '加入学习清单'}
+            aria-pressed={isSaved}
+            aria-label={lang === 'en' ? 'Save to learning plan' : '加入学习清单'}
           >
             <Bookmark size={15} fill={isSaved ? 'currentColor' : 'none'} />
           </button>
@@ -82,8 +83,10 @@ export function CourseCard({
           </span>
         </div>
 
-        <h3 className="course-title" onClick={() => onInspect(course)}>
-          {titleText}
+        <h3 className="course-title">
+          <button type="button" className="course-title-button" onClick={() => onInspect(course)}>
+            {titleText}
+          </button>
         </h3>
 
         <p className="course-summary course-summary--clamp">

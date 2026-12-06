@@ -1,5 +1,5 @@
 import { useRef, type MouseEvent } from 'react';
-import { ArrowRight, Sparkles } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { COURSES } from '../data/courses';
 import type { LangMode } from '../data/i18n';
 
@@ -28,6 +28,7 @@ export function HeroBento({ lang }: HeroBentoProps) {
   const heroCardRef = useRef<HTMLDivElement | null>(null);
 
   const handleHeroMouseMove = (e: MouseEvent<HTMLDivElement>) => {
+    if (!window.matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) return;
     const el = heroCardRef.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();
@@ -63,64 +64,39 @@ export function HeroBento({ lang }: HeroBentoProps) {
 
           <div className="hero-wide-content">
             <div className="mozi-chip mozi-chip--butter">
-              {lang === 'en'
-                ? 'Bridging the Global AI Education Gap'
-                : '抹平信息差 · 全球顶尖免费青少年 AI 课'}
+              {lang === 'en' ? 'Free AI learning · Ages 5–18' : '小学至高中 · 官方免费课程'}
             </div>
 
             <h1 className="mozi-h1">
               {lang === 'en' ? (
                 <>
-                  World-Class AI Courses:
-                  <br />
+                  <span>World-class AI courses</span>
                   <span className="grad-text">Free for Every Teen</span>
                 </>
               ) : (
                 <>
-                  全球顶尖 AI 课：
-                  <br />
+                  <span>全球顶尖 AI 课</span>
                   <span className="grad-text">免费向每个孩子敞开</span>
                 </>
               )}
             </h1>
 
             <p className="mozi-lead-color">
-              {lang === 'en' ? (
-                <>
-                  <span className="c-kid">Kids learn from Harvard, MIT &amp; Google</span>,{' '}
-                  <span className="c-par">parents and teachers guide with clarity.</span>
-                </>
-              ) : (
-                <>
-                  <span className="c-kid">精选哈佛、MIT、斯坦福、Google 与 Code.org 官方免费课</span>，
-                  <span className="c-par">配齐中文导读、中英 AI 词汇卡与课堂教案指引。</span>
-                </>
-              )}
+              {lang === 'en'
+                ? 'Learn with Harvard, MIT, Stanford, Google and Code.org. Explore course guides, AI glossaries and lesson plans.'
+                : '精选哈佛、MIT、斯坦福、Google 和 Code.org 课程，附中文导读、中英词汇卡和教案指引。'}
             </p>
 
-            <div className="hero-ghost-chips">
-              <span className="ghost-chip">
-                {lang === 'en' ? 'Ages 5–18 K–12' : '覆盖小学至高中'}
-              </span>
-              <span className="ghost-chip">
-                {lang === 'en' ? `${chineseCount} Chinese UI Ready` : `${chineseCount} 门原生支持中文`}
-              </span>
-              <span className="ghost-chip">
-                {lang === 'en' ? '100% Verified Official Links' : '官方免费直达'}
-              </span>
-            </div>
-
             <div className="hero-cta-row">
-              <a href="#catalog" className="mozi-btn mozi-btn--dark">
-                <span>{lang === 'en' ? 'Browse All 23 Courses' : '浏览全部 23 门课程'}</span>
-                <ArrowRight size={16} />
+              <a href="#matcher" className="mozi-btn mozi-btn--dark">
+                <span>{lang === 'en' ? 'Find a course' : '按学段选课'}</span>
+                <ArrowRight size={16} aria-hidden="true" />
               </a>
-              <a href="#roadmap" className="mozi-btn mozi-btn--white">
-                {lang === 'en' ? 'View Age Roadmap' : '查看分学段学习路线'}
+              <a href="#catalog" className="mozi-btn mozi-btn--white">
+                {lang === 'en' ? 'Course library' : '浏览课程库'}
               </a>
-              <a href="#mozi" className="mozi-btn mozi-btn--blue">
-                <Sparkles size={15} />
-                <span>{lang === 'en' ? 'Explore Mozi AI Maker' : '了解墨子AI造物'}</span>
+              <a href="#roadmap" className="mozi-btn mozi-btn--white hero-cta-desktop">
+                {lang === 'en' ? 'Learning roadmap' : '分学段学习路线'}
               </a>
             </div>
           </div>
@@ -132,32 +108,32 @@ export function HeroBento({ lang }: HeroBentoProps) {
             <div className="pastel-stat-num">{COURSES.length}</div>
             <div className="pastel-stat-label">
               {lang === 'en'
-                ? 'Verified global free AI courses'
-                : '门全球核验免费 AI 课程'}
+                ? 'Free courses'
+                : '免费课程'}
             </div>
           </div>
           <div className="pastel-stat pastel-stat--par">
             <div className="pastel-stat-num">{noCodeCount}</div>
             <div className="pastel-stat-label">
               {lang === 'en'
-                ? 'Code-free beginner friendly'
-                : '门零代码门槛直接上手'}
+                ? 'No code'
+                : '零代码入门'}
             </div>
           </div>
           <div className="pastel-stat pastel-stat--but">
             <div className="pastel-stat-num">{chineseCount}</div>
             <div className="pastel-stat-label">
               {lang === 'en'
-                ? 'Official Chinese UI or captions'
-                : '门原生支持简体中文/字幕'}
+                ? 'Chinese support'
+                : '支持中文'}
             </div>
           </div>
           <div className="pastel-stat pastel-stat--cor">
             <div className="pastel-stat-num">{lessonPlanCount}</div>
             <div className="pastel-stat-label">
               {lang === 'en'
-                ? 'With free lesson plans & guides'
-                : '门附带免费课堂教案与指南'}
+                ? 'With lesson plans'
+                : '附带教案'}
             </div>
           </div>
         </div>

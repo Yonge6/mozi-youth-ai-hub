@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   BookA,
   Bookmark,
@@ -43,6 +43,7 @@ export function CourseModal({
   onJumpToVideo,
 }: CourseModalProps) {
   const [copied, setCopied] = useState(false);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     setCopied(false);
@@ -52,11 +53,16 @@ export function CourseModal({
       if (e.key === 'Escape') onClose();
     };
     const prevOverflow = document.body.style.overflow;
+    const previousFocus = document.activeElement;
     document.body.style.overflow = 'hidden';
+    closeButtonRef.current?.focus({ preventScroll: true });
     window.addEventListener('keydown', handleKeyDown);
     return () => {
       document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', handleKeyDown);
+      if (previousFocus instanceof HTMLElement && previousFocus.isConnected) {
+        previousFocus.focus({ preventScroll: true });
+      }
     };
   }, [course, onClose]);
 
@@ -119,6 +125,7 @@ export function CourseModal({
             </p>
           </div>
           <button
+            ref={closeButtonRef}
             type="button"
             className="icon-close"
             onClick={onClose}

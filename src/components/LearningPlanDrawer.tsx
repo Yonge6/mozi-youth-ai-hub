@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   Bookmark,
   Check,
@@ -33,6 +33,7 @@ export function LearningPlanDrawer({
   onInspect,
 }: LearningPlanDrawerProps) {
   const [copied, setCopied] = useState(false);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (!open) return;
@@ -41,11 +42,16 @@ export function LearningPlanDrawer({
       if (e.key === 'Escape') onClose();
     };
     const prev = document.body.style.overflow;
+    const previousFocus = document.activeElement;
     document.body.style.overflow = 'hidden';
+    closeButtonRef.current?.focus({ preventScroll: true });
     window.addEventListener('keydown', onKeyDown);
     return () => {
       document.body.style.overflow = prev;
       window.removeEventListener('keydown', onKeyDown);
+      if (previousFocus instanceof HTMLElement && previousFocus.isConnected) {
+        previousFocus.focus({ preventScroll: true });
+      }
     };
   }, [open, onClose]);
 
@@ -109,10 +115,11 @@ export function LearningPlanDrawer({
             </div>
           </div>
           <button
+            ref={closeButtonRef}
             type="button"
             className="icon-close"
             onClick={onClose}
-            aria-label="关闭清单"
+            aria-label={lang === 'en' ? 'Close learning plan' : '关闭清单'}
           >
             <X size={18} />
           </button>
@@ -137,19 +144,13 @@ export function LearningPlanDrawer({
                     src={getCourseCover(course)}
                     alt={lang === 'en' ? course.title.en : course.title.zh}
                     className="drawer-thumb"
-                    onClick={() => {
-                      onClose();
-                      onInspect(course);
-                    }}
+                    onClick={() => onInspect(course)}
                   />
                   <div className="drawer-item-info">
                     <button
                       type="button"
                       className="drawer-item-title"
-                      onClick={() => {
-                        onClose();
-                        onInspect(course);
-                      }}
+                      onClick={() => onInspect(course)}
                     >
                       {idx + 1}. {lang === 'en' ? course.title.en : course.title.zh}
                     </button>
