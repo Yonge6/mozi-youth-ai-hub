@@ -1,37 +1,140 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="Gemini Student Cert">
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="Gemini Certification for Students">
   <defs>
-    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#dbeafe"/>
-      <stop offset="100%" stop-color="#ede9fe"/>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e2e7ff"/>
+      <stop offset="52%" stop-color="#f3e7ff"/>
+      <stop offset="100%" stop-color="#ffe9e1"/>
     </linearGradient>
-    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
-      <circle cx="3" cy="3" r="1.4" fill="#1a73e8" opacity="0.28"/>
-    </pattern>
-    <filter id="cardShadow" x="-10%" y="-10%" width="120%" height="125%">
-      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#0f172a" flood-opacity="0.09"/>
+    <radialGradient id="topGlow" cx="28%" cy="18%" r="65%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.62"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="floorGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#9ea6e0" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#9ea6e0" stop-opacity="0.28"/>
+    </linearGradient>
+    <radialGradient id="castShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#2b3042" stop-opacity="0.18"/>
+      <stop offset="60%" stop-color="#2b3042" stop-opacity="0.07"/>
+      <stop offset="100%" stop-color="#2b3042" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="glassFill" x1="15%" y1="5%" x2="85%" y2="95%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.72"/>
+      <stop offset="48%" stop-color="#ffffff" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#e8eef8" stop-opacity="0.46"/>
+    </linearGradient>
+    <linearGradient id="glassRim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.96"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#cbd5e1" stop-opacity="0.55"/>
+    </linearGradient>
+    <radialGradient id="clayCoral" cx="32%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#ffb8a4"/>
+      <stop offset="52%" stop-color="#f6866e"/>
+      <stop offset="100%" stop-color="#d96452"/>
+    </radialGradient>
+    <radialGradient id="clayPeach" cx="32%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#ffe5d2"/>
+      <stop offset="55%" stop-color="#f9ba96"/>
+      <stop offset="100%" stop-color="#e0926e"/>
+    </radialGradient>
+    <radialGradient id="clayButter" cx="32%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#fff3be"/>
+      <stop offset="55%" stop-color="#f8d269"/>
+      <stop offset="100%" stop-color="#dfa83d"/>
+    </radialGradient>
+    <radialGradient id="clayMint" cx="32%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#cff6e4"/>
+      <stop offset="55%" stop-color="#7fd5b3"/>
+      <stop offset="100%" stop-color="#53af8e"/>
+    </radialGradient>
+    <radialGradient id="claySage" cx="32%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#d8ebd9"/>
+      <stop offset="55%" stop-color="#9cc2a5"/>
+      <stop offset="100%" stop-color="#729b7e"/>
+    </radialGradient>
+    <radialGradient id="claySky" cx="32%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#d5ecff"/>
+      <stop offset="55%" stop-color="#7dbaf8"/>
+      <stop offset="100%" stop-color="#4e8cd9"/>
+    </radialGradient>
+    <radialGradient id="clayBlue" cx="32%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#b9ccff"/>
+      <stop offset="52%" stop-color="#6888f2"/>
+      <stop offset="100%" stop-color="#4360cc"/>
+    </radialGradient>
+    <radialGradient id="clayLilac" cx="32%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#e7d9ff"/>
+      <stop offset="55%" stop-color="#b393f2"/>
+      <stop offset="100%" stop-color="#8766cf"/>
+    </radialGradient>
+    <radialGradient id="clayCream" cx="32%" cy="25%" r="75%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="58%" stop-color="#f5efe6"/>
+      <stop offset="100%" stop-color="#ded4c5"/>
+    </radialGradient>
+    <radialGradient id="clayCrimson" cx="32%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#f28c98"/>
+      <stop offset="52%" stop-color="#c94b5d"/>
+      <stop offset="100%" stop-color="#962d3e"/>
+    </radialGradient>
+    <radialGradient id="clayDark" cx="35%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#45506b"/>
+      <stop offset="58%" stop-color="#252d42"/>
+      <stop offset="100%" stop-color="#141928"/>
+    </radialGradient>
+    <filter id="softDrop" x="-25%" y="-25%" width="150%" height="160%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#2a3147" flood-opacity="0.14"/>
     </filter>
-  </defs>
-  <rect width="640" height="360" fill="url(#bg)"/>
-  <rect width="640" height="360" fill="url(#dots)"/>
-  
-      <g filter="url(#cardShadow)" transform="translate(82, 74)">
-        <rect width="476" height="226" rx="20" fill="#ffffff" stroke="#c7d2fe" stroke-width="2"/>
-        <rect x="24" y="24" width="428" height="178" rx="14" fill="#f8faff" stroke="#dbeafe" stroke-dasharray="6 4"/>
-        <!-- Ribbon Seal -->
-        <circle cx="386" cy="112" r="38" fill="#1a73e8"/>
-        <path d="M 386 86 L 393 105 L 412 112 L 393 119 L 386 138 L 379 119 L 360 112 L 379 105 Z" fill="#ffffff"/>
-        <!-- Certificate text lines -->
-        <text x="50" y="68" font-family="sans-serif" font-size="12" font-weight="800" fill="#1a73e8">GOOGLE FOR EDUCATION</text>
-        <text x="50" y="102" font-family="sans-serif" font-size="21" font-weight="800" fill="#0f172a">Gemini Student</text>
-        <text x="50" y="128" font-family="sans-serif" font-size="21" font-weight="800" fill="#1a73e8">Certification</text>
-        <rect x="50" y="150" width="128" height="26" rx="13" fill="#e6f4ea"/>
-        <text x="66" y="167" font-family="sans-serif" font-size="12" font-weight="700" fill="#15803d">K-12 AI Ready</text>
-      </g>
+    <filter id="gentleDrop" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#2a3147" flood-opacity="0.12"/>
+    </filter>
+    <filter id="glowSoft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="10" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
     
-  <g transform="translate(28, 24)">
-    <rect x="0" y="0" rx="16" ry="16" width="226" height="32" fill="#ffffff" fill-opacity="0.92"/>
-    <circle cx="16" cy="16" r="5" fill="#1a73e8"/>
-    <text x="30" y="21" font-family="Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="13" font-weight="700" fill="#1e293b">Gemini Student Cert</text>
-  </g>
-  <text x="32" y="336" font-family="Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="12" font-weight="600" fill="#475569" opacity="0.85">Google for Education · K-12 Official Student AI Certification</text>
+      <linearGradient id="gemStar" x1="15%" y1="10%" x2="85%" y2="90%">
+        <stop offset="0%" stop-color="#9be7ff"/>
+        <stop offset="48%" stop-color="#6c8cff"/>
+        <stop offset="100%" stop-color="#a879f7"/>
+      </linearGradient>
+    
+  </defs>
+  <rect width="1280" height="720" fill="url(#bgGrad)"/>
+  <rect width="1280" height="720" fill="url(#topGlow)"/>
+  <rect x="0" y="490" width="1280" height="230" fill="url(#floorGrad)"/>
+  
+      <ellipse cx="640" cy="594" rx="220" ry="30" fill="url(#castShadow)"/>
+
+      <!-- Ribbon tails behind medallion -->
+      <g filter="url(#softDrop)">
+        <path d="M 556 410 L 502 574 C 498 584, 512 590, 520 584 L 568 548 L 606 588 C 614 595, 626 588, 624 576 L 618 415 Z" fill="url(#clayCoral)"/>
+        <path d="M 724 410 L 778 574 C 782 584, 768 590, 760 584 L 712 548 L 674 588 C 666 595, 654 588, 656 576 L 662 415 Z" fill="url(#clayPeach)"/>
+
+        <!-- Outer frosted glass medallion ring -->
+        <circle cx="640" cy="316" r="196" fill="url(#glassFill)" stroke="url(#glassRim)" stroke-width="5"/>
+        <!-- Inner pastel gold clay disc -->
+        <circle cx="640" cy="316" r="152" fill="url(#clayCream)"/>
+        <circle cx="640" cy="316" r="134" fill="url(#clayButter)" opacity="0.24"/>
+
+        <!-- Sculpted 3D Gemini 4-point star -->
+        <path d="M 640 196 Q 668 288 760 316 Q 668 344 640 436 Q 612 344 520 316 Q 612 288 640 196 Z"
+              fill="url(#gemStar)"/>
+        <!-- Specular facet -->
+        <path d="M 640 206 Q 658 282 722 316 Q 658 320 640 316 Z" fill="#ffffff" opacity="0.42"/>
+      </g>
+
+      <!-- Floating orbiting clay orbs & mini stars -->
+      <g filter="url(#gentleDrop)">
+        <circle cx="342" cy="248" r="40" fill="url(#claySky)"/>
+        <circle cx="946" cy="222" r="34" fill="url(#clayButter)"/>
+        <circle cx="916" cy="462" r="44" fill="url(#clayMint)"/>
+        <rect x="310" y="422" width="74" height="32" rx="16" transform="rotate(-24 347 438)" fill="url(#clayLilac)"/>
+      </g>
+      <path d="M 420 151 Q 426.72 168.28 444 175 Q 426.72 181.72 420 199 Q 413.28 181.72 396 175 Q 413.28 168.28 420 151 Z" fill="#ffffff" opacity="0.95"/>
+      <path d="M 862 322 Q 867.6 336.4 882 342 Q 867.6 347.6 862 362 Q 856.4 347.6 842 342 Q 856.4 336.4 862 322 Z" fill="#ffffff" opacity="0.92"/>
+      <path d="M 386 496 Q 390.48 507.52 402 512 Q 390.48 516.48 386 528 Q 381.52 516.48 370 512 Q 381.52 507.52 386 496 Z" fill="#fff3c4" opacity="0.9"/>
+    
 </svg>

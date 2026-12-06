@@ -1,45 +1,153 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="Grow with Google AI">
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="Grow with Google AI">
   <defs>
-    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#e6f4ea"/>
-      <stop offset="100%" stop-color="#fef7e0"/>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff4d8"/>
+      <stop offset="52%" stop-color="#eef9f2"/>
+      <stop offset="100%" stop-color="#d7f1e7"/>
     </linearGradient>
-    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
-      <circle cx="3" cy="3" r="1.4" fill="#1e8e3e" opacity="0.28"/>
-    </pattern>
-    <filter id="cardShadow" x="-10%" y="-10%" width="120%" height="125%">
-      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#0f172a" flood-opacity="0.09"/>
+    <radialGradient id="topGlow" cx="28%" cy="18%" r="65%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.62"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="floorGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#7ec4a7" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#7ec4a7" stop-opacity="0.28"/>
+    </linearGradient>
+    <radialGradient id="castShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#2b3042" stop-opacity="0.18"/>
+      <stop offset="60%" stop-color="#2b3042" stop-opacity="0.07"/>
+      <stop offset="100%" stop-color="#2b3042" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="glassFill" x1="15%" y1="5%" x2="85%" y2="95%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.72"/>
+      <stop offset="48%" stop-color="#ffffff" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#e8eef8" stop-opacity="0.46"/>
+    </linearGradient>
+    <linearGradient id="glassRim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.96"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#cbd5e1" stop-opacity="0.55"/>
+    </linearGradient>
+    <radialGradient id="clayCoral" cx="32%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#ffb8a4"/>
+      <stop offset="52%" stop-color="#f6866e"/>
+      <stop offset="100%" stop-color="#d96452"/>
+    </radialGradient>
+    <radialGradient id="clayPeach" cx="32%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#ffe5d2"/>
+      <stop offset="55%" stop-color="#f9ba96"/>
+      <stop offset="100%" stop-color="#e0926e"/>
+    </radialGradient>
+    <radialGradient id="clayButter" cx="32%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#fff3be"/>
+      <stop offset="55%" stop-color="#f8d269"/>
+      <stop offset="100%" stop-color="#dfa83d"/>
+    </radialGradient>
+    <radialGradient id="clayMint" cx="32%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#cff6e4"/>
+      <stop offset="55%" stop-color="#7fd5b3"/>
+      <stop offset="100%" stop-color="#53af8e"/>
+    </radialGradient>
+    <radialGradient id="claySage" cx="32%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#d8ebd9"/>
+      <stop offset="55%" stop-color="#9cc2a5"/>
+      <stop offset="100%" stop-color="#729b7e"/>
+    </radialGradient>
+    <radialGradient id="claySky" cx="32%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#d5ecff"/>
+      <stop offset="55%" stop-color="#7dbaf8"/>
+      <stop offset="100%" stop-color="#4e8cd9"/>
+    </radialGradient>
+    <radialGradient id="clayBlue" cx="32%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#b9ccff"/>
+      <stop offset="52%" stop-color="#6888f2"/>
+      <stop offset="100%" stop-color="#4360cc"/>
+    </radialGradient>
+    <radialGradient id="clayLilac" cx="32%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#e7d9ff"/>
+      <stop offset="55%" stop-color="#b393f2"/>
+      <stop offset="100%" stop-color="#8766cf"/>
+    </radialGradient>
+    <radialGradient id="clayCream" cx="32%" cy="25%" r="75%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="58%" stop-color="#f5efe6"/>
+      <stop offset="100%" stop-color="#ded4c5"/>
+    </radialGradient>
+    <radialGradient id="clayCrimson" cx="32%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#f28c98"/>
+      <stop offset="52%" stop-color="#c94b5d"/>
+      <stop offset="100%" stop-color="#962d3e"/>
+    </radialGradient>
+    <radialGradient id="clayDark" cx="35%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#45506b"/>
+      <stop offset="58%" stop-color="#252d42"/>
+      <stop offset="100%" stop-color="#141928"/>
+    </radialGradient>
+    <filter id="softDrop" x="-25%" y="-25%" width="150%" height="160%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#2a3147" flood-opacity="0.14"/>
     </filter>
-  </defs>
-  <rect width="640" height="360" fill="url(#bg)"/>
-  <rect width="640" height="360" fill="url(#dots)"/>
-  
-      <g filter="url(#cardShadow)" transform="translate(66, 78)">
-        <rect width="508" height="222" rx="20" fill="#ffffff"/>
-        <!-- NotebookLM source cards -->
-        <rect x="28" y="30" width="194" height="162" rx="14" fill="#f0fdf4" stroke="#bbf7d0"/>
-        <text x="46" y="58" font-family="sans-serif" font-size="13" font-weight="700" fill="#15803d">Study Sources</text>
-        <rect x="46" y="74" width="158" height="28" rx="8" fill="#ffffff"/>
-        <text x="58" y="92" font-family="sans-serif" font-size="11.5" fill="#334155">Biology Notes.pdf</text>
-        <rect x="46" y="110" width="158" height="28" rx="8" fill="#ffffff"/>
-        <text x="58" y="128" font-family="sans-serif" font-size="11.5" fill="#334155">History Essay.doc</text>
-        <rect x="46" y="146" width="158" height="28" rx="8" fill="#ffffff"/>
-        <text x="58" y="164" font-family="sans-serif" font-size="11.5" fill="#334155">Exam Review Guide</text>
-
-        <!-- Study Buddy output -->
-        <rect x="246" y="30" width="234" height="162" rx="14" fill="#f8fafc" stroke="#e2e8f0"/>
-        <circle cx="274" cy="58" r="14" fill="#1a73e8"/>
-        <text x="298" y="63" font-family="sans-serif" font-size="13" font-weight="700" fill="#0f172a">Socratic Study Coach</text>
-        <rect x="262" y="84" width="200" height="36" rx="10" fill="#e8f0fe"/>
-        <text x="274" y="106" font-family="sans-serif" font-size="12" fill="#1e3a8a">Quiz me on Chapter 4!</text>
-        <rect x="262" y="132" width="200" height="42" rx="10" fill="#fef7e0"/>
-        <text x="274" y="157" font-family="sans-serif" font-size="12" fill="#92400e">Summary + Key Terms</text>
-      </g>
+    <filter id="gentleDrop" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#2a3147" flood-opacity="0.12"/>
+    </filter>
+    <filter id="glowSoft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="10" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
     
-  <g transform="translate(28, 24)">
-    <rect x="0" y="0" rx="16" ry="16" width="226" height="32" fill="#ffffff" fill-opacity="0.92"/>
-    <circle cx="16" cy="16" r="5" fill="#1e8e3e"/>
-    <text x="30" y="21" font-family="Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="13" font-weight="700" fill="#1e293b">Grow with Google AI</text>
-  </g>
-  <text x="32" y="336" font-family="Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="12" font-weight="600" fill="#475569" opacity="0.85">AI for Students · NotebookLM · Gemini Study Buddy</text>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bgGrad)"/>
+  <rect width="1280" height="720" fill="url(#topGlow)"/>
+  <rect x="0" y="490" width="1280" height="230" fill="url(#floorGrad)"/>
+  
+      <ellipse cx="485" cy="566" rx="220" ry="34" fill="url(#castShadow)"/>
+      <ellipse cx="835" cy="570" rx="145" ry="26" fill="url(#castShadow)"/>
+
+      <!-- Left: Floating frosted glass pedestal + 3D Graduation Cap -->
+      <g filter="url(#softDrop)">
+        <!-- Stacked pastel learning blocks -->
+        <rect x="330" y="458" width="310" height="76" rx="32" fill="url(#clayCream)"/>
+        <rect x="366" y="394" width="238" height="72" rx="30" fill="url(#claySky)"/>
+        <rect x="330" y="458" width="310" height="24" rx="12" fill="#ffffff" opacity="0.28"/>
+
+        <!-- 3D Clay Graduation Cap tilted gently -->
+        <g transform="translate(485, 305) rotate(-7)">
+          <!-- Cap base dome -->
+          <path d="M -96 18 C -96 68, 96 68, 96 18 L 88 -12 L -88 -12 Z" fill="url(#clayBlue)"/>
+          <!-- Cap diamond board (3D thick clay slab) -->
+          <path d="M 0 -86 L 178 -18 L 0 46 L -178 -18 Z" fill="url(#claySky)" transform="translate(0, 12)"/>
+          <path d="M 0 -86 L 178 -18 L 0 46 L -178 -18 Z" fill="url(#clayBlue)"/>
+          <path d="M 0 -82 L 166 -18 L 0 40 L -166 -18 Z" fill="#ffffff" opacity="0.16"/>
+          <!-- Center button & coral tassel -->
+          <ellipse cx="0" cy="-20" rx="18" ry="11" fill="url(#clayButter)"/>
+          <path d="M 6 -18 Q 112 -14 134 52" fill="none" stroke="#f6866e" stroke-width="10" stroke-linecap="round"/>
+          <ellipse cx="136" cy="70" rx="18" ry="26" fill="url(#clayCoral)"/>
+        </g>
+      </g>
+
+      <!-- Right: Frosted glass planter with cute 3D sprout -->
+      <g filter="url(#softDrop)" transform="translate(835, 420)">
+        <!-- Sprout stem -->
+        <path d="M 0 18 C -4 -45, 4 -95, 0 -138" fill="none" stroke="#53af8e" stroke-width="14" stroke-linecap="round"/>
+        <!-- Left leaf -->
+        <path d="M -4 -86 C -92 -128, -124 -64, -76 -26 C -42 2, -6 -22, -4 -60 Z" fill="url(#clayMint)"/>
+        <!-- Right leaf -->
+        <path d="M 4 -116 C 98 -172, 134 -94, 82 -48 C 44 -16, 6 -44, 4 -86 Z" fill="url(#clayMint)"/>
+        <!-- Glowing bud orb -->
+        <circle cx="0" cy="-152" r="24" fill="url(#clayButter)"/>
+
+        <!-- Frosted glass pot -->
+        <path d="M -92 0 L 92 0 L 70 124 C 66 140, -66 140, -70 124 Z" fill="url(#glassFill)" stroke="url(#glassRim)" stroke-width="3"/>
+        <ellipse cx="0" cy="0" rx="92" ry="22" fill="#ffffff" opacity="0.65"/>
+        <ellipse cx="0" cy="4" rx="72" ry="14" fill="url(#clayPeach)" opacity="0.8"/>
+      </g>
+
+      <!-- Floating ambient spheres & sparkles -->
+      <circle cx="255" cy="240" r="26" fill="url(#clayButter)" filter="url(#gentleDrop)"/>
+      <circle cx="995" cy="235" r="22" fill="url(#clayCoral)" filter="url(#gentleDrop)"/>
+      <circle cx="695" cy="210" r="16" fill="url(#clayLilac)" opacity="0.9"/>
+      <path d="M 675 143 Q 681.16 158.84 697 165 Q 681.16 171.16 675 187 Q 668.84 171.16 653 165 Q 668.84 158.84 675 143 Z" fill="#ffffff" opacity="0.9"/>
+      <path d="M 960 309 Q 964.48 320.52 976 325 Q 964.48 329.48 960 341 Q 955.52 329.48 944 325 Q 955.52 320.52 960 309 Z" fill="#fff6cc" opacity="0.9"/>
+      <path d="M 292 326 Q 295.92 336.08 306 340 Q 295.92 343.92 292 354 Q 288.08 343.92 278 340 Q 288.08 336.08 292 326 Z" fill="#ffffff" opacity="0.85"/>
+    
 </svg>

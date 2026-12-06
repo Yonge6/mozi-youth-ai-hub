@@ -1,41 +1,142 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="Applied Digital Skills">
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="Google Applied Digital Skills">
   <defs>
-    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#e0f2fe"/>
-      <stop offset="100%" stop-color="#f1f5f9"/>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff7e6"/>
+      <stop offset="52%" stop-color="#f2f7ec"/>
+      <stop offset="100%" stop-color="#ddf1e5"/>
     </linearGradient>
-    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
-      <circle cx="3" cy="3" r="1.4" fill="#1a73e8" opacity="0.28"/>
-    </pattern>
-    <filter id="cardShadow" x="-10%" y="-10%" width="120%" height="125%">
-      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#0f172a" flood-opacity="0.09"/>
+    <radialGradient id="topGlow" cx="28%" cy="18%" r="65%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.62"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="floorGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#8cb89f" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#8cb89f" stop-opacity="0.28"/>
+    </linearGradient>
+    <radialGradient id="castShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#2b3042" stop-opacity="0.18"/>
+      <stop offset="60%" stop-color="#2b3042" stop-opacity="0.07"/>
+      <stop offset="100%" stop-color="#2b3042" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="glassFill" x1="15%" y1="5%" x2="85%" y2="95%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.72"/>
+      <stop offset="48%" stop-color="#ffffff" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#e8eef8" stop-opacity="0.46"/>
+    </linearGradient>
+    <linearGradient id="glassRim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.96"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#cbd5e1" stop-opacity="0.55"/>
+    </linearGradient>
+    <radialGradient id="clayCoral" cx="32%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#ffb8a4"/>
+      <stop offset="52%" stop-color="#f6866e"/>
+      <stop offset="100%" stop-color="#d96452"/>
+    </radialGradient>
+    <radialGradient id="clayPeach" cx="32%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#ffe5d2"/>
+      <stop offset="55%" stop-color="#f9ba96"/>
+      <stop offset="100%" stop-color="#e0926e"/>
+    </radialGradient>
+    <radialGradient id="clayButter" cx="32%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#fff3be"/>
+      <stop offset="55%" stop-color="#f8d269"/>
+      <stop offset="100%" stop-color="#dfa83d"/>
+    </radialGradient>
+    <radialGradient id="clayMint" cx="32%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#cff6e4"/>
+      <stop offset="55%" stop-color="#7fd5b3"/>
+      <stop offset="100%" stop-color="#53af8e"/>
+    </radialGradient>
+    <radialGradient id="claySage" cx="32%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#d8ebd9"/>
+      <stop offset="55%" stop-color="#9cc2a5"/>
+      <stop offset="100%" stop-color="#729b7e"/>
+    </radialGradient>
+    <radialGradient id="claySky" cx="32%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#d5ecff"/>
+      <stop offset="55%" stop-color="#7dbaf8"/>
+      <stop offset="100%" stop-color="#4e8cd9"/>
+    </radialGradient>
+    <radialGradient id="clayBlue" cx="32%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#b9ccff"/>
+      <stop offset="52%" stop-color="#6888f2"/>
+      <stop offset="100%" stop-color="#4360cc"/>
+    </radialGradient>
+    <radialGradient id="clayLilac" cx="32%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#e7d9ff"/>
+      <stop offset="55%" stop-color="#b393f2"/>
+      <stop offset="100%" stop-color="#8766cf"/>
+    </radialGradient>
+    <radialGradient id="clayCream" cx="32%" cy="25%" r="75%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="58%" stop-color="#f5efe6"/>
+      <stop offset="100%" stop-color="#ded4c5"/>
+    </radialGradient>
+    <radialGradient id="clayCrimson" cx="32%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#f28c98"/>
+      <stop offset="52%" stop-color="#c94b5d"/>
+      <stop offset="100%" stop-color="#962d3e"/>
+    </radialGradient>
+    <radialGradient id="clayDark" cx="35%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#45506b"/>
+      <stop offset="58%" stop-color="#252d42"/>
+      <stop offset="100%" stop-color="#141928"/>
+    </radialGradient>
+    <filter id="softDrop" x="-25%" y="-25%" width="150%" height="160%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#2a3147" flood-opacity="0.14"/>
     </filter>
-  </defs>
-  <rect width="640" height="360" fill="url(#bg)"/>
-  <rect width="640" height="360" fill="url(#dots)"/>
-  
-      <g filter="url(#cardShadow)" transform="translate(62, 78)">
-        <rect width="516" height="222" rx="20" fill="#ffffff"/>
-        <!-- Video screen left -->
-        <rect x="26" y="28" width="236" height="140" rx="14" fill="#1e293b"/>
-        <circle cx="144" cy="98" r="28" fill="#1a73e8"/>
-        <polygon points="136,84 160,98 136,112" fill="#ffffff"/>
-        <rect x="26" y="178" width="236" height="12" rx="6" fill="#e2e8f0"/>
-        <rect x="26" y="178" width="150" height="12" rx="6" fill="#1a73e8"/>
-
-        <!-- Project deliverable charts right -->
-        <rect x="284" y="28" width="206" height="162" rx="14" fill="#f8fafc" stroke="#e2e8f0"/>
-        <text x="302" y="54" font-family="sans-serif" font-size="13" font-weight="700" fill="#0f172a">Project Output</text>
-        <rect x="304" y="122" width="26" height="48" rx="6" fill="#93c5fd"/>
-        <rect x="342" y="96" width="26" height="74" rx="6" fill="#1a73e8"/>
-        <rect x="380" y="76" width="26" height="94" rx="6" fill="#1e8e3e"/>
-        <rect x="418" y="106" width="26" height="64" rx="6" fill="#f9ab00"/>
-      </g>
+    <filter id="gentleDrop" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#2a3147" flood-opacity="0.12"/>
+    </filter>
+    <filter id="glowSoft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="10" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
     
-  <g transform="translate(28, 24)">
-    <rect x="0" y="0" rx="16" ry="16" width="256" height="32" fill="#ffffff" fill-opacity="0.92"/>
-    <circle cx="16" cy="16" r="5" fill="#1a73e8"/>
-    <text x="30" y="21" font-family="Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="13" font-weight="700" fill="#1e293b">Applied Digital Skills</text>
-  </g>
-  <text x="32" y="336" font-family="Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="12" font-weight="600" fill="#475569" opacity="0.85">Google Skillshop · 100+ Hours Project-Based K-12 Video Lessons</text>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bgGrad)"/>
+  <rect width="1280" height="720" fill="url(#topGlow)"/>
+  <rect x="0" y="490" width="1280" height="230" fill="url(#floorGrad)"/>
+  
+      <ellipse cx="640" cy="586" rx="340" ry="38" fill="url(#castShadow)"/>
+
+      <g filter="url(#softDrop)">
+        <!-- Back pastel folder -->
+        <rect x="332" y="196" width="380" height="270" rx="34" transform="rotate(-5 522 331)" fill="url(#clayButter)"/>
+        <rect x="352" y="168" width="142" height="54" rx="20" transform="rotate(-5 423 195)" fill="url(#clayButter)"/>
+
+        <!-- Main Frosted Glass Workspace Board -->
+        <rect x="372" y="216" width="490" height="320" rx="40" fill="url(#glassFill)" stroke="url(#glassRim)" stroke-width="4"/>
+
+        <!-- Mini 3D pastel bar chart inside left half -->
+        <rect x="424" y="388" width="46" height="102" rx="18" fill="url(#clayMint)"/>
+        <rect x="488" y="334" width="46" height="156" rx="18" fill="url(#claySky)"/>
+        <rect x="552" y="284" width="46" height="206" rx="18" fill="url(#clayCoral)"/>
+
+        <!-- Mini 3D pastel document pills on right half -->
+        <rect x="634" y="276" width="180" height="44" rx="22" fill="url(#clayCream)"/>
+        <circle cx="662" cy="298" r="11" fill="url(#clayBlue)"/>
+        <rect x="634" y="344" width="148" height="44" rx="22" fill="url(#clayCream)"/>
+        <circle cx="662" cy="366" r="11" fill="url(#clayMint)"/>
+        <rect x="634" y="412" width="166" height="44" rx="22" fill="url(#clayCream)"/>
+        <circle cx="662" cy="434" r="11" fill="url(#clayButter)"/>
+
+        <!-- Chunky 3D Matte Coral Pencil leaning right -->
+        <g transform="translate(918, 376) rotate(24)">
+          <rect x="-24" y="-155" width="48" height="240" rx="22" fill="url(#clayCoral)"/>
+          <rect x="-24" y="-155" width="48" height="44" rx="18" fill="url(#clayPeach)"/>
+          <rect x="-24" y="-118" width="48" height="16" fill="url(#clayCream)"/>
+          <path d="M -23 72 L 23 72 L 5 132 C 3 139, -3 139, -5 132 Z" fill="url(#clayCream)"/>
+          <path d="M -9 112 L 9 112 L 3 132 C 2 137, -2 137, -3 132 Z" fill="url(#clayDark)"/>
+        </g>
+      </g>
+
+      <!-- Floating spheres -->
+      <circle cx="282" cy="462" r="34" fill="url(#clayMint)" filter="url(#gentleDrop)"/>
+      <circle cx="964" cy="198" r="24" fill="url(#claySky)" filter="url(#gentleDrop)"/>
+      <path d="M 305 176 Q 311.16 191.84 327 198 Q 311.16 204.16 305 220 Q 298.84 204.16 283 198 Q 298.84 191.84 305 176 Z" fill="#ffffff" opacity="0.92"/>
+      <path d="M 890 484 Q 894.48 495.52 906 500 Q 894.48 504.48 890 516 Q 885.52 504.48 874 500 Q 885.52 495.52 890 484 Z" fill="#ffffff" opacity="0.88"/>
+    
 </svg>

@@ -1,54 +1,154 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="AI4K12 Standards">
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="AI4K12 Five Big Ideas of AI">
   <defs>
-    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#f0fdf4"/>
-      <stop offset="100%" stop-color="#e8f0fe"/>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ece6ff"/>
+      <stop offset="52%" stop-color="#f3f6ff"/>
+      <stop offset="100%" stop-color="#dff5ed"/>
     </linearGradient>
-    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
-      <circle cx="3" cy="3" r="1.4" fill="#1a73e8" opacity="0.28"/>
-    </pattern>
-    <filter id="cardShadow" x="-10%" y="-10%" width="120%" height="125%">
-      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#0f172a" flood-opacity="0.09"/>
+    <radialGradient id="topGlow" cx="28%" cy="18%" r="65%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.62"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="floorGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#94a6d4" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#94a6d4" stop-opacity="0.28"/>
+    </linearGradient>
+    <radialGradient id="castShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#2b3042" stop-opacity="0.18"/>
+      <stop offset="60%" stop-color="#2b3042" stop-opacity="0.07"/>
+      <stop offset="100%" stop-color="#2b3042" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="glassFill" x1="15%" y1="5%" x2="85%" y2="95%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.72"/>
+      <stop offset="48%" stop-color="#ffffff" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#e8eef8" stop-opacity="0.46"/>
+    </linearGradient>
+    <linearGradient id="glassRim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.96"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#cbd5e1" stop-opacity="0.55"/>
+    </linearGradient>
+    <radialGradient id="clayCoral" cx="32%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#ffb8a4"/>
+      <stop offset="52%" stop-color="#f6866e"/>
+      <stop offset="100%" stop-color="#d96452"/>
+    </radialGradient>
+    <radialGradient id="clayPeach" cx="32%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#ffe5d2"/>
+      <stop offset="55%" stop-color="#f9ba96"/>
+      <stop offset="100%" stop-color="#e0926e"/>
+    </radialGradient>
+    <radialGradient id="clayButter" cx="32%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#fff3be"/>
+      <stop offset="55%" stop-color="#f8d269"/>
+      <stop offset="100%" stop-color="#dfa83d"/>
+    </radialGradient>
+    <radialGradient id="clayMint" cx="32%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#cff6e4"/>
+      <stop offset="55%" stop-color="#7fd5b3"/>
+      <stop offset="100%" stop-color="#53af8e"/>
+    </radialGradient>
+    <radialGradient id="claySage" cx="32%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#d8ebd9"/>
+      <stop offset="55%" stop-color="#9cc2a5"/>
+      <stop offset="100%" stop-color="#729b7e"/>
+    </radialGradient>
+    <radialGradient id="claySky" cx="32%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#d5ecff"/>
+      <stop offset="55%" stop-color="#7dbaf8"/>
+      <stop offset="100%" stop-color="#4e8cd9"/>
+    </radialGradient>
+    <radialGradient id="clayBlue" cx="32%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#b9ccff"/>
+      <stop offset="52%" stop-color="#6888f2"/>
+      <stop offset="100%" stop-color="#4360cc"/>
+    </radialGradient>
+    <radialGradient id="clayLilac" cx="32%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#e7d9ff"/>
+      <stop offset="55%" stop-color="#b393f2"/>
+      <stop offset="100%" stop-color="#8766cf"/>
+    </radialGradient>
+    <radialGradient id="clayCream" cx="32%" cy="25%" r="75%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="58%" stop-color="#f5efe6"/>
+      <stop offset="100%" stop-color="#ded4c5"/>
+    </radialGradient>
+    <radialGradient id="clayCrimson" cx="32%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#f28c98"/>
+      <stop offset="52%" stop-color="#c94b5d"/>
+      <stop offset="100%" stop-color="#962d3e"/>
+    </radialGradient>
+    <radialGradient id="clayDark" cx="35%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#45506b"/>
+      <stop offset="58%" stop-color="#252d42"/>
+      <stop offset="100%" stop-color="#141928"/>
+    </radialGradient>
+    <filter id="softDrop" x="-25%" y="-25%" width="150%" height="160%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#2a3147" flood-opacity="0.14"/>
     </filter>
+    <filter id="gentleDrop" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#2a3147" flood-opacity="0.12"/>
+    </filter>
+    <filter id="glowSoft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="10" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    
   </defs>
-  <rect width="640" height="360" fill="url(#bg)"/>
-  <rect width="640" height="360" fill="url(#dots)"/>
+  <rect width="1280" height="720" fill="url(#bgGrad)"/>
+  <rect width="1280" height="720" fill="url(#topGlow)"/>
+  <rect x="0" y="490" width="1280" height="230" fill="url(#floorGrad)"/>
   
-      <g filter="url(#cardShadow)" transform="translate(56, 78)">
-        <rect width="528" height="222" rx="20" fill="#ffffff"/>
-        <text x="28" y="46" font-family="sans-serif" font-size="14" font-weight="800" fill="#0f172a">Five Big Ideas in AI (K–12 Framework)</text>
-        <g transform="translate(26, 70)">
-          <rect x="0" y="0" width="88" height="120" rx="14" fill="#e8f0fe"/>
-          <text x="37" y="34" font-family="sans-serif" font-size="18" font-weight="800" fill="#1a73e8">1</text>
-          <text x="11" y="70" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#1e3a8a">Perception</text>
-          <text x="29" y="96" font-family="sans-serif" font-size="11.5" fill="#475569">感知</text>
+      <ellipse cx="640" cy="596" rx="390" ry="38" fill="url(#castShadow)"/>
 
-          <rect x="97" y="0" width="88" height="120" rx="14" fill="#e6f4ea"/>
-          <text x="134" y="34" font-family="sans-serif" font-size="18" font-weight="800" fill="#1e8e3e">2</text>
-          <text x="108" y="70" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#14532d">Reasoning</text>
-          <text x="126" y="96" font-family="sans-serif" font-size="11.5" fill="#475569">推理</text>
+      <!-- Frosted Glass Curved Stage -->
+      <g filter="url(#softDrop)">
+        <rect x="206" y="458" width="868" height="104" rx="52" fill="url(#glassFill)" stroke="url(#glassRim)" stroke-width="4"/>
+        <!-- Subtle glowing connecting rainbow arc -->
+        <path d="M 314 396 Q 640 120 966 396" fill="none" stroke="#ffffff" stroke-width="10" stroke-opacity="0.72" stroke-linecap="round"/>
 
-          <rect x="194" y="0" width="88" height="120" rx="14" fill="#fef7e0"/>
-          <text x="231" y="34" font-family="sans-serif" font-size="18" font-weight="800" fill="#d97706">3</text>
-          <text x="210" y="70" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#92400e">Learning</text>
-          <text x="223" y="96" font-family="sans-serif" font-size="11.5" fill="#475569">学习</text>
+        <!-- Big Idea 1: Perception (Coral orb + soft eye ring) -->
+        <g transform="translate(314, 396)">
+          <circle cx="0" cy="0" r="68" fill="url(#clayCoral)"/>
+          <ellipse cx="0" cy="0" rx="32" ry="20" fill="#ffffff" opacity="0.88"/>
+          <circle cx="0" cy="0" r="12" fill="url(#clayDark)"/>
+        </g>
 
-          <rect x="291" y="0" width="88" height="120" rx="14" fill="#fce8e6"/>
-          <text x="328" y="34" font-family="sans-serif" font-size="18" font-weight="800" fill="#d93025">4</text>
-          <text x="302" y="70" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#991b1b">Interaction</text>
-          <text x="320" y="96" font-family="sans-serif" font-size="11.5" fill="#475569">交互</text>
+        <!-- Big Idea 2: Representation & Reasoning (Butter orb + compass diamond) -->
+        <g transform="translate(466, 274)">
+          <circle cx="0" cy="0" r="70" fill="url(#clayButter)"/>
+          <path d="M 0 -34 L 22 0 L 0 34 L -22 0 Z" fill="#ffffff" opacity="0.9"/>
+          <circle cx="0" cy="0" r="8" fill="url(#clayCoral)"/>
+        </g>
 
-          <rect x="388" y="0" width="88" height="120" rx="14" fill="#ede9fe"/>
-          <text x="425" y="34" font-family="sans-serif" font-size="18" font-weight="800" fill="#7c3aed">5</text>
-          <text x="410" y="70" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#5b21b6">Impact</text>
-          <text x="405" y="96" font-family="sans-serif" font-size="11.5" fill="#475569">社会影响</text>
+        <!-- Big Idea 3: Learning (Sky-Blue centerpiece orb + inner luminous ring) -->
+        <g transform="translate(640, 226)">
+          <circle cx="0" cy="0" r="82" fill="url(#clayBlue)"/>
+          <circle cx="0" cy="0" r="42" fill="none" stroke="#ffffff" stroke-width="12" stroke-opacity="0.88"/>
+          <circle cx="0" cy="0" r="16" fill="#fff4c4"/>
+        </g>
+
+        <!-- Big Idea 4: Natural Interaction (Mint orb + speech wave bars) -->
+        <g transform="translate(814, 274)">
+          <circle cx="0" cy="0" r="70" fill="url(#clayMint)"/>
+          <rect x="-28" y="-14" width="12" height="28" rx="6" fill="#ffffff" opacity="0.92"/>
+          <rect x="-6" y="-26" width="12" height="52" rx="6" fill="#ffffff" opacity="0.92"/>
+          <rect x="16" y="-18" width="12" height="36" rx="6" fill="#ffffff" opacity="0.92"/>
+        </g>
+
+        <!-- Big Idea 5: Societal Impact (Lilac orb + soft heart/star) -->
+        <g transform="translate(966, 396)">
+          <circle cx="0" cy="0" r="68" fill="url(#clayLilac)"/>
+          <path d="M 0 -34 Q 9.520000000000001 -9.520000000000001 34 0 Q 9.520000000000001 9.520000000000001 0 34 Q -9.520000000000001 9.520000000000001 -34 0 Q -9.520000000000001 -9.520000000000001 0 -34 Z" fill="#ffffff" opacity="0.92"/>
         </g>
       </g>
+
+      <!-- Small floating accent droplets -->
+      <circle cx="222" cy="242" r="20" fill="url(#clayPeach)" filter="url(#gentleDrop)"/>
+      <circle cx="1058" cy="236" r="22" fill="url(#claySky)" filter="url(#gentleDrop)"/>
+      <path d="M 640 86 Q 646.16 101.84 662 108 Q 646.16 114.16 640 130 Q 633.84 114.16 618 108 Q 633.84 101.84 640 86 Z" fill="#ffffff" opacity="0.95"/>
+      <path d="M 366 162 Q 370.48 173.52 382 178 Q 370.48 182.48 366 194 Q 361.52 182.48 350 178 Q 361.52 173.52 366 162 Z" fill="#ffffff" opacity="0.9"/>
+      <path d="M 918 166 Q 922.48 177.52 934 182 Q 922.48 186.48 918 198 Q 913.52 186.48 902 182 Q 913.52 177.52 918 166 Z" fill="#fff7cc" opacity="0.9"/>
     
-  <g transform="translate(28, 24)">
-    <rect x="0" y="0" rx="16" ry="16" width="190" height="32" fill="#ffffff" fill-opacity="0.94"/>
-    <circle cx="16" cy="16" r="5" fill="#1a73e8"/>
-    <text x="30" y="21" font-family="Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="13" font-weight="700" fill="#1e293b">AI4K12 Standards</text>
-  </g>
-  <text x="32" y="336" font-family="Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="12" font-weight="600" fill="#475569" opacity="0.85">AAAI × CSTA · The 5 Big Ideas in K–12 AI Education</text>
 </svg>

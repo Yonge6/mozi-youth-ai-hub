@@ -1,45 +1,144 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="ML Crash Course">
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="Google Machine Learning Crash Course">
   <defs>
-    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#dcfce7"/>
-      <stop offset="100%" stop-color="#dbeafe"/>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#daf0ff"/>
+      <stop offset="52%" stop-color="#e4f7f5"/>
+      <stop offset="100%" stop-color="#eef1ff"/>
     </linearGradient>
-    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
-      <circle cx="3" cy="3" r="1.4" fill="#1e8e3e" opacity="0.28"/>
-    </pattern>
-    <filter id="cardShadow" x="-10%" y="-10%" width="120%" height="125%">
-      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#0f172a" flood-opacity="0.09"/>
+    <radialGradient id="topGlow" cx="28%" cy="18%" r="65%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.62"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="floorGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#7db5d8" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#7db5d8" stop-opacity="0.28"/>
+    </linearGradient>
+    <radialGradient id="castShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#2b3042" stop-opacity="0.18"/>
+      <stop offset="60%" stop-color="#2b3042" stop-opacity="0.07"/>
+      <stop offset="100%" stop-color="#2b3042" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="glassFill" x1="15%" y1="5%" x2="85%" y2="95%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.72"/>
+      <stop offset="48%" stop-color="#ffffff" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#e8eef8" stop-opacity="0.46"/>
+    </linearGradient>
+    <linearGradient id="glassRim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.96"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#cbd5e1" stop-opacity="0.55"/>
+    </linearGradient>
+    <radialGradient id="clayCoral" cx="32%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#ffb8a4"/>
+      <stop offset="52%" stop-color="#f6866e"/>
+      <stop offset="100%" stop-color="#d96452"/>
+    </radialGradient>
+    <radialGradient id="clayPeach" cx="32%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#ffe5d2"/>
+      <stop offset="55%" stop-color="#f9ba96"/>
+      <stop offset="100%" stop-color="#e0926e"/>
+    </radialGradient>
+    <radialGradient id="clayButter" cx="32%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#fff3be"/>
+      <stop offset="55%" stop-color="#f8d269"/>
+      <stop offset="100%" stop-color="#dfa83d"/>
+    </radialGradient>
+    <radialGradient id="clayMint" cx="32%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#cff6e4"/>
+      <stop offset="55%" stop-color="#7fd5b3"/>
+      <stop offset="100%" stop-color="#53af8e"/>
+    </radialGradient>
+    <radialGradient id="claySage" cx="32%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#d8ebd9"/>
+      <stop offset="55%" stop-color="#9cc2a5"/>
+      <stop offset="100%" stop-color="#729b7e"/>
+    </radialGradient>
+    <radialGradient id="claySky" cx="32%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#d5ecff"/>
+      <stop offset="55%" stop-color="#7dbaf8"/>
+      <stop offset="100%" stop-color="#4e8cd9"/>
+    </radialGradient>
+    <radialGradient id="clayBlue" cx="32%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#b9ccff"/>
+      <stop offset="52%" stop-color="#6888f2"/>
+      <stop offset="100%" stop-color="#4360cc"/>
+    </radialGradient>
+    <radialGradient id="clayLilac" cx="32%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#e7d9ff"/>
+      <stop offset="55%" stop-color="#b393f2"/>
+      <stop offset="100%" stop-color="#8766cf"/>
+    </radialGradient>
+    <radialGradient id="clayCream" cx="32%" cy="25%" r="75%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="58%" stop-color="#f5efe6"/>
+      <stop offset="100%" stop-color="#ded4c5"/>
+    </radialGradient>
+    <radialGradient id="clayCrimson" cx="32%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#f28c98"/>
+      <stop offset="52%" stop-color="#c94b5d"/>
+      <stop offset="100%" stop-color="#962d3e"/>
+    </radialGradient>
+    <radialGradient id="clayDark" cx="35%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#45506b"/>
+      <stop offset="58%" stop-color="#252d42"/>
+      <stop offset="100%" stop-color="#141928"/>
+    </radialGradient>
+    <filter id="softDrop" x="-25%" y="-25%" width="150%" height="160%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#2a3147" flood-opacity="0.14"/>
     </filter>
-  </defs>
-  <rect width="640" height="360" fill="url(#bg)"/>
-  <rect width="640" height="360" fill="url(#dots)"/>
-  
-      <g filter="url(#cardShadow)" transform="translate(62, 78)">
-        <rect width="516" height="222" rx="20" fill="#ffffff"/>
-        <!-- Loss Curve / Gradient Descent -->
-        <rect x="26" y="26" width="268" height="170" rx="14" fill="#f8fafc" stroke="#e2e8f0"/>
-        <line x1="50" y1="168" x2="272" y2="168" stroke="#94a3b8" stroke-width="2"/>
-        <line x1="50" y1="44" x2="50" y2="168" stroke="#94a3b8" stroke-width="2"/>
-        <path d="M 58 58 Q 112 152, 260 158" fill="none" stroke="#1a73e8" stroke-width="4" stroke-linecap="round"/>
-        <circle cx="102" cy="112" r="7" fill="#d93025"/>
-        <circle cx="152" cy="144" r="7" fill="#f9ab00"/>
-        <circle cx="226" cy="156" r="8" fill="#1e8e3e"/>
-        <text x="150" y="54" font-family="sans-serif" font-size="12" font-weight="700" fill="#1a73e8">Gradient Descent</text>
-
-        <!-- Python Colab block -->
-        <rect x="314" y="26" width="176" height="170" rx="14" fill="#0f172a"/>
-        <text x="330" y="54" font-family="monospace" font-size="12" font-weight="700" fill="#4ade80">colab.py</text>
-        <text x="330" y="84" font-family="monospace" font-size="11.5" fill="#93c5fd">import keras</text>
-        <text x="330" y="106" font-family="monospace" font-size="11.5" fill="#e2e8f0">model.fit(</text>
-        <text x="342" y="126" font-family="monospace" font-size="11.5" fill="#fde047">x_train,</text>
-        <text x="342" y="146" font-family="monospace" font-size="11.5" fill="#fde047">epochs=10</text>
-        <text x="330" y="166" font-family="monospace" font-size="11.5" fill="#e2e8f0">)</text>
-      </g>
+    <filter id="gentleDrop" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#2a3147" flood-opacity="0.12"/>
+    </filter>
+    <filter id="glowSoft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="10" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
     
-  <g transform="translate(28, 24)">
-    <rect x="0" y="0" rx="16" ry="16" width="186" height="32" fill="#ffffff" fill-opacity="0.92"/>
-    <circle cx="16" cy="16" r="5" fill="#1e8e3e"/>
-    <text x="30" y="21" font-family="Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="13" font-weight="700" fill="#1e293b">ML Crash Course</text>
-  </g>
-  <text x="32" y="336" font-family="Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="12" font-weight="600" fill="#475569" opacity="0.85">Google Developers · Official Chinese UI · Python &amp; Colab Labs</text>
+      <linearGradient id="mlCurve" x1="0%" y1="50%" x2="100%" y2="50%">
+        <stop offset="0%" stop-color="#6888f2"/>
+        <stop offset="50%" stop-color="#63cba8"/>
+        <stop offset="100%" stop-color="#f6866e"/>
+      </linearGradient>
+    
+  </defs>
+  <rect width="1280" height="720" fill="url(#bgGrad)"/>
+  <rect width="1280" height="720" fill="url(#topGlow)"/>
+  <rect x="0" y="490" width="1280" height="230" fill="url(#floorGrad)"/>
+  
+      <ellipse cx="640" cy="592" rx="350" ry="38" fill="url(#castShadow)"/>
+
+      <!-- Frosted Glass Isometric Platform -->
+      <g filter="url(#softDrop)">
+        <path d="M 240 448 L 640 318 L 1040 448 L 640 578 Z" fill="url(#glassFill)" stroke="url(#glassRim)" stroke-width="4"/>
+        <!-- Subtle soft grid lines on glass -->
+        <g stroke="#ffffff" stroke-opacity="0.58" stroke-width="2">
+          <line x1="340" y1="416" x2="740" y2="546"/>
+          <line x1="440" y1="383" x2="840" y2="513"/>
+          <line x1="540" y1="351" x2="940" y2="481"/>
+          <line x1="340" y1="481" x2="740" y2="351"/>
+          <line x1="440" y1="513" x2="840" y2="383"/>
+          <line x1="540" y1="546" x2="940" y2="416"/>
+        </g>
+
+        <!-- Sculptural 3D regression / loss curve ribbon -->
+        <path d="M 285 456 C 405 446, 445 246, 590 278 C 722 308, 765 408, 868 258 C 915 190, 962 178, 995 174"
+              fill="none" stroke="url(#mlCurve)" stroke-width="26" stroke-linecap="round"/>
+        <path d="M 285 450 C 405 440, 445 240, 590 272 C 722 302, 765 402, 868 252 C 915 184, 962 172, 995 168"
+              fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="8" stroke-linecap="round"/>
+
+        <!-- Floating 3D clay data orbs -->
+        <circle cx="356" cy="396" r="28" fill="url(#clayBlue)"/>
+        <circle cx="478" cy="242" r="34" fill="url(#claySky)"/>
+        <circle cx="614" cy="316" r="30" fill="url(#clayMint)"/>
+        <circle cx="752" cy="382" r="28" fill="url(#clayButter)"/>
+        <circle cx="888" cy="236" r="38" fill="url(#clayCoral)"/>
+        <circle cx="670" cy="204" r="20" fill="url(#clayLilac)"/>
+        <circle cx="430" cy="368" r="18" fill="url(#clayMint)"/>
+      </g>
+
+      <path d="M 968 110 Q 974.72 127.28 992 134 Q 974.72 140.72 968 158 Q 961.28 140.72 944 134 Q 961.28 127.28 968 110 Z" fill="#ffffff" opacity="0.95"/>
+      <path d="M 308 230 Q 313.6 244.4 328 250 Q 313.6 255.6 308 270 Q 302.4 255.6 288 250 Q 302.4 244.4 308 230 Z" fill="#ffffff" opacity="0.9"/>
+      <path d="M 796 163 Q 800.2 173.8 811 178 Q 800.2 182.2 796 193 Q 791.8 182.2 781 178 Q 791.8 173.8 796 163 Z" fill="#fff4cc" opacity="0.9"/>
+    
 </svg>
