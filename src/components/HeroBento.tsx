@@ -88,8 +88,8 @@ export function HeroBento({ lang }: HeroBentoProps) {
             </p>
 
             <div className="hero-cta-row">
-              <a href="#google" className="mozi-btn mozi-btn--dark">
-                <span>{lang === 'en' ? 'Google videos & games' : 'Google 视频与游戏'}</span>
+              <a href="#google-videos" className="mozi-btn mozi-btn--dark">
+                <span>{lang === 'en' ? 'Watch Google videos' : '看 Google 视频'}</span>
                 <ArrowRight size={16} aria-hidden="true" />
               </a>
               <a href="#matcher" className="mozi-btn mozi-btn--white">

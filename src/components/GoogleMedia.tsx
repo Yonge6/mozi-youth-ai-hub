@@ -1,127 +1,119 @@
 import { useState } from 'react';
-import { ArrowUpRight, Gamepad2, Play } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, Play } from 'lucide-react';
 import { COURSES, getCourseCover } from '../data/courses';
+import { GOOGLE_GAMES, GOOGLE_VIDEOS } from '../data/google-media';
 import type { LangMode } from '../data/i18n';
 
-const VIDEOS = [
-  {
-    id: '-7cce7LrQy4',
-    courseId: 'experience-ai',
-    url: 'https://experience-ai.org/en-US/units/foundations-of-ai-11-14/lessons/1',
-    title: { zh: 'Experience AI · 什么是 AI？', en: 'Experience AI · What is AI?' },
-    detail: {
-      zh: 'Google DeepMind 与树莓派基金会 · 从日常例子认识 AI。',
-      en: 'Google DeepMind and the Raspberry Pi Foundation · Meet AI through everyday examples.',
-    },
-  },
-  {
-    id: 'lNGMGvk0vu8',
-    courseId: 'ai-quests',
-    url: 'https://www.youtube.com/watch?v=lNGMGvk0vu8',
-    title: { zh: 'AI Quests · 官方导览', en: 'AI Quests · Official introduction' },
-    detail: {
-      zh: 'Google Research · 了解游戏任务和背后的教学设计。',
-      en: 'Google Research · See how the quests teach AI through play.',
-    },
-  },
-  {
-    id: 'T2qQGqZxkD0',
-    courseId: 'teachable-machine',
-    url: 'https://www.youtube.com/watch?v=T2qQGqZxkD0',
-    title: { zh: 'Teachable Machine · 零代码示范', en: 'Teachable Machine · No-code demo' },
-    detail: {
-      zh: 'Google Creative Lab · 看看怎样用照片或声音训练模型。',
-      en: 'Google Creative Lab · See how images and sounds can train a model.',
-    },
-  },
-] as const;
+const PAGE_SIZE = 3;
 
-const GAMES = [
-  {
-    url: 'https://quickdraw.withgoogle.com/',
-    title: { zh: 'Quick, Draw! · AI 猜画', en: 'Quick, Draw! · AI guessing game' },
-    detail: {
-      zh: '小学入门 · 20 秒画出题目，看 AI 能不能猜中。',
-      en: 'Primary starter · Sketch in 20 seconds and see what AI guesses.',
-    },
-  },
-  {
-    url: 'https://research.google/ai-quests/intl/en_us/quest/polar-peaks',
-    title: { zh: 'AI Quests · 科研探索任务', en: 'AI Quests · Research missions' },
-    detail: {
-      zh: '11–14 岁 · 进入 Polar Peaks 任务，探索 AI 如何帮助研究大脑。',
-      en: 'Ages 11–14 · Open Polar Peaks and explore how AI helps study the brain.',
-    },
-  },
-  {
-    url: 'https://beinternetawesome.withgoogle.com/en_us/interland',
-    title: { zh: 'Interland · 网络安全冒险', en: 'Interland · Online safety adventure' },
-    detail: {
-      zh: '小学入门 · 闯关练习辨别假消息和保护个人信息。',
-      en: 'Primary starter · Spot misleading information and protect personal details.',
-    },
-  },
-] as const;
+function focusAddedCard(id: string) {
+  window.requestAnimationFrame(() => {
+    const card = document.getElementById(id);
+    card?.focus({ preventScroll: true });
+    card?.scrollIntoView({ block: 'nearest' });
+  });
+}
+
+function MediaPagination({
+  hasMore, listId, label, status, onMore,
+}: {
+  hasMore: boolean;
+  listId: string;
+  label: string;
+  status: string;
+  onMore: () => void;
+}) {
+  return (
+    <div className="google-media-pagination">
+      {hasMore && (
+        <button type="button" className="mozi-btn mozi-btn--white" aria-controls={listId} onClick={onMore}>
+          {label}<ChevronDown size={17} aria-hidden="true" />
+        </button>
+      )}
+      <span role="status">{status}</span>
+    </div>
+  );
+}
 
 export function GoogleMedia({ lang }: { lang: LangMode }) {
   const [activeVideo, setActiveVideo] = useState<string | null>(null);
+  const [failedVideo, setFailedVideo] = useState<string | null>(null);
+  const [videoCount, setVideoCount] = useState(PAGE_SIZE);
+  const [gameCount, setGameCount] = useState(PAGE_SIZE);
   const isEnglish = lang === 'en';
   const playVideo = isEnglish ? 'Play video' : '播放视频';
   const playGame = isEnglish ? 'Play on official site' : '在官网开玩';
+  const shownVideos = Math.min(videoCount, GOOGLE_VIDEOS.length);
+  const shownGames = Math.min(gameCount, GOOGLE_GAMES.length);
 
   return (
-    <section id="google" className="section google-media-section" aria-labelledby="google-media-title">
-      <div className="container">
-        <div className="section-head">
-          <div>
-            <h2 id="google-media-title" className="section-title">
-              {isEnglish ? 'Google videos & games' : 'Google 视频与游戏'}
-            </h2>
-            <p className="section-desc">
-              {isEnglish ? 'Play a video here or jump into a Google game.' : '在这里播放视频，或直接进入 Google 游戏。'}
-            </p>
+    <div id="google" className="google-media-section">
+      <section id="google-videos" className="section google-media-part" aria-labelledby="google-videos-title">
+        <div className="container">
+          <div className="section-head">
+            <div>
+              <h2 id="google-videos-title" className="section-title">
+                {isEnglish ? 'Official videos' : 'Google 官方视频'}
+              </h2>
+              <p className="section-desc">
+                {isEnglish
+                  ? 'Watch Google’s demos here. YouTube lessons also have a direct link to the original.'
+                  : '点击观看 Google 官方演示。YouTube 课程也可直接打开原片。'}
+              </p>
+            </div>
           </div>
-          <nav className="google-media-jumps" aria-label={isEnglish ? 'Explore Google resources' : '切换 Google 资源'}>
-            <a href="#google-videos">{isEnglish ? 'Watch videos' : '看视频'}</a>
-            <a href="#google-games" onClick={() => setActiveVideo(null)}>{isEnglish ? 'Play games' : '玩游戏'}</a>
-          </nav>
-        </div>
-
-        <section id="google-videos" className="google-media-part" aria-labelledby="google-videos-title">
-          <h3 id="google-videos-title" className="google-media-heading">
-            <Play size={20} aria-hidden="true" />{isEnglish ? 'Official videos' : 'Google 官方视频'}
-          </h3>
-          <div className="google-media-grid">
-            {VIDEOS.map((video) => {
+          <div id="google-video-list" className="google-media-grid">
+            {GOOGLE_VIDEOS.slice(0, shownVideos).map((video) => {
               const playing = activeVideo === video.id;
+              const hasError = playing && failedVideo === video.id;
               const course = COURSES.find(({ id }) => id === video.courseId);
+              const poster = video.poster ?? (course && getCourseCover(course));
 
               return (
                 <article className="google-video-card" key={video.id}>
                   <div className="google-video-frame">
-                    {playing ? (
-                      <iframe
-                        src={'https://www.youtube-nocookie.com/embed/' + video.id + '?autoplay=1&playsinline=1&rel=0'}
-                        title={video.title[lang]}
-                        allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-                        referrerPolicy="strict-origin-when-cross-origin"
-                        allowFullScreen
-                      />
+                    {hasError ? (
+                      <p className="google-video-error" role="status">
+                        {isEnglish ? 'Video unavailable here. Open the official source below.' : '视频暂时无法加载，可打开下方的官方来源观看。'}
+                      </p>
+                    ) : playing ? (
+                      video.mp4Url ? (
+                        <video
+                          src={video.mp4Url}
+                          poster={poster}
+                          aria-label={video.title[lang]}
+                          controls
+                          autoPlay
+                          playsInline
+                          onError={() => setFailedVideo(video.id)}
+                        />
+                      ) : (
+                        <iframe
+                          src={'https://www.youtube-nocookie.com/embed/' + video.id + '?autoplay=1&playsinline=1&rel=0'}
+                          title={video.title[lang]}
+                          allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                          referrerPolicy="strict-origin-when-cross-origin"
+                          allowFullScreen
+                        />
+                      )
                     ) : (
                       <button
                         type="button"
                         className="google-video-trigger"
                         id={'google-play-' + video.id}
                         aria-label={playVideo + ' · ' + video.title[lang]}
-                        onClick={() => setActiveVideo(video.id)}
+                        onClick={() => {
+                          setFailedVideo(null);
+                          setActiveVideo(video.id);
+                        }}
                       >
-                        {course && <img src={getCourseCover(course)} alt="" loading="lazy" decoding="async" />}
+                        {poster && <img src={poster} alt="" loading="lazy" decoding="async" />}
                         <span><Play size={17} fill="currentColor" aria-hidden="true" />{playVideo}</span>
                       </button>
                     )}
                   </div>
                   <div className="google-media-body">
-                    <h4>{video.title[lang]}</h4>
+                    <h3>{video.title[lang]}</h3>
                     <p>{video.detail[lang]}</p>
                     <div className="google-video-actions">
                       {playing && (
@@ -137,8 +129,16 @@ export function GoogleMedia({ lang }: { lang: LangMode }) {
                           {isEnglish ? 'Close player' : '关闭播放器'}
                         </button>
                       )}
-                      <a href={video.url} target="_blank" rel="noopener noreferrer">
-                        {isEnglish ? 'Original source' : '官方来源'}<ArrowUpRight size={15} aria-hidden="true" />
+                      <a
+                        href={video.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() => setActiveVideo(null)}
+                      >
+                        {video.mp4Url
+                          ? isEnglish ? 'Original source' : '官方来源'
+                          : isEnglish ? 'Watch on YouTube' : '在 YouTube 播放'}
+                        <ArrowUpRight size={15} aria-hidden="true" />
                       </a>
                     </div>
                   </div>
@@ -146,30 +146,55 @@ export function GoogleMedia({ lang }: { lang: LangMode }) {
               );
             })}
           </div>
-        </section>
+          <MediaPagination
+            hasMore={shownVideos < GOOGLE_VIDEOS.length}
+            listId="google-video-list"
+            label={isEnglish ? 'Load more videos' : '加载更多视频'}
+            status={isEnglish ? `${shownVideos} of ${GOOGLE_VIDEOS.length} videos` : `已显示 ${shownVideos} / ${GOOGLE_VIDEOS.length} 个视频`}
+            onMore={() => {
+              setVideoCount(shownVideos + PAGE_SIZE);
+              focusAddedCard('google-play-' + GOOGLE_VIDEOS[shownVideos].id);
+            }}
+          />
+        </div>
+      </section>
 
-        <section id="google-games" className="google-media-part" aria-labelledby="google-games-title">
-          <h3 id="google-games-title" className="google-media-heading">
-            <Gamepad2 size={21} aria-hidden="true" />{isEnglish ? 'Interactive games' : 'Google 互动游戏'}
-          </h3>
-          <div className="google-media-grid">
-            {GAMES.map(({ url, title, detail }) => (
+      <section id="google-games" className="section google-media-part" aria-labelledby="google-games-title">
+        <div className="container">
+          <div className="section-head">
+            <h2 id="google-games-title" className="section-title">
+              {isEnglish ? 'Interactive games' : 'Google 互动游戏'}
+            </h2>
+          </div>
+          <div id="google-game-list" className="google-media-grid">
+            {GOOGLE_GAMES.slice(0, shownGames).map(({ id, url, title, detail }) => (
               <a
                 className="google-game-card"
+                id={'google-game-' + id}
                 href={url}
-                key={url}
+                key={id}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setActiveVideo(null)}
               >
-                <h4>{title[lang]}</h4>
+                <h3>{title[lang]}</h3>
                 <p>{detail[lang]}</p>
                 <span>{playGame}<ArrowUpRight size={16} aria-hidden="true" /></span>
               </a>
             ))}
           </div>
-        </section>
-      </div>
-    </section>
+          <MediaPagination
+            hasMore={shownGames < GOOGLE_GAMES.length}
+            listId="google-game-list"
+            label={isEnglish ? 'Load more games' : '加载更多游戏'}
+            status={isEnglish ? `${shownGames} of ${GOOGLE_GAMES.length} games` : `已显示 ${shownGames} / ${GOOGLE_GAMES.length} 个游戏`}
+            onMore={() => {
+              setGameCount(shownGames + PAGE_SIZE);
+              focusAddedCard('google-game-' + GOOGLE_GAMES[shownGames].id);
+            }}
+          />
+        </div>
+      </section>
+    </div>
   );
 }

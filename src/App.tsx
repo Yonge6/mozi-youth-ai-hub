@@ -389,7 +389,9 @@ export default function App() {
         {/* Clean Mozi-Style Hero Banner + 4 Pastel Stats + Marquee */}
         <HeroBento lang={lang} />
 
-        {/* Second Screen: Quick Course Matcher (Top 3 Picks) in Mozi Bento Style */}
+        <GoogleMedia lang={lang} />
+
+        {/* Quick Course Matcher (Top 3 Picks) */}
         <CourseMatcher
           role={matcherRole}
           age={matcherAge}
@@ -636,8 +638,6 @@ export default function App() {
             )}
           </div>
         </section>
-
-        <GoogleMedia lang={lang} />
 
         {/* Bilingual Synced Video Classroom (auto-shown once real videos are published) */}
         {hasPublishedVideos && (
