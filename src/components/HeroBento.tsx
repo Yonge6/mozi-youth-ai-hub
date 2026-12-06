@@ -120,7 +120,7 @@ export function HeroBento({ lang }: HeroBentoProps) {
               </a>
               <a href="#mozi" className="mozi-btn mozi-btn--blue">
                 <Sparkles size={15} />
-                <span>{lang === 'en' ? 'Explore Mozi AI Studio' : '了解墨子AI造物'}</span>
+                <span>{lang === 'en' ? 'Explore Mozi AI Maker' : '了解墨子AI造物'}</span>
               </a>
             </div>
           </div>

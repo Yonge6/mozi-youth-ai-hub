@@ -75,7 +75,7 @@ export function LearningPlanDrawer({
 
     const footer =
       lang === 'en'
-        ? '\nCurated via Mozi AI · Global Youth AI Hub'
+        ? '\nCurated via Mozi AI Maker · Global Youth AI Hub'
         : '\n整理自「墨子AI造物 · 全球顶尖青少年 AI 教育导航」';
 
     try {

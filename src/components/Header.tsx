@@ -33,8 +33,8 @@ export function Header({
             </span>
             <span className="brand-sub">
               {lang === 'en'
-                ? 'Mozi AI · Global Youth AI Hub'
-                : '全球顶尖免费青少年 AI 资源库'}
+                ? 'Raising inventors for the AI era · Free Curated Courses'
+                : '公益精选 · 让每个孩子零门槛学好 AI'}
             </span>
           </div>
         </a>
@@ -58,7 +58,7 @@ export function Header({
             {lang === 'en' ? 'Playbook' : '上手锦囊'}
           </a>
           <a href="#mozi" className={activeSection === 'mozi' ? 'is-current' : ''}>
-            {lang === 'en' ? 'Mozi Studio' : '墨子AI造物'}
+            {lang === 'en' ? 'Mozi AI Maker' : '墨子AI造物'}
           </a>
         </nav>
 

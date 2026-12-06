@@ -109,7 +109,7 @@ export interface SiteStrings {
 export const SITE_STRINGS: SiteStrings = {
   brandTitle: {
     zh: '墨子AI造物 · 全球顶尖青少年 AI 教育导航',
-    en: 'Mozi AI · Global Youth AI Hub',
+    en: 'Mozi AI Maker · Global Youth AI Hub',
   },
   brandSub: {
     zh: '哈佛 · MIT · 斯坦福 · Google · Code.org 免费资源库',
@@ -304,7 +304,7 @@ export const SITE_STRINGS: SiteStrings = {
   footer: {
     brand: {
       zh: '墨子AI造物 · 全球顶尖青少年 AI 教育导航',
-      en: 'Mozi AI · Global Youth AI Hub',
+      en: 'Mozi AI Maker · Global Youth AI Hub',
     },
     note: {
       zh: '本站为非官方信息汇总与学习导航站，旨在帮助中国家长、学生与老师系统发现全球顶尖免费青少年 AI 教育资源。所有课程内容、视频、平台服务及商标均归 Google、哈佛大学、Common Sense Media、MIT RAISE、斯坦福大学、赫尔辛基大学、Code.org、AI4K12 等原版权方所有。',

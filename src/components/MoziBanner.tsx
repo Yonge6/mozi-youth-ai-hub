@@ -31,7 +31,7 @@ export function MoziBanner({ lang }: MoziBannerProps) {
                 <>
                   Ready to Build Real AI Projects?
                   <br />
-                  Explore <span className="grad-text">Mozi AI Studio</span>
+                  Explore <span className="grad-text">Mozi AI Maker</span>
                 </>
               ) : (
                 <>
@@ -72,11 +72,11 @@ export function MoziBanner({ lang }: MoziBannerProps) {
                 </span>
                 <div>
                   <div className="mozi-promo-name">
-                    {lang === 'en' ? 'Mozi AI Studio' : '墨子AI造物'}
+                    {lang === 'en' ? 'Mozi AI Maker' : '墨子AI造物'}
                   </div>
                   <div className="mozi-promo-sub">
                     {lang === 'en'
-                      ? 'Raising Builders of the AI Era'
+                      ? 'Raising inventors for the AI era'
                       : '培养 AI 时代的发明家'}
                   </div>
                 </div>
