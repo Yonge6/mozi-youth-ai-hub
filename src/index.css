@@ -2193,6 +2193,100 @@ input {
   text-decoration: underline;
 }
 
+.wodemac-ad {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.82fr);
+  overflow: hidden;
+  margin-top: 16px;
+  border-radius: var(--r);
+  background: #1d1410;
+  color: #fff7ee;
+  scroll-margin-top: 84px;
+}
+
+.wodemac-ad-content {
+  z-index: 1;
+  align-self: center;
+  padding: clamp(20px, 3vw, 36px);
+}
+
+.wodemac-ad-brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 14px;
+  font-weight: 750;
+}
+
+.wodemac-ad-label {
+  padding: 2px 7px;
+  border: 1px solid #c99f7b;
+  border-radius: 6px;
+  color: #ffe1c7;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.wodemac-ad h3 {
+  margin: 8px 0;
+  font-size: clamp(23px, 3vw, 36px);
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+
+.wodemac-ad p {
+  max-width: 49ch;
+  margin: 0 0 14px;
+  color: #ebd9ca;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.wodemac-ad-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 5px 14px;
+  border-radius: 12px;
+  background: #ffd1a4;
+  color: #25130c;
+  font-size: 14px;
+  font-weight: 750;
+}
+
+.wodemac-ad-cta:hover {
+  background: #ffe4c9;
+}
+
+.wodemac-ad-cta:focus-visible {
+  outline-color: #ffe4c9;
+}
+
+.wodemac-ad-visual {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 64%;
+}
+
+.wodemac-ad-visual img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right 53%;
+}
+
+.wodemac-ad-visual::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #1d1410 0%, transparent 46%);
+}
+
 .mozi-contact {
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
@@ -3808,6 +3902,7 @@ input {
 
   .section,
   .mozi-hero-sec,
+  .wodemac-ad,
   .mozi-contact {
     scroll-margin-top: calc(74px + env(safe-area-inset-top));
   }
@@ -4126,6 +4221,26 @@ input {
 
   .mozi-promo-metrics > div {
     padding: 8px 3px;
+  }
+
+  .wodemac-ad {
+    grid-template-columns: 1fr;
+    margin-top: 10px;
+    border-radius: 20px;
+  }
+
+  .wodemac-ad-content {
+    padding: 16px 16px 10px;
+  }
+
+  .wodemac-ad-visual {
+    position: relative;
+    width: 100%;
+    height: clamp(122px, 39vw, 210px);
+  }
+
+  .wodemac-ad-visual::after {
+    background: linear-gradient(180deg, #1d1410 0%, transparent 24%);
   }
 
   .mozi-contact {

@@ -116,6 +116,41 @@ export function MoziBanner({ lang }: MoziBannerProps) {
             </div>
           </div>
         </div>
+        <aside id="wodemac" className="wodemac-ad" aria-labelledby="wodemac-ad-title">
+          <div className="wodemac-ad-content">
+            <div className="wodemac-ad-brand">
+              <span className="wodemac-ad-label">{lang === 'en' ? 'Advertisement' : '广告'}</span>
+              <span>WodeMac</span>
+            </div>
+            <h3 id="wodemac-ad-title">
+              {lang === 'en' ? 'A dedicated Mac for AI development' : '给 AI 开发一台独享的 Mac'}
+            </h3>
+            <p>
+              {lang === 'en'
+                ? 'Rent a Mac mini hosted in California with Claude Code and Codex preinstalled. Connect remotely to build and test your projects.'
+                : '美国加州独享 Mac mini，预装 Claude Code 和 Codex。远程连接，随时写代码、跑构建和测试。'}
+            </p>
+            <a
+              className="wodemac-ad-cta"
+              href={lang === 'en' ? 'https://wodemac.com/en.html#pricing' : 'https://wodemac.com/#pricing'}
+              target="_blank"
+              rel="sponsored noopener"
+            >
+              {lang === 'en' ? 'View rental plans' : '查看租赁方案'}
+              <ArrowUpRight size={16} aria-hidden="true" />
+            </a>
+          </div>
+          <div className="wodemac-ad-visual" aria-hidden="true">
+            <img
+              src={import.meta.env.BASE_URL + 'wodemac/mac-mini.webp'}
+              alt=""
+              width="1440"
+              height="1090"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+        </aside>
         <MoziContact lang={lang} />
       </div>
     </section>
