@@ -3114,13 +3114,10 @@ input {
 
 .google-video-card,
 .google-game-card {
+  overflow: hidden;
   border: 1px solid var(--hair);
   border-radius: 18px;
   background: var(--surface);
-}
-
-.google-video-card {
-  overflow: hidden;
 }
 
 .google-video-frame {
@@ -3192,7 +3189,7 @@ input {
 }
 
 .google-media-body,
-.google-game-card {
+.google-game-body {
   padding: 13px 14px;
 }
 
@@ -3240,15 +3237,29 @@ input {
 .google-game-card {
   display: flex;
   flex-direction: column;
-  gap: 3px;
   background: var(--parent-soft);
+}
+
+.google-game-cover {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.google-game-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 3px;
 }
 
 .google-game-card:hover {
   border-color: var(--par-ink);
 }
 
-.google-game-card > span {
+.google-game-body > span {
   display: inline-flex;
   align-items: center;
   gap: 6px;

@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { ArrowUpRight, ChevronDown, Play } from 'lucide-react';
-import { COURSES, getCourseCover } from '../data/courses';
 import { GOOGLE_GAMES, GOOGLE_VIDEOS } from '../data/google-media';
 import type { LangMode } from '../data/i18n';
 
 const PAGE_SIZE = 3;
+const COVER_BASE = import.meta.env.BASE_URL + 'covers/google/';
 
 function focusAddedCard(id: string) {
   window.requestAnimationFrame(() => {
@@ -66,8 +66,7 @@ export function GoogleMedia({ lang }: { lang: LangMode }) {
             {GOOGLE_VIDEOS.slice(0, shownVideos).map((video) => {
               const playing = activeVideo === video.id;
               const hasError = playing && failedVideo === video.id;
-              const course = COURSES.find(({ id }) => id === video.courseId);
-              const poster = video.poster ?? (course && getCourseCover(course));
+              const poster = COVER_BASE + 'video-' + video.id + '.webp';
 
               return (
                 <article className="google-video-card" key={video.id}>
@@ -107,7 +106,7 @@ export function GoogleMedia({ lang }: { lang: LangMode }) {
                           setActiveVideo(video.id);
                         }}
                       >
-                        {poster && <img src={poster} alt="" loading="lazy" decoding="async" />}
+                        <img src={poster} alt="" width={640} height={360} loading="lazy" decoding="async" />
                         <span><Play size={17} fill="currentColor" aria-hidden="true" />{playVideo}</span>
                       </button>
                     )}
@@ -177,9 +176,20 @@ export function GoogleMedia({ lang }: { lang: LangMode }) {
                 rel="noopener noreferrer"
                 onClick={() => setActiveVideo(null)}
               >
-                <h3>{title[lang]}</h3>
-                <p>{detail[lang]}</p>
-                <span>{playGame}<ArrowUpRight size={16} aria-hidden="true" /></span>
+                <img
+                  className="google-game-cover"
+                  src={COVER_BASE + 'game-' + id + '.webp'}
+                  alt=""
+                  width={640}
+                  height={360}
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div className="google-game-body">
+                  <h3>{title[lang]}</h3>
+                  <p>{detail[lang]}</p>
+                  <span>{playGame}<ArrowUpRight size={16} aria-hidden="true" /></span>
+                </div>
               </a>
             ))}
           </div>

@@ -2,12 +2,10 @@ type MediaText = { zh: string; en: string };
 
 type GoogleVideo = {
   id: string;
-  courseId: string;
   url: string;
   title: MediaText;
   detail: MediaText;
   mp4Url?: string;
-  poster?: string;
 };
 
 const GOOGLE_BLOG_MEDIA = 'https://storage.googleapis.com/gweb-uniblog-publish-prod/';
@@ -15,10 +13,8 @@ const GOOGLE_BLOG_MEDIA = 'https://storage.googleapis.com/gweb-uniblog-publish-p
 export const GOOGLE_VIDEOS: readonly GoogleVideo[] = [
   {
     id: 'ai-quests-preview',
-    courseId: 'ai-quests',
     url: 'https://blog.google/products-and-platforms/products/education/ai-quests/',
     mp4Url: GOOGLE_BLOG_MEDIA + 'original_videos/ai-quests-hero-title-blog-post-long-optmised.mp4',
-    poster: GOOGLE_BLOG_MEDIA + 'images/video_3277_wagtailvideo-2z5egywt.width-1400.format-webp.webp',
     title: { zh: 'AI Quests · 游戏预览', en: 'AI Quests · Gameplay preview' },
     detail: {
       zh: '看看玩家怎样探索场景、收集数据，完成 AI 科研任务。',
@@ -27,7 +23,6 @@ export const GOOGLE_VIDEOS: readonly GoogleVideo[] = [
   },
   {
     id: 'polar-peaks-preview',
-    courseId: 'ai-quests',
     url: 'https://blog.google/products-and-platforms/products/education/ai-quests-polar-peaks/',
     mp4Url: GOOGLE_BLOG_MEDIA + 'original_videos/Gameplay.mp4',
     title: { zh: 'Polar Peaks · 用 AI 研究大脑', en: 'Polar Peaks · Study the brain with AI' },
@@ -38,10 +33,8 @@ export const GOOGLE_VIDEOS: readonly GoogleVideo[] = [
   },
   {
     id: 'splash-canvas-preview',
-    courseId: 'arts-culture-ai-experiments',
     url: 'https://blog.google/company-news/outreach-and-initiatives/arts-culture/splash-canvas/',
     mp4Url: GOOGLE_BLOG_MEDIA + 'original_videos/SplashCanvas_Keyword_01.mp4',
-    poster: GOOGLE_BLOG_MEDIA + 'images/video_5058_wagtailvideo-3mcvncr5.width-1400.format-webp.webp',
     title: { zh: 'Splash Canvas · 跟 AI 海洋生物一起作画', en: 'Splash Canvas · Paint with AI sea creatures' },
     detail: {
       zh: '看章鱼、乌贼和海龟怎样在画布上混合颜色，画出抽象作品。',
@@ -50,10 +43,8 @@ export const GOOGLE_VIDEOS: readonly GoogleVideo[] = [
   },
   {
     id: 'dusky-dunes-preview',
-    courseId: 'ai-quests',
     url: 'https://blog.google/products-and-platforms/products/education/next-gen-computer-science-innovators/',
     mp4Url: GOOGLE_BLOG_MEDIA + 'original_videos/ai-quests-dusky-dunes-google-keynote-HERO-04.mp4',
-    poster: GOOGLE_BLOG_MEDIA + 'images/video_3786_wagtailvideo-c44eyb_p.width-1400.format-webp.webp',
     title: { zh: 'Dusky Dunes · AI 任务预览', en: 'Dusky Dunes · AI Quest preview' },
     detail: {
       zh: '看 Google 的 AI Quests 如何把眼病筛查做成科研游戏。',
@@ -62,7 +53,6 @@ export const GOOGLE_VIDEOS: readonly GoogleVideo[] = [
   },
   {
     id: 'doodle-guide-preview',
-    courseId: 'arts-culture-ai-experiments',
     url: 'https://blog.google/company-news/outreach-and-initiatives/arts-culture/4-experimentations-with-voice-ai-models-to-help-you-explore-culture/',
     mp4Url: GOOGLE_BLOG_MEDIA + 'original_videos/DoodleGuide_Mobile_Keyword_Final.mp4',
     title: { zh: 'Doodle Guide · AI 怎样给画画提建议？', en: 'Doodle Guide · Drawing feedback with AI' },
@@ -73,7 +63,6 @@ export const GOOGLE_VIDEOS: readonly GoogleVideo[] = [
   },
   {
     id: 'mice-in-the-museum-preview',
-    courseId: 'arts-culture-ai-experiments',
     url: 'https://blog.google/company-news/outreach-and-initiatives/arts-culture/4-experimentations-with-voice-ai-models-to-help-you-explore-culture/',
     mp4Url: GOOGLE_BLOG_MEDIA + 'original_videos/MiceInTheMuseum_Mobile_Keyword_Final.mp4',
     title: { zh: 'Mice in the Museum · AI 小鼠讲艺术', en: 'Mice in the Museum · AI mice talk about art' },
@@ -84,7 +73,6 @@ export const GOOGLE_VIDEOS: readonly GoogleVideo[] = [
   },
   {
     id: '-7cce7LrQy4',
-    courseId: 'experience-ai',
     url: 'https://www.youtube.com/watch?v=-7cce7LrQy4',
     title: { zh: 'Experience AI · 什么是 AI？', en: 'Experience AI · What is AI?' },
     detail: {
@@ -94,7 +82,6 @@ export const GOOGLE_VIDEOS: readonly GoogleVideo[] = [
   },
   {
     id: 'lNGMGvk0vu8',
-    courseId: 'ai-quests',
     url: 'https://www.youtube.com/watch?v=lNGMGvk0vu8',
     title: { zh: 'AI Quests · 官方导览', en: 'AI Quests · Official introduction' },
     detail: {
@@ -104,7 +91,6 @@ export const GOOGLE_VIDEOS: readonly GoogleVideo[] = [
   },
   {
     id: 'T2qQGqZxkD0',
-    courseId: 'teachable-machine',
     url: 'https://www.youtube.com/watch?v=T2qQGqZxkD0',
     title: { zh: 'Teachable Machine · 零代码示范', en: 'Teachable Machine · No-code demo' },
     detail: {
@@ -114,7 +100,6 @@ export const GOOGLE_VIDEOS: readonly GoogleVideo[] = [
   },
   {
     id: 'OknB7RH0Bbk',
-    courseId: 'experience-ai',
     url: 'https://www.youtube.com/watch?v=OknB7RH0Bbk',
     title: { zh: 'Experience AI · 机器如何学习？', en: 'Experience AI · How do machines learn?' },
     detail: {
@@ -124,7 +109,6 @@ export const GOOGLE_VIDEOS: readonly GoogleVideo[] = [
   },
   {
     id: 'MANoa78BQAQ',
-    courseId: 'experience-ai',
     url: 'https://www.youtube.com/watch?v=MANoa78BQAQ',
     title: { zh: 'Experience AI · AI 的偏见从哪来？', en: 'Experience AI · Bias in, bias out' },
     detail: {
@@ -134,7 +118,6 @@ export const GOOGLE_VIDEOS: readonly GoogleVideo[] = [
   },
   {
     id: 'Nw6pbtDbf8E',
-    courseId: 'ai-quests',
     url: 'https://www.youtube.com/watch?v=Nw6pbtDbf8E',
     title: { zh: 'AI 怎样预测洪水？', en: 'How AI is helping forecast floods' },
     detail: {
@@ -144,7 +127,6 @@ export const GOOGLE_VIDEOS: readonly GoogleVideo[] = [
   },
   {
     id: 'KJj2U7XuHdo',
-    courseId: 'be-internet-awesome',
     url: 'https://www.youtube.com/watch?v=KJj2U7XuHdo',
     title: { zh: 'Interland · 网络安全闯关预告', en: 'Interland · Official gameplay trailer' },
     detail: {
@@ -154,7 +136,6 @@ export const GOOGLE_VIDEOS: readonly GoogleVideo[] = [
   },
   {
     id: 'nAgdT-YO_nc',
-    courseId: 'arts-culture-ai-experiments',
     url: 'https://www.youtube.com/watch?v=nAgdT-YO_nc',
     title: { zh: 'Blob Opera · 用 AI 创作一首歌', en: 'Blob Opera · Create a song with AI' },
     detail: {
@@ -164,7 +145,6 @@ export const GOOGLE_VIDEOS: readonly GoogleVideo[] = [
   },
   {
     id: 'ZfLYuXi6sDI',
-    courseId: 'arts-culture-ai-experiments',
     url: 'https://www.youtube.com/watch?v=ZfLYuXi6sDI',
     title: { zh: 'Blob Opera · AI 歌剧是怎么做出来的？', en: 'Blob Opera · Behind the scenes with David Li' },
     detail: {
