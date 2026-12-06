@@ -54,6 +54,7 @@ const FEATURED_ORDER = [
   'ml-for-kids',
   'elements-of-ai',
 ];
+const FEATURED_COURSE_COUNT = 9;
 
 const QUICK_FILTERS = [
   { provider: 'all', coding: 'all', zh: '全部', en: 'All', count: COURSES.length },
@@ -347,7 +348,7 @@ export default function App() {
   const visibleCourses =
     hasActiveFilters || showAllCourses
       ? filteredCourses
-      : filteredCourses.slice(0, 8);
+      : filteredCourses.slice(0, FEATURED_COURSE_COUNT);
 
   const resetFilters = () => {
     setSelectedProvider('all');
@@ -605,7 +606,7 @@ export default function App() {
                   ))}
                 </div>
 
-                {!hasActiveFilters && filteredCourses.length > 8 && (
+                {!hasActiveFilters && filteredCourses.length > FEATURED_COURSE_COUNT && (
                   <div className="show-more-wrap">
                     <button
                       type="button"
@@ -615,8 +616,8 @@ export default function App() {
                       <span>
                         {showAllCourses
                           ? lang === 'en'
-                            ? 'Show Featured 8 Only'
-                            : '收起部分课程（仅看前 8 门精选）'
+                            ? `Show Only the First ${FEATURED_COURSE_COUNT} Courses`
+                            : `收起部分课程（仅看前 ${FEATURED_COURSE_COUNT} 门精选）`
                           : lang === 'en'
                             ? `Show All ${filteredCourses.length} Courses`
                             : `展开查看全部 ${filteredCourses.length} 门课程`}
