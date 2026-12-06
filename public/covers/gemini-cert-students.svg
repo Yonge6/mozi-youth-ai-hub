@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="Gemini Student Cert">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#dbeafe"/>
+      <stop offset="100%" stop-color="#ede9fe"/>
+    </linearGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.4" fill="#1a73e8" opacity="0.28"/>
+    </pattern>
+    <filter id="cardShadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#0f172a" flood-opacity="0.09"/>
+    </filter>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <rect width="640" height="360" fill="url(#dots)"/>
+  
+      <g filter="url(#cardShadow)" transform="translate(82, 74)">
+        <rect width="476" height="226" rx="20" fill="#ffffff" stroke="#c7d2fe" stroke-width="2"/>
+        <rect x="24" y="24" width="428" height="178" rx="14" fill="#f8faff" stroke="#dbeafe" stroke-dasharray="6 4"/>
+        <!-- Ribbon Seal -->
+        <circle cx="386" cy="112" r="38" fill="#1a73e8"/>
+        <path d="M 386 86 L 393 105 L 412 112 L 393 119 L 386 138 L 379 119 L 360 112 L 379 105 Z" fill="#ffffff"/>
+        <!-- Certificate text lines -->
+        <text x="50" y="68" font-family="sans-serif" font-size="12" font-weight="800" fill="#1a73e8">GOOGLE FOR EDUCATION</text>
+        <text x="50" y="102" font-family="sans-serif" font-size="21" font-weight="800" fill="#0f172a">Gemini Student</text>
+        <text x="50" y="128" font-family="sans-serif" font-size="21" font-weight="800" fill="#1a73e8">Certification</text>
+        <rect x="50" y="150" width="128" height="26" rx="13" fill="#e6f4ea"/>
+        <text x="66" y="167" font-family="sans-serif" font-size="12" font-weight="700" fill="#15803d">K-12 AI Ready</text>
+      </g>
+    
+  <g transform="translate(28, 24)">
+    <rect x="0" y="0" rx="16" ry="16" width="226" height="32" fill="#ffffff" fill-opacity="0.92"/>
+    <circle cx="16" cy="16" r="5" fill="#1a73e8"/>
+    <text x="30" y="21" font-family="Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="13" font-weight="700" fill="#1e293b">Gemini Student Cert</text>
+  </g>
+  <text x="32" y="336" font-family="Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="12" font-weight="600" fill="#475569" opacity="0.85">Google for Education · K-12 Official Student AI Certification</text>
+</svg>

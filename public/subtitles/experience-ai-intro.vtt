@@ -1,0 +1,31 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.000
+欢迎来到 Experience AI 示范双语课堂：今天我们一起拆解“机器学习”到底是如何工作的。
+Welcome to the Experience AI bilingual demo: today we unpack how machine learning actually works.
+
+2
+00:00:06.000 --> 00:00:13.000
+传统编程需要人类提前写好每一条规则，比如“如果有尖耳朵和胡须，就是猫”。
+Traditional programming requires humans to write every rule in advance, like "pointy ears + whiskers = cat."
+
+3
+00:00:13.000 --> 00:00:21.000
+而机器学习恰恰相反：我们不写死规则，而是把成千上万张标注好的图片作为训练数据喂给模型。
+Machine learning flips this: instead of hard-coding rules, we feed thousands of labeled examples as training data.
+
+4
+00:00:21.000 --> 00:00:29.000
+模型会自己从数据中寻找统计规律，并在面对一张从未见过的新照片时做出概率预测。
+The model discovers statistical patterns from data and outputs a probability prediction on brand-new photos.
+
+5
+00:00:29.000 --> 00:00:38.000
+正因如此，数据质量决定 AI 的表现——如果训练样本缺乏多样性，就会产生“算法偏见”。
+That is why data quality defines AI performance—if training samples lack diversity, algorithmic bias creeps in.
+
+6
+00:00:38.000 --> 00:00:46.000
+记住这个核心原则：偏见进，偏见出（Bias in, bias out）。人类始终要负责审查和监督 AI 的结果。
+Remember the golden rule: bias in, bias out. Humans must always review and oversee AI decisions.

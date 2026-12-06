@@ -1,0 +1,26 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.000
+想在 3 分钟内零代码做出自己的 AI 识别器？打开 Teachable Machine，选择“图像项目”。
+Want to build your own AI classifier in 3 minutes with zero code? Open Teachable Machine and pick Image Project.
+
+2
+00:00:07.000 --> 00:00:15.000
+先创建两个分类标签，例如“可回收物”和“其他垃圾”，用摄像头从不同角度各拍摄 30 张样本。
+Create two class labels—such as Recyclable and General Waste—and capture 30 webcam samples from varied angles.
+
+3
+00:00:15.000 --> 00:00:23.000
+点击 Train Model（训练模型），所有计算都会直接在你的浏览器本地完成，不会上传隐私照片。
+Click Train Model: all computation runs locally inside your browser without uploading private photos.
+
+4
+00:00:23.000 --> 00:00:31.000
+在右侧预览栏举起新物品测试，观察下方置信度（Confidence）百分比条如何实时变化。
+Hold up a new item in the preview panel and watch the real-time confidence percentage bars respond.
+
+5
+00:00:31.000 --> 00:00:40.000
+如果换个灯光或背景识别不准，试着补充更多场景的照片再训练——恭喜你亲历了真正的 AI 迭代！
+If new lighting confuses it, add more diverse samples and retrain—congrats, you just ran a real AI iteration!

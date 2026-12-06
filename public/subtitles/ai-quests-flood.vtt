@@ -1,0 +1,26 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.000
+在 AI Quests 的洪水预测任务中，你将扮演谷歌研究院的青年科学家，保护河谷小镇的安全。
+In the AI Quests flood forecasting mission, you step into the shoes of a Google researcher protecting a river town.
+
+2
+00:00:07.000 --> 00:00:14.000
+第一步不是急着点“训练”，而是先检查上游降雨量、河流水位与地形数据是否存在缺口。
+Step one is not rushing to click "Train"—first inspect upstream rainfall, river gauge, and terrain data for gaps.
+
+3
+00:00:14.000 --> 00:00:22.000
+如果偏远村庄缺少监测站数据，AI 模型就可能低估那里的洪水风险，导致预警延误。
+If a remote village lacks sensor readings, the AI model may underestimate flood risk and miss vital warnings.
+
+4
+00:00:22.000 --> 00:00:30.000
+补充完整数据并重新训练后，你可以对比误报率与漏报率，找到对社区最安全的预警阈值。
+After fixing data gaps and retraining, you balance false alarms against missed floods to choose the safest threshold.
+
+5
+00:00:30.000 --> 00:00:39.000
+这正是谷歌全球洪水预警系统的真实原理：科技必须服务于人，并经得起现实场景的反复测试。
+This mirrors Google’s real-world Flood Hub: technology must serve people and pass rigorous real-world testing.

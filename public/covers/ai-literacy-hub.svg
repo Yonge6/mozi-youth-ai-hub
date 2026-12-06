@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="AI Literacy Hub">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#eef2ff"/>
+      <stop offset="100%" stop-color="#e8f0fe"/>
+    </linearGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.4" fill="#1a73e8" opacity="0.28"/>
+    </pattern>
+    <filter id="cardShadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#0f172a" flood-opacity="0.09"/>
+    </filter>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <rect width="640" height="360" fill="url(#dots)"/>
+  
+      <g filter="url(#cardShadow)" transform="translate(66, 78)">
+        <rect width="508" height="222" rx="20" fill="#ffffff"/>
+        <!-- Hub central star connecting Family, Student, Teacher -->
+        <line x1="254" y1="112" x2="108" y2="74" stroke="#93c5fd" stroke-width="3"/>
+        <line x1="254" y1="112" x2="108" y2="154" stroke="#86efac" stroke-width="3"/>
+        <line x1="254" y1="112" x2="404" y2="74" stroke="#fcd34d" stroke-width="3"/>
+        <line x1="254" y1="112" x2="404" y2="154" stroke="#fca5a5" stroke-width="3"/>
+
+        <rect x="28" y="48" width="128" height="46" rx="12" fill="#e8f0fe"/>
+        <text x="52" y="76" font-family="sans-serif" font-size="13" font-weight="700" fill="#1d4ed8">Families</text>
+
+        <rect x="28" y="132" width="128" height="46" rx="12" fill="#e6f4ea"/>
+        <text x="52" y="160" font-family="sans-serif" font-size="13" font-weight="700" fill="#15803d">Students</text>
+
+        <rect x="352" y="48" width="128" height="46" rx="12" fill="#fef7e0"/>
+        <text x="374" y="76" font-family="sans-serif" font-size="13" font-weight="700" fill="#b45309">Educators</text>
+
+        <rect x="352" y="132" width="128" height="46" rx="12" fill="#fce8e6"/>
+        <text x="372" y="160" font-family="sans-serif" font-size="13" font-weight="700" fill="#b91c1c">AI Safety</text>
+
+        <circle cx="254" cy="112" r="42" fill="#1a73e8"/>
+        <path d="M 254 84 L 262 104 L 282 112 L 262 120 L 254 140 L 246 120 L 226 112 L 246 104 Z" fill="#ffffff"/>
+      </g>
+    
+  <g transform="translate(28, 24)">
+    <rect x="0" y="0" rx="16" ry="16" width="186" height="32" fill="#ffffff" fill-opacity="0.92"/>
+    <circle cx="16" cy="16" r="5" fill="#1a73e8"/>
+    <text x="30" y="21" font-family="Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="13" font-weight="700" fill="#1e293b">AI Literacy Hub</text>
+  </g>
+  <text x="32" y="336" font-family="Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="12" font-weight="600" fill="#475569" opacity="0.85">Google AI · Family Guides · ISTE &amp; ASCD Educator Series</text>
+</svg>
