@@ -1,6 +1,7 @@
 import { Bookmark } from 'lucide-react';
 import { SITE_STRINGS, type LangMode } from '../data/i18n';
 import { pickText } from './BilingualText';
+import { MoziLogo } from './MoziLogo';
 
 interface HeaderProps {
   lang: LangMode;
@@ -24,22 +25,7 @@ export function Header({
       <div className="mozi-nav-pill">
         <a href="#top" className="brand">
           <span className="brand-mark" aria-hidden="true">
-            <svg viewBox="0 0 36 36" width="32" height="32" fill="none">
-              <defs>
-                <linearGradient id="mb1" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="#FF7A59" />
-                  <stop offset="55%" stopColor="#FFB83D" />
-                  <stop offset="100%" stopColor="#3CCB9B" />
-                </linearGradient>
-                <linearGradient id="mb2" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="#4466FF" />
-                  <stop offset="100%" stopColor="#9B7BFF" />
-                </linearGradient>
-              </defs>
-              <path d="M5 24 L19 6 L24 19 Z" fill="url(#mb1)" />
-              <path d="M13 28 L31 12 L25 27 Z" fill="url(#mb2)" opacity="0.92" />
-              <circle cx="24" cy="11" r="3" fill="#FFC53D" />
-            </svg>
+            <MoziLogo size={34} idPrefix="nav" />
           </span>
           <div className="brand-text">
             <span className="brand-title">

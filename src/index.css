@@ -188,6 +188,17 @@ input {
   flex-shrink: 0;
 }
 
+.brand-logo {
+  display: block;
+  flex: none;
+  transition: transform 0.55s cubic-bezier(0.22, 1.28, 0.36, 1);
+}
+
+.brand:hover .brand-logo,
+.mozi-promo-card:hover .brand-logo {
+  transform: rotate(-8deg) scale(1.06);
+}
+
 .brand-text {
   display: flex;
   flex-direction: column;

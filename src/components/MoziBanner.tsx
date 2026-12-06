@@ -1,5 +1,6 @@
 import { ArrowUpRight, Sparkles } from 'lucide-react';
 import type { LangMode } from '../data/i18n';
+import { MoziLogo } from './MoziLogo';
 
 interface MoziBannerProps {
   lang: LangMode;
@@ -67,22 +68,7 @@ export function MoziBanner({ lang }: MoziBannerProps) {
             <div className="mozi-promo-card">
               <div className="mozi-promo-brand">
                 <span className="brand-mark" aria-hidden="true">
-                  <svg viewBox="0 0 36 36" width="34" height="34" fill="none">
-                    <defs>
-                      <linearGradient id="mp1" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stopColor="#FF7A59" />
-                        <stop offset="55%" stopColor="#FFB83D" />
-                        <stop offset="100%" stopColor="#3CCB9B" />
-                      </linearGradient>
-                      <linearGradient id="mp2" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stopColor="#4466FF" />
-                        <stop offset="100%" stopColor="#9B7BFF" />
-                      </linearGradient>
-                    </defs>
-                    <path d="M5 24 L19 6 L24 19 Z" fill="url(#mp1)" />
-                    <path d="M13 28 L31 12 L25 27 Z" fill="url(#mp2)" opacity="0.92" />
-                    <circle cx="24" cy="11" r="3" fill="#FFC53D" />
-                  </svg>
+                  <MoziLogo size={36} idPrefix="promo" />
                 </span>
                 <div>
                   <div className="mozi-promo-name">
