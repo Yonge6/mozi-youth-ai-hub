@@ -137,7 +137,7 @@ export const SITE_STRINGS: SiteStrings = {
     },
     subtitle: {
       zh: '精选哈佛大学（× Common Sense）、MIT、斯坦福、Google、赫尔辛基大学、Code.org 等机构的免费青少年 AI 课程、零代码实验与开源教案。按家长、学生、老师视角和学段清晰分类，并附双语字幕与词汇卡。',
-      en: 'Curating the world’s best free youth AI courses, code-free labs, and open lesson plans from Harvard, MIT, Stanford, Google, University of Helsinki, and Code.org—organized for parents, students, and teachers.',
+      en: 'Curating free youth AI courses, code-free labs, and open lesson plans from Harvard, MIT, Stanford, Google, University of Helsinki, and Code.org—organized for parents, students, and teachers.',
     },
     stats: {
       verified: { zh: '全球核验核心资源', en: 'Verified Global Resources' },

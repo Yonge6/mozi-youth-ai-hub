@@ -2,14 +2,15 @@
 // 不通过就让 npm run build 失败，并说明该怎么改。
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const DIST = new URL('../dist/', import.meta.url).pathname;
+const DIST = fileURLToPath(new URL('../dist/', import.meta.url));
 
 const RULES = [
   { re: /墨子 AI 造物|墨子 AI(?!\s*[a-zA-Z])|Mozi AI Studio/g, fix: '品牌写法是“墨子AI造物”（不加空格），英文是“Mozi AI Maker”。' },
-  { re: /顶尖|最强|最权威|最具权威|全球最|口碑第一|第一名校|神课|享誉全球|风靡全球/g, fix: '广告法绝对化用语。改成平实说法，需要时写“全球前沿”。' },
+  { re: /world[’']s best|world-class|顶尖|最强|最权威|最具权威|全球最|口碑第一|第一名校|神课|享誉全球|风靡全球/gi, fix: '广告法绝对化用语。改成平实说法，需要时写“全球前沿”。' },
   { re: /升学|录取|保送|包获奖|保证获奖|稳拿/g, fix: '不说对升学有帮助、不承诺获奖。' },
-  { re: /["'`]tel:|(?<!\d)1[3-9]\d{9}(?!\d)/g, fix: '不展示电话号码。联系方式只用微信号 yonge6 和二维码。' },
+  { re: /["'`]tel:|(?<![\w-])1[3-9]\d(?:[ -]?\d{4}){2}(?![\w-])/g, phone: true, fix: '不展示电话号码。联系方式只用微信号 yonge6 和二维码。' },
 ];
 
 const TEXT = /\.(html|js|txt|xml|json|vtt)$/;
@@ -25,8 +26,13 @@ const files = [];
 const problems = [];
 for (const file of files) {
   const text = readFileSync(file, 'utf8');
-  for (const { re, fix } of RULES) {
+  for (const { re, fix, phone } of RULES) {
     for (const m of text.matchAll(re)) {
+      if (phone) {
+        // 不把完整号码写进构建日志
+        problems.push(`${relative(DIST, file)}：疑似电话号码 ${m[0].slice(0, 3)}****${m[0].slice(-2)}\n    → ${fix}`);
+        continue;
+      }
       const around = text.slice(Math.max(0, m.index - 20), m.index + m[0].length + 20).replace(/\s+/g, ' ');
       problems.push(`${relative(DIST, file)}：“${m[0]}”（…${around}…）\n    → ${fix}`);
     }

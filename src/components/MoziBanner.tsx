@@ -60,7 +60,7 @@ export function MoziBanner({ lang }: MoziBannerProps) {
                 {lang === 'en' ? 'Six projects in one day' : '一天六件作品'}
               </span>
               <span className="ghost-chip">
-                {lang === 'en' ? 'First session: Dec 19 · Wuhan' : '首期 12 月 19 日 · 武汉'}
+                {lang === 'en' ? 'First session: Dec 19, 2026 · Wuhan' : '首期 2026 年 12 月 19 日 · 武汉'}
               </span>
             </div>
           </div>

@@ -123,7 +123,7 @@ export const ROLE_CONFIGS: Record<RoleKey, RoleConfig> = {
     shortLabel: { zh: '家长视角', en: 'Parent View' },
     tagline: {
       zh: '用名校和科技机构的免费资源，带孩子入门 AI',
-      en: 'Guide Your Child’s AI Literacy with World-Class Free Programs',
+      en: 'Guide Your Child’s AI Literacy with Free Programs from Leading Institutions',
     },
     description: {
       zh: '从 Code.org（官方中文）与谷歌零代码游戏启蒙，到哈佛 × Common Sense 的数字健康家庭课，再到赫尔辛基大学免费证书课，帮家长按年龄科学规划。',
@@ -1796,8 +1796,8 @@ export const COURSES: CourseResource[] = [
     ],
     roleTips: {
       parent: {
-        zh: '适合已掌握 Python 基础的高中孩子：学完能拿到课程证书，还能留下十几个自己写的 AI 项目。',
-        en: 'A solid next step for Python-proficient teens: a course certificate plus a dozen AI projects they wrote themselves.',
+        zh: '适合已掌握 Python 基础的高中孩子：交齐全部项目、每个项目得分不低于 70%，可以免费领课程证书，还能留下十几个自己写的 AI 项目。',
+        en: 'A solid next step for Python-proficient teens: a free certificate once every project is submitted with a score of at least 70%, plus a dozen AI projects they wrote themselves.',
       },
       student: {
         zh: '别被“哈佛”吓到！只要会基础 Python（函数、类、字典），跟着第一周的迷宫搜索和井字棋 AI 写完，你会彻底爱上硬核 AI！',
