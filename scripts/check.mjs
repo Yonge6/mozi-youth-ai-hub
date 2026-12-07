@@ -42,12 +42,12 @@ for (const file of files) {
   const home = readFileSync(join(DIST, 'index.html'), 'utf8');
   const nav = (home.match(/<nav[^>]*id="site-navigation"[\s\S]*?<\/nav>/) || [''])[0];
   for (const page of ['day.html', 'courses.html', 'contests.html', 'parents.html', 'about.html']) {
-    if (!nav.includes('https://mozi.wonderelian.com/' + page))
+    if (!new RegExp(`href="https://mozi\\.wonderelian\\.com/${page.replace('.', '\\.')}(\\?lang=(zh|en))?"`).test(nav))
       problems.push(`index.html 的导航里没有主站 ${page} 的入口\n    → 栏目在 src/data/site-nav.ts，要和主站 src/partials/nav.html 一致。`);
   }
-  if (!home.includes('京ICP备19022034号-4')) problems.push('index.html 页脚没有备案号\n    → 页脚要有“京ICP备19022034号-4”，链接到 beian.miit.gov.cn。');
+  if (!/<a[^>]*href="https:\/\/beian\.miit\.gov\.cn\/?"[^>]*>\s*京ICP备19022034号-4\s*<\/a>/.test(home)) problems.push('index.html 页脚没有备案号\n    → 页脚要有“京ICP备19022034号-4”，链接到 beian.miit.gov.cn。');
   for (const m of home.matchAll(/href="#([\w-]+)"/g)) {
-    if (m[1] !== 'top' && !home.includes(`id="${m[1]}"`)) problems.push(`index.html 的页内链接 #${m[1]} 没有对应位置\n    → 改链接，或给版块加上这个 id。`);
+    if (m[1] !== 'top' && !new RegExp(`\\sid="${m[1]}"`).test(home)) problems.push(`index.html 的页内链接 #${m[1]} 没有对应位置\n    → 改链接，或给版块加上这个 id。`);
   }
 }
 

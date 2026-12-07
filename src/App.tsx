@@ -206,6 +206,16 @@ export default function App() {
 
   useEffect(() => {
     setLang(getInitialLang());
+    // ?lang= 只用一次：读完就从地址里拿掉，之后以访客自己切换的为准
+    try {
+      const url = new URL(window.location.href);
+      if (url.searchParams.has('lang')) {
+        url.searchParams.delete('lang');
+        window.history.replaceState(null, '', url.pathname + url.search + url.hash);
+      }
+    } catch {
+      // ignore
+    }
     setSavedIds(getInitialSavedIds());
     setPreferencesReady(true);
   }, []);
