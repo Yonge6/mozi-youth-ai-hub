@@ -209,13 +209,28 @@ export default function App() {
     // ?lang= 只用一次：读完就从地址里拿掉，之后以访客自己切换的为准
     try {
       const url = new URL(window.location.href);
-      if (url.searchParams.has('lang')) {
+      if (url.searchParams.has('lang') || url.searchParams.has('night')) {
         url.searchParams.delete('lang');
+        url.searchParams.delete('night');
         window.history.replaceState(null, '', url.pathname + url.search + url.hash);
       }
     } catch {
       // ignore
     }
+    // 去主站的链接点下去之前带上“现在是不是夜间”，那边打开就是同一个模式
+    const carryNight = (event: MouseEvent) => {
+      const a = event.target instanceof Element ? event.target.closest('a') : null;
+      if (!a || !a.href.startsWith(MAIN_SITE)) return;
+      try {
+        const u = new URL(a.href);
+        u.searchParams.set('night', document.documentElement.classList.contains('night') ? '1' : '0');
+        a.href = u.toString();
+      } catch {
+        // ignore
+      }
+    };
+    document.addEventListener('click', carryNight, true);
+    document.addEventListener('auxclick', carryNight, true);
     setSavedIds(getInitialSavedIds());
     setPreferencesReady(true);
   }, []);

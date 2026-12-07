@@ -21,6 +21,8 @@
     <meta property="og:image:width" content="880" />
     <meta property="og:image:height" content="491" />
     <meta name="twitter:card" content="summary_large_image" />
+    <!-- 夜间模式：从主站带过来的 ?night= 优先，其次是这台设备记过的，再其次跟系统走。放在最前面，页面不会先亮一下 -->
+    <script>try{var q=/[?&]night=([01])(?=&|$)/.exec(location.search);if(q)localStorage.setItem("aimc-night",q[1]);var nt=localStorage.getItem("aimc-night");if(nt==="1"||(nt===null&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("night")}catch(e){}</script>
   </head>
   <body>
     <div id="root"></div>

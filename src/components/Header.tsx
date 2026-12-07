@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
-import { Bookmark, Menu, X } from 'lucide-react';
+import { Bookmark, Lock, Menu, X } from 'lucide-react';
 import type { LangMode } from '../data/i18n';
 import { MoziLogo } from './MoziLogo';
+import { LampCord } from './LampCord';
 import { MAIN_SITE, SITE_NAV, mainSiteUrl } from '../data/site-nav';
 
 interface HeaderProps {
@@ -75,7 +76,8 @@ export function Header({
                 {link[lang]}
               </a>
             ) : (
-              <a key={link.key} href={mainSiteUrl(link.path, lang)}>
+              <a key={link.key} href={mainSiteUrl(link.path, lang)} className={link.key === 'partner' ? 'lock' : undefined}>
+                {link.key === 'partner' && <Lock size={13} aria-hidden="true" />}
                 {link[lang]}
               </a>
             )
@@ -94,7 +96,8 @@ export function Header({
 
           <button
             type="button"
-            className="mozi-cta-pill"
+            className="mozi-plan-btn"
+            title={planLabel}
             aria-label={savedCount ? planLabel + ' (' + savedCount + ')' : planLabel}
             onClick={() => {
               setMenuOpen(false);
@@ -102,13 +105,16 @@ export function Header({
             }}
           >
             <Bookmark size={17} fill={savedCount > 0 ? 'currentColor' : 'none'} aria-hidden="true" />
-            <span className="mozi-cta-label">{planLabel}</span>
             {savedCount > 0 && (
               <span key={savedCount} className="mozi-cta-count" aria-hidden="true">
                 {savedCount}
               </span>
             )}
           </button>
+
+          <a className="mozi-cta-pill" href={mainSiteUrl('#book', lang)}>
+            {lang === 'en' ? 'Book a visit' : '预约体验'}
+          </a>
 
           <button
             ref={menuButtonRef}
@@ -122,6 +128,7 @@ export function Header({
             {menuOpen ? <X size={21} aria-hidden="true" /> : <Menu size={21} aria-hidden="true" />}
           </button>
         </div>
+        <LampCord lang={lang} />
       </div>
     </header>
   );

@@ -9,6 +9,7 @@ export const SITE_NAV = [
   { key: 'free', path: null, zh: '免费 AI 课', en: 'Free AI courses' }, // 就是本站
   { key: 'parents', path: 'parents.html', zh: '家长须知', en: 'For parents' },
   { key: 'about', path: 'about.html', zh: '关于我们', en: 'About' },
+  { key: 'partner', path: 'partner.html', zh: '合作伙伴', en: 'Partners' }, // 带锁的那个
 ] as const;
 
 /** 去主站的链接带上当前语言，那边打开就是同一种语言 */
