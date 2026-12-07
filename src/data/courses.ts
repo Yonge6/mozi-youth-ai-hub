@@ -1601,7 +1601,7 @@ export const COURSES: CourseResource[] = [
     url: 'https://code.org/ai',
     summary: {
       zh: '很受中小学生欢迎的免费 AI 启蒙平台。明星互动关卡「海洋 AI（AI for Oceans）」让孩子通过给海洋生物与垃圾分类亲手训练机器学习机器人，且官方原生自带简体中文！',
-      en: 'The world’s most popular free K–12 AI learning platform—featuring "AI for Oceans" (with official Simplified Chinese UI), the "How AI Works" video series, and middle/high school AI units.',
+      en: 'A popular free K–12 AI learning platform—featuring "AI for Oceans" (with official Simplified Chinese UI), the "How AI Works" video series, and middle/high school AI units.',
     },
     ageGroups: ['primary', 'middle', 'high'],
     ageLabel: { zh: '8–18 岁（小学到高中分层）', en: 'Ages 8–18 (K–12 Tiered)' },
@@ -1753,7 +1753,7 @@ export const COURSES: CourseResource[] = [
     url: 'https://cs50.edx.org/ai',
     summary: {
       zh: '口碑很好的免费大学级人工智能入门课。由哈佛名师 Brian Yu 与 David J. Malan 讲授，通过 7 周精彩视频与真实 Python 编程项目，带你亲手实现游戏对战 AI、知识推理、神经网络与自然语言处理。',
-      en: 'One of the world’s highest-rated free AI courses from Harvard—7 weeks of captivating lectures and hands-on Python projects covering search, minimax game AI, logic, probability, neural networks, and NLP.',
+      en: 'A well-reviewed free AI course from Harvard—7 weeks of captivating lectures and hands-on Python projects covering search, minimax game AI, logic, probability, neural networks, and NLP.',
     },
     ageGroups: ['high', 'educator'],
     ageLabel: { zh: '16–18 岁高中进阶 / 信息竞赛生', en: 'Ages 16–18 (Advanced High School / STEM)' },
@@ -1796,8 +1796,8 @@ export const COURSES: CourseResource[] = [
     ],
     roleTips: {
       parent: {
-        zh: '适合已掌握 Python 基础的高中孩子：交齐全部项目、每个项目得分不低于 70%，可以免费领课程证书，还能留下十几个自己写的 AI 项目。',
-        en: 'A solid next step for Python-proficient teens: a free certificate once every project is submitted with a score of at least 70%, plus a dozen AI projects they wrote themselves.',
+        zh: '适合已掌握 Python 基础的高中孩子：交齐全部项目、每个项目得分不低于 70%，可以免费领 CS50 自己发的证书（和 edX 的付费证书不是一回事），还能留下十几个自己写的 AI 项目。',
+        en: 'A solid next step for Python-proficient teens: a free CS50 certificate (separate from the paid edX one) once every project is submitted with a score of at least 70%, plus a dozen AI projects they wrote themselves.',
       },
       student: {
         zh: '别被“哈佛”吓到！只要会基础 Python（函数、类、字典），跟着第一周的迷宫搜索和井字棋 AI 写完，你会彻底爱上硬核 AI！',
