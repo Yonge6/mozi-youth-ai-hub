@@ -91,8 +91,8 @@ export function MoziContact({ lang }: { lang: LangMode }) {
 
         <p className="mozi-contact-location">
           {isEnglish
-            ? 'The first classes are in Wuhan. Message on WeChat to hear when sessions open in your city.'
-            : '首期课程在武汉开设。其他城市可先在微信上登记，有合适的场次会通知你。'}
+            ? 'Maker Day tours major cities across China, starting in Shenzhen. Register on WeChat, and once enough families in your city sign up, we schedule a session there.'
+            : '一日体验在全国重点城市巡回，首站深圳。其他城市可先在微信上登记，同城家庭够一场就排期。'}
         </p>
       </div>
 
