@@ -36,6 +36,7 @@ import { BilingualVideoPlayer } from './components/BilingualVideoPlayer';
 import { LearningPlanDrawer } from './components/LearningPlanDrawer';
 import { MoziBanner } from './components/MoziBanner';
 import { BilingualText } from './components/BilingualText';
+import { MAIN_SITE, PAGE_SECTIONS, mainSiteUrl } from './data/site-nav';
 
 /** Start the catalog with Google's games and hands-on courses. */
 const FEATURED_ORDER = [
@@ -66,6 +67,9 @@ const QUICK_FILTERS = [
 
 function getInitialLang(): LangMode {
   try {
+    // 从主站点过来时带着 ?lang=，以它为准
+    const fromUrl = new URLSearchParams(window.location.search).get('lang');
+    if (fromUrl === 'zh' || fromUrl === 'en') return fromUrl;
     const saved = window.localStorage.getItem('google-youth-ai-lang');
     if (saved === 'zh' || saved === 'en') return saved;
   } catch {
@@ -389,8 +393,6 @@ export default function App() {
       <Header
         lang={lang}
         savedCount={savedIds.length}
-        hasVideos={hasPublishedVideos}
-        activeSection={activeSection}
         onChangeLang={setLang}
         onOpenPlan={() => setPlanOpen(true)}
       />
@@ -398,6 +400,21 @@ export default function App() {
       <main>
         {/* Clean Mozi-Style Hero Banner + 4 Pastel Stats + Marquee */}
         <HeroBento lang={lang} />
+
+        <nav className="page-sections" aria-label={lang === 'en' ? 'On this page' : '本页内容'}>
+          <div className="container page-sections-row">
+            {PAGE_SECTIONS.map((sec) => (
+              <a
+                key={sec.id}
+                href={'#' + sec.id}
+                className={activeSection === sec.id ? 'is-current' : ''}
+                aria-current={activeSection === sec.id ? 'location' : undefined}
+              >
+                {sec[lang]}
+              </a>
+            ))}
+          </div>
+        </nav>
 
         {/* Quick Course Matcher (Top 3 Picks) */}
         <CourseMatcher
@@ -670,7 +687,7 @@ export default function App() {
                   <BilingualText text={SITE_STRINGS.roadmap.desc} lang={lang} />
                 </p>
               </div>
-              <a href="#google" className="matcher-see-all">
+              <a href="#google-videos" className="matcher-see-all">
                 {lang === 'en' ? 'See the videos and games' : '看视频与游戏'}
                 <ArrowRight size={15} aria-hidden="true" />
               </a>
@@ -783,27 +800,45 @@ export default function App() {
       </main>
 
       <footer className="site-footer">
-        <div className="container footer-inner">
-          <div>
-            <div className="footer-brand">
-              <BilingualText text={SITE_STRINGS.footer.brand} lang={lang} />
+        <div className="container">
+          <div className="footer-cols">
+            <div>
+              <div className="footer-brand">{lang === 'en' ? 'Mozi AI Maker' : '墨子AI造物'}</div>
+              <p className="footer-note">
+                <BilingualText text={SITE_STRINGS.footer.note} lang={lang} />
+              </p>
             </div>
-            <p className="footer-note">
-              <BilingualText text={SITE_STRINGS.footer.note} lang={lang} />
-            </p>
+            <div>
+              <h4>{lang === 'en' ? 'Programmes' : '课程'}</h4>
+              <ul>
+                <li><a href={mainSiteUrl('day.html', lang)}>{lang === 'en' ? 'Maker Day' : '一日体验'}</a></li>
+                <li><a href={mainSiteUrl('courses.html', lang)}>{lang === 'en' ? 'Programmes' : '课程体系'}</a></li>
+                <li><a href={mainSiteUrl('contests.html', lang)}>{lang === 'en' ? 'Contest calendar' : '比赛日历'}</a></li>
+                <li><a href="#top">{lang === 'en' ? 'Free AI courses' : '免费 AI 课'}</a></li>
+              </ul>
+            </div>
+            <div>
+              <h4>{lang === 'en' ? 'About' : '了解我们'}</h4>
+              <ul>
+                <li><a href={mainSiteUrl('parents.html', lang)}>{lang === 'en' ? 'For parents' : '家长须知'}</a></li>
+                <li><a href={mainSiteUrl('parents.html#faq', lang)}>{lang === 'en' ? 'FAQ' : '常见问题'}</a></li>
+                <li><a href={mainSiteUrl('about.html', lang)}>{lang === 'en' ? 'Our story' : '品牌故事'}</a></li>
+                <li><a href="#contact">{lang === 'en' ? 'Contact' : '微信联系'}</a></li>
+              </ul>
+            </div>
           </div>
           <div className="footer-meta">
+            <span>© 2026 WonderElian</span>
+            <span>·</span>
             <span>
               {lang === 'en'
                 ? `${SITE_STRINGS.footer.countLabel.en}: ${COURSES.length}`
                 : `${SITE_STRINGS.footer.countLabel.zh}：${COURSES.length} 项`}
             </span>
             <span>·</span>
-            <a href="#top">
-              {lang === 'en'
-                ? SITE_STRINGS.footer.backToTop.en
-                : SITE_STRINGS.footer.backToTop.zh}
-            </a>
+            <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备19022034号-4</a>
+            <span>·</span>
+            <a href={MAIN_SITE + '?lang=' + lang}>{lang === 'en' ? 'Mozi AI Maker home' : '回墨子AI造物首页'}</a>
           </div>
         </div>
       </footer>

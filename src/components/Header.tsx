@@ -2,32 +2,18 @@ import { useEffect, useRef, useState } from 'react';
 import { Bookmark, Menu, X } from 'lucide-react';
 import type { LangMode } from '../data/i18n';
 import { MoziLogo } from './MoziLogo';
+import { MAIN_SITE, SITE_NAV, mainSiteUrl } from '../data/site-nav';
 
 interface HeaderProps {
   lang: LangMode;
   savedCount: number;
-  hasVideos?: boolean;
-  activeSection?: string;
   onChangeLang: (lang: LangMode) => void;
   onOpenPlan: () => void;
 }
 
-const NAV_LINKS = [
-  { id: 'google-videos', zh: 'Google 视频', en: 'Google videos' },
-  { id: 'google-games', zh: 'Google 游戏', en: 'Google games' },
-  { id: 'matcher', zh: '快速选课', en: 'Quick Pick' },
-  { id: 'catalog', zh: '课程库', en: 'Courses' },
-  { id: 'videos', zh: '双语视频', en: 'Videos' },
-  { id: 'roadmap', zh: '学习路线', en: 'Roadmap' },
-  { id: 'playbook', zh: '上手锦囊', en: 'Playbook' },
-  { id: 'mozi', zh: '墨子AI造物', en: 'About Mozi' },
-];
-
 export function Header({
   lang,
   savedCount,
-  hasVideos = false,
-  activeSection = '',
   onChangeLang,
   onOpenPlan,
 }: HeaderProps) {
@@ -65,14 +51,14 @@ export function Header({
   return (
     <header className="mozi-nav" ref={headerRef}>
       <div className="mozi-nav-pill">
-        <a href="#top" className="brand" onClick={() => setMenuOpen(false)}>
+        <a href={MAIN_SITE + '?lang=' + lang} className="brand" aria-label={lang === 'en' ? 'Mozi AI Maker home' : '墨子AI造物首页'}>
           <span className="brand-mark" aria-hidden="true">
             <MoziLogo size={34} idPrefix="nav" />
           </span>
           <div className="brand-text">
             <span className="brand-title">{lang === 'en' ? 'Mozi AI Maker' : '墨子AI造物'}</span>
             <span className="brand-sub">
-              {lang === 'en' ? 'Free AI courses for young makers' : '全球青少年 AI 课程导航'}
+              {lang === 'en' ? 'Raising inventors for the AI era' : '培养AI时代的发明家'}
             </span>
           </div>
         </a>
@@ -81,19 +67,19 @@ export function Header({
           ref={navRef}
           id="site-navigation"
           className={menuOpen ? 'header-nav is-open' : 'header-nav'}
-          aria-label={lang === 'en' ? 'Page navigation' : '页面导航'}
+          aria-label={lang === 'en' ? 'Main navigation' : '主导航'}
         >
-          {NAV_LINKS.filter(({ id }) => id !== 'videos' || hasVideos).map((link) => (
-            <a
-              key={link.id}
-              href={'#' + link.id}
-              className={activeSection === link.id ? 'is-current' : ''}
-              aria-current={activeSection === link.id ? 'location' : undefined}
-              onClick={() => setMenuOpen(false)}
-            >
-              {link[lang]}
-            </a>
-          ))}
+          {SITE_NAV.map((link) =>
+            link.path === null ? (
+              <a key={link.key} href="#top" className="is-current" aria-current="page" onClick={() => setMenuOpen(false)}>
+                {link[lang]}
+              </a>
+            ) : (
+              <a key={link.key} href={mainSiteUrl(link.path, lang)}>
+                {link[lang]}
+              </a>
+            )
+          )}
         </nav>
 
         <div className="header-right">

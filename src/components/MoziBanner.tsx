@@ -2,6 +2,7 @@ import { ArrowUpRight, Sparkles } from 'lucide-react';
 import type { LangMode } from '../data/i18n';
 import { MoziContact } from './MoziContact';
 import { MoziLogo } from './MoziLogo';
+import { mainSiteUrl } from '../data/site-nav';
 
 interface MoziBannerProps {
   lang: LangMode;
@@ -99,13 +100,11 @@ export function MoziBanner({ lang }: MoziBannerProps) {
               </div>
 
               <a
-                href="https://mozi.wonderelian.com/"
-                target="_blank"
-                rel="noopener noreferrer"
+                href={mainSiteUrl('day.html', lang)}
                 className="mozi-btn mozi-btn--dark mozi-promo-btn"
               >
                 <span>
-                  {lang === 'en' ? 'Visit mozi.wonderelian.com' : '前往「墨子AI造物」官网'}
+                  {lang === 'en' ? 'See Maker Day' : '看看一日体验'}
                 </span>
                 <ArrowUpRight size={17} />
               </a>

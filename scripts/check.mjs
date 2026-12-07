@@ -37,6 +37,20 @@ for (const file of files) {
   }
 }
 
+// 和主站是一个整体：首页的导航要有主站每个栏目的入口，页脚要有备案号
+{
+  const home = readFileSync(join(DIST, 'index.html'), 'utf8');
+  const nav = (home.match(/<nav[^>]*id="site-navigation"[\s\S]*?<\/nav>/) || [''])[0];
+  for (const page of ['day.html', 'courses.html', 'contests.html', 'parents.html', 'about.html']) {
+    if (!nav.includes('https://mozi.wonderelian.com/' + page))
+      problems.push(`index.html 的导航里没有主站 ${page} 的入口\n    → 栏目在 src/data/site-nav.ts，要和主站 src/partials/nav.html 一致。`);
+  }
+  if (!home.includes('京ICP备19022034号-4')) problems.push('index.html 页脚没有备案号\n    → 页脚要有“京ICP备19022034号-4”，链接到 beian.miit.gov.cn。');
+  for (const m of home.matchAll(/href="#([\w-]+)"/g)) {
+    if (m[1] !== 'top' && !home.includes(`id="${m[1]}"`)) problems.push(`index.html 的页内链接 #${m[1]} 没有对应位置\n    → 改链接，或给版块加上这个 id。`);
+  }
+}
+
 if (problems.length) {
   console.error(`检查没通过，共 ${problems.length} 处：\n` + problems.map((p) => '  ' + p).join('\n'));
   console.error('\n改 src/ 里对应的文字后重新运行 npm run build。');
