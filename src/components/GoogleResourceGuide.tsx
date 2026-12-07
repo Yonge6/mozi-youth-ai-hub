@@ -27,7 +27,7 @@ export function GoogleResourceGuide() {
     <>
       <header className="resource-guide-header">
         <div className="container">
-          <a href="../"><MoziLogo size={29} idPrefix="guide-logo" />墨子 AI 造物</a>
+          <a href="../"><MoziLogo size={29} idPrefix="guide-logo" />墨子AI造物</a>
           <a href="../#catalog">青少年 AI 课程库</a>
         </div>
       </header>
@@ -111,8 +111,8 @@ export function GoogleResourceGuide() {
         </section>
 
         <footer className="resource-guide-footer">
-          <p>墨子 AI 造物选编。课程、视频和游戏由各来源机构发布，平台的账号、语言和使用条件以官方页面为准。</p>
-          <a href="../"><ArrowLeft size={16} aria-hidden="true" />回到墨子 AI 造物首页</a>
+          <p>墨子AI造物选编。课程、视频和游戏由各来源机构发布，平台的账号、语言和使用条件以官方页面为准。</p>
+          <a href="../"><ArrowLeft size={16} aria-hidden="true" />回到墨子AI造物首页</a>
         </footer>
       </main>
     </>

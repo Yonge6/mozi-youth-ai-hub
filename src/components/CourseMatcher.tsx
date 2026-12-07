@@ -100,7 +100,7 @@ export function CourseMatcher({
     role === 'parent'
       ? lang === 'en'
         ? 'Top 3 Free AI Picks to Start With Your Child'
-        : '最适合现在带孩子开始的 3 门免费 AI 课'
+        : '适合现在就带孩子开始的 3 门免费 AI 课'
       : role === 'student'
         ? lang === 'en'
           ? '3 AI activities to try'

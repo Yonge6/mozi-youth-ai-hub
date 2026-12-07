@@ -4,7 +4,7 @@ interface MoziLogoProps {
   className?: string;
 }
 
-/** Official Mozi AI Studio (墨子AI造物) kite/bird emblem from mozi.wonderelian.com */
+/** Official Mozi AI Maker (墨子AI造物) kite/bird emblem from mozi.wonderelian.com */
 export function MoziLogo({
   size = 34,
   idPrefix = 'mozi',

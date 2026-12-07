@@ -20,7 +20,7 @@ const NAV_LINKS = [
   { id: 'videos', zh: '双语视频', en: 'Videos' },
   { id: 'roadmap', zh: '学习路线', en: 'Roadmap' },
   { id: 'playbook', zh: '上手锦囊', en: 'Playbook' },
-  { id: 'mozi', zh: '墨子 AI 造物', en: 'About Mozi' },
+  { id: 'mozi', zh: '墨子AI造物', en: 'About Mozi' },
 ];
 
 export function Header({
@@ -70,7 +70,7 @@ export function Header({
             <MoziLogo size={34} idPrefix="nav" />
           </span>
           <div className="brand-text">
-            <span className="brand-title">{lang === 'en' ? 'Mozi AI Maker' : '墨子 AI 造物'}</span>
+            <span className="brand-title">{lang === 'en' ? 'Mozi AI Maker' : '墨子AI造物'}</span>
             <span className="brand-sub">
               {lang === 'en' ? 'Free AI courses for young makers' : '全球青少年 AI 课程导航'}
             </span>

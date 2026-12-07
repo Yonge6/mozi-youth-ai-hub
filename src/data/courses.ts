@@ -93,11 +93,11 @@ export const ROLE_CONFIGS: Record<RoleKey, RoleConfig> = {
     label: { zh: '全部视角', en: 'All Roles' },
     shortLabel: { zh: '全部视角', en: 'All Roles' },
     tagline: {
-      zh: '一站总览全球 23 项顶尖免费青少年与教育 AI 资源',
+      zh: '一站总览 23 项免费的青少年与教育 AI 资源',
       en: 'Explore 23 Top Global Free Youth & K–12 AI Resources',
     },
     description: {
-      zh: '汇聚 Google、哈佛大学（× Common Sense）、MIT、斯坦福、赫尔辛基大学、Code.org 等全球最权威的免费青少年 AI 课程、零代码实验与课堂教案。切换身份视角即可获取定制建议。',
+      zh: '汇聚 Google、哈佛大学（× Common Sense）、MIT、斯坦福、赫尔辛基大学、Code.org 等机构的免费青少年 AI 课程、零代码实验与课堂教案。切换身份视角即可获取定制建议。',
       en: 'Curated free youth AI courses, code-free labs, and lesson plans from Google, Harvard (× Common Sense), MIT, Stanford, University of Helsinki, and Code.org.',
     },
     quickSteps: [
@@ -122,7 +122,7 @@ export const ROLE_CONFIGS: Record<RoleKey, RoleConfig> = {
     label: { zh: '我是家长', en: 'For Parents' },
     shortLabel: { zh: '家长视角', en: 'Parent View' },
     tagline: {
-      zh: '用全球顶尖免费名校资源科学启蒙 AI，告别盲目报班',
+      zh: '用名校和科技机构的免费资源，带孩子入门 AI',
       en: 'Guide Your Child’s AI Literacy with World-Class Free Programs',
     },
     description: {
@@ -326,7 +326,7 @@ export const COURSES: CourseResource[] = [
     },
     url: 'https://www.experience-ai.org/',
     summary: {
-      zh: '全球覆盖最广的青少年 AI 素养课程之一。提供成套结构化课堂资料，从「机器如何从数据中学习」讲到算法伦理、AI 安全与深度伪造识别。',
+      zh: '在多个国家课堂使用的青少年 AI 素养课程。提供成套结构化课堂资料，从「机器如何从数据中学习」讲到算法伦理、AI 安全与深度伪造识别。',
       en: 'A flagship global AI literacy curriculum with complete lesson plans, slides, worksheets, and videos covering machine learning, ethics, and AI safety.',
     },
     ageGroups: ['middle', 'high'],
@@ -404,7 +404,7 @@ export const COURSES: CourseResource[] = [
     },
     url: 'https://teachablemachine.withgoogle.com/',
     summary: {
-      zh: '谷歌最经典的零代码机器学习实验工具。只需用电脑摄像头、麦克风或上传图片，几分钟就能亲手训练出识别手势、表情、物体或声音的 AI 模型。',
+      zh: '谷歌的经典零代码机器学习实验工具。只需用电脑摄像头、麦克风或上传图片，几分钟就能亲手训练出识别手势、表情、物体或声音的 AI 模型。',
       en: 'Google’s iconic code-free ML studio. Use your webcam, mic, or uploaded files to train custom image, sound, or pose recognition models in minutes.',
     },
     ageGroups: ['primary', 'middle', 'high'],
@@ -482,7 +482,7 @@ export const COURSES: CourseResource[] = [
     },
     url: 'https://quickdraw.withgoogle.com/',
     summary: {
-      zh: '风靡全球的 20 秒 AI 涂鸦小游戏。学生在 20 秒内画出指定物体，神经网络实时猜测你画的是什么，游戏结束后还能查看全球数千万份涂鸦数据集。',
+      zh: '全球很多人玩过的 20 秒 AI 涂鸦小游戏。学生在 20 秒内画出指定物体，神经网络实时猜测你画的是什么，游戏结束后还能查看全球数千万份涂鸦数据集。',
       en: 'A viral 20-second sketching game powered by a neural network. Draw prompts while AI guesses live, then inspect how your sketch compares to millions of global drawings.',
     },
     ageGroups: ['primary', 'middle'],
@@ -526,7 +526,7 @@ export const COURSES: CourseResource[] = [
     ],
     roleTips: {
       parent: {
-        zh: '最轻松的 AI 破冰方式，小学低中高年级都能玩，玩完后可以引导孩子点开结果页看 AI 的思考过程。',
+        zh: '轻松的 AI 破冰方式，小学低中高年级都能玩，玩完后可以引导孩子点开结果页看 AI 的思考过程。',
         en: 'The easiest family icebreaker—be sure to click each finished doodle to see why the AI guessed right or wrong.',
       },
       student: {
@@ -556,7 +556,7 @@ export const COURSES: CourseResource[] = [
     },
     url: 'https://beinternetawesome.withgoogle.com/',
     summary: {
-      zh: '谷歌面向青少年的数字公民与网络安全旗舰项目，现已融入基础 AI 安全素养内容。通过 3D 冒险游戏 Interland 与家庭/课堂指南，帮孩子安全探索 AI 时代的网络世界。',
+      zh: '谷歌面向青少年的数字公民与网络安全项目，现已融入基础 AI 安全素养内容。通过 3D 冒险游戏 Interland 与家庭/课堂指南，帮孩子安全探索 AI 时代的网络世界。',
       en: 'Google’s flagship digital citizenship program—now including foundational AI safety literacy—featuring the Interland game plus family and classroom guides.',
     },
     ageGroups: ['primary', 'middle'],
@@ -812,7 +812,7 @@ export const COURSES: CourseResource[] = [
         en: 'Google AI Essentials teaches structured prompting, productivity workflows, and spotting AI limits',
       },
       {
-        zh: '适合准备海外升学、综合评价或希望提前掌握数字化学习工具的高中生',
+        zh: '适合想提前掌握数字化学习工具的高中生',
         en: 'Great for college-bound teens preparing for academic research and digital workflows',
       },
     ],
@@ -1150,7 +1150,7 @@ export const COURSES: CourseResource[] = [
     },
     url: 'https://developers.google.com/machine-learning/crash-course',
     summary: {
-      zh: '谷歌享誉全球的 100% 免费机器学习实战课（已全面更新加入大语言模型模块）。结合动态交互可视化图表、测验与 Google Colab Python 编程练习，适合偏理工的高中进阶生。',
+      zh: '谷歌的免费机器学习实战课（已全面更新加入大语言模型模块）。结合动态交互可视化图表、测验与 Google Colab Python 编程练习，适合偏理工的高中进阶生。',
       en: 'Google’s acclaimed 100% free technical introduction to ML and LLMs, featuring animated explanations, interactive visualizations, quizzes, and Python exercises in Google Colab.',
     },
     ageGroups: ['high', 'educator'],
@@ -1225,7 +1225,7 @@ export const COURSES: CourseResource[] = [
     },
     url: 'https://www.kaggle.com/learn',
     summary: {
-      zh: '谷歌旗下全球最大 AI 实战社区提供的全免费微课程，包含《AI 伦理》《机器学习入门》《计算机视觉》以及与谷歌工程师联合推出的《5 天生成式 AI / AI Agents 实战指南》。',
+      zh: '谷歌旗下 AI 实战社区 Kaggle 提供的全免费微课程，包含《AI 伦理》《机器学习入门》《计算机视觉》以及与谷歌工程师联合推出的《5 天生成式 AI / AI Agents 实战指南》。',
       en: 'Free interactive coding micro-courses from Google’s Kaggle—covering Intro to ML, AI Ethics, Computer Vision, and the Google-authored 5-Day Gen AI & AI Agents Intensives.',
     },
     ageGroups: ['high', 'educator'],
@@ -1233,7 +1233,7 @@ export const COURSES: CourseResource[] = [
     roles: ['student', 'teacher'],
     format: 'hands-on',
     formatLabel: { zh: '动手实验', en: 'Hands-On Lab' },
-    costLabel: { zh: '100% 免费（含免费 GPU 与证书）', en: '100% Free + Free GPU & Certs' },
+    costLabel: { zh: '免费（含免费 GPU 与证书）', en: '100% Free + Free GPU & Certs' },
     duration: { zh: '单门微课 3–5 小时', en: '3–5 hours per micro-course' },
     noLoginRequired: false,
     noCodeRequired: false,
@@ -1269,7 +1269,7 @@ export const COURSES: CourseResource[] = [
     ],
     roleTips: {
       parent: {
-        zh: '适合对编程已有浓厚兴趣、准备参加青少年科创大赛或海外申请计算机专业的高中生实战练手。',
+        zh: '适合对编程已有浓厚兴趣、想做 AI 项目、参加科创比赛的高中生实战练手。',
         en: 'Excellent hands-on training ground for coding-oriented teens entering STEM competitions.',
       },
       student: {
@@ -1502,7 +1502,7 @@ export const COURSES: CourseResource[] = [
         en: 'Uncover how real-world recommender algorithms on video apps actually work under the hood.',
       },
       teacher: {
-        zh: '如果学校要办“校园科技节”或“AI 体验日”，直接套用 MIT Day of AI 的全套分层教案最省心、最权威。',
+        zh: '如果学校要办“校园科技节”或“AI 体验日”，直接套用 MIT Day of AI 的全套分层教案，省心又系统。',
         en: 'The gold standard for hosting a school-wide AI Day or running an entire semester AI club.',
       },
     },
@@ -1595,12 +1595,12 @@ export const COURSES: CourseResource[] = [
       en: 'Code.org AI Curriculum & AI for Oceans',
     },
     provider: {
-      zh: 'Code.org（全球最大 K-12 编程教育公益组织）',
+      zh: 'Code.org（K-12 编程教育公益组织）',
       en: 'Code.org',
     },
     url: 'https://code.org/ai',
     summary: {
-      zh: '全球中小学生最喜爱的免费 AI 启蒙平台！明星互动关卡「海洋 AI（AI for Oceans）」让孩子通过给海洋生物与垃圾分类亲手训练机器学习机器人，且官方原生自带简体中文！',
+      zh: '很受中小学生欢迎的免费 AI 启蒙平台。明星互动关卡「海洋 AI（AI for Oceans）」让孩子通过给海洋生物与垃圾分类亲手训练机器学习机器人，且官方原生自带简体中文！',
       en: 'The world’s most popular free K–12 AI learning platform—featuring "AI for Oceans" (with official Simplified Chinese UI), the "How AI Works" video series, and middle/high school AI units.',
     },
     ageGroups: ['primary', 'middle', 'high'],
@@ -1752,7 +1752,7 @@ export const COURSES: CourseResource[] = [
     },
     url: 'https://cs50.edx.org/ai',
     summary: {
-      zh: '全球口碑第一的免费大学级人工智能入门神课！由哈佛名师 Brian Yu 与 David J. Malan 讲授，通过 7 周精彩视频与真实 Python 编程项目，带你亲手实现游戏对战 AI、知识推理、神经网络与自然语言处理。',
+      zh: '口碑很好的免费大学级人工智能入门课。由哈佛名师 Brian Yu 与 David J. Malan 讲授，通过 7 周精彩视频与真实 Python 编程项目，带你亲手实现游戏对战 AI、知识推理、神经网络与自然语言处理。',
       en: 'One of the world’s highest-rated free AI courses from Harvard—7 weeks of captivating lectures and hands-on Python projects covering search, minimax game AI, logic, probability, neural networks, and NLP.',
     },
     ageGroups: ['high', 'educator'],
@@ -1796,8 +1796,8 @@ export const COURSES: CourseResource[] = [
     ],
     roleTips: {
       parent: {
-        zh: '如果高中孩子已掌握 Python 基础、计划申请国内外顶尖计算机/AI 专业，拿下哈佛 CS50AI 证书和 12 个 GitHub 作品极具说服力。',
-        en: 'A standout credential and portfolio builder for Python-proficient teens targeting top CS/AI university programs.',
+        zh: '适合已掌握 Python 基础的高中孩子：学完能拿到课程证书，还能留下十几个自己写的 AI 项目。',
+        en: 'A solid next step for Python-proficient teens: a course certificate plus a dozen AI projects they wrote themselves.',
       },
       student: {
         zh: '别被“哈佛”吓到！只要会基础 Python（函数、类、字典），跟着第一周的迷宫搜索和井字棋 AI 写完，你会彻底爱上硬核 AI！',
@@ -1827,7 +1827,7 @@ export const COURSES: CourseResource[] = [
     },
     url: 'https://www.elementsofai.com/',
     summary: {
-      zh: '欧洲最著名的全民零基础 AI 通识免费课，全球超百万人学习！不用写一行代码，通过精美北欧插画与互动思考题，把什么是 AI、贝叶斯概率、机器学习与神经网络讲得通俗透彻。',
+      zh: '欧洲知名的全民零基础 AI 通识免费课，全球超百万人学习。不用写一行代码，通过精美北欧插画与互动思考题，把什么是 AI、贝叶斯概率、机器学习与神经网络讲得通俗透彻。',
       en: 'Europe’s celebrated free non-coding AI course taken by 1M+ learners globally—explaining AI problem solving, probability, machine learning, and neural nets through visual storytelling and quizzes.',
     },
     ageGroups: ['high', 'educator'],
@@ -1835,7 +1835,7 @@ export const COURSES: CourseResource[] = [
     roles: ['student', 'parent', 'teacher'],
     format: 'course',
     formatLabel: { zh: '系统课程', en: 'Structured Course' },
-    costLabel: { zh: '100% 免费（含大学官方证书）', en: '100% Free + University Cert' },
+    costLabel: { zh: '免费（含大学官方证书）', en: '100% Free + University Cert' },
     duration: { zh: '6 大章节（约 15–30 小时自定进度）', en: '6 chapters (~15–30 hours self-paced)' },
     noLoginRequired: false,
     noCodeRequired: true,
@@ -1871,7 +1871,7 @@ export const COURSES: CourseResource[] = [
     ],
     roleTips: {
       parent: {
-        zh: '最适合家长自己或和高中孩子一起共读的 AI 科普课！纯图文不费眼，读完对新闻里的 AI 概念再也不会一头雾水。',
+        zh: '适合家长自己读、或和高中孩子一起读的 AI 科普课。纯图文不费眼，读完对新闻里的 AI 概念再也不会一头雾水。',
         en: 'The best read-together AI primer for parents and teens—clear visual explanations without coding jargon.',
       },
       student: {
@@ -1902,7 +1902,7 @@ export const COURSES: CourseResource[] = [
     },
     url: 'https://ai4k12.org/',
     summary: {
-      zh: '全球最具权威性的中小学 AI 教育课程标准框架！提炼出「感知、表示与推理、学习、自然交互、社会影响」五大核心理念，并按 K-2 / 3-5 / 6-8 / 9-12 年级给出清晰的学习进阶图谱。',
+      zh: '被广泛参考的中小学 AI 教育课程标准框架。提炼出「感知、表示与推理、学习、自然交互、社会影响」五大核心理念，并按 K-2 / 3-5 / 6-8 / 9-12 年级给出清晰的学习进阶图谱。',
       en: 'The authoritative U.S. national K–12 AI education framework by AAAI & CSTA—organizing what every student should learn across K-2, 3-5, 6-8, and 9-12 around Five Big Ideas in AI.',
     },
     ageGroups: ['educator', 'primary', 'middle', 'high'],

@@ -22,8 +22,8 @@ export function MoziBanner({ lang }: MoziBannerProps) {
               <Sparkles size={13} />
               <span>
                 {lang === 'en'
-                  ? 'Hands-On Project Camp · Partner Program'
-                  : '从线上启蒙走向线下实战 · 延伸推荐'}
+                  ? 'From online practice to real projects'
+                  : '学完免费课，来线下做真作品'}
               </span>
             </div>
 
@@ -45,22 +45,22 @@ export function MoziBanner({ lang }: MoziBannerProps) {
 
             <p className="mozi-promo-desc">
               {lang === 'en'
-                ? 'Learn by competing: kids act as real project owners while AI acts as their team. Small 1:4 mentorship cohorts where children build launchable works and parents level up alongside them.'
-                : '「以赛代练，用 AI 做出真作品」—— 不止学“怎么用 AI”，更练“当项目负责人”。1:4 导师带队小班制，每个作品对准真实赛事截止日，孩子在教室做出能上线、能分享的真作品，家长同步升级。'}
+                ? 'An in-person AI Maker Day: in one day, kids make six AI projects of their own and collect them in a portfolio page. Parents join a closed-door session the same day, then come back to see the kids present.'
+                : '线下 AI 创作一日营：孩子一天用 AI 做出六件自己的作品，装进自己的作品集网页。家长同一天参加闭门会，下午回到教室看孩子上台展示。'}
             </p>
 
             <div className="mozi-promo-chips">
               <span className="ghost-chip">
-                {lang === 'en' ? 'Ages 10–13 Focus' : '10–13 岁青少年实践'}
+                {lang === 'en' ? 'Grade 3 and up' : '小学三年级以上'}
               </span>
               <span className="ghost-chip">
-                {lang === 'en' ? '1:4 Small Cohort Mentorship' : '1:4 导师小班带队'}
+                {lang === 'en' ? 'Closed-door session for parents' : '家长同天参加闭门会'}
               </span>
               <span className="ghost-chip">
-                {lang === 'en' ? 'Competition-Driven Projects' : '以赛代练 · 真实作品上线'}
+                {lang === 'en' ? 'Six projects in one day' : '一天六件作品'}
               </span>
               <span className="ghost-chip">
-                {lang === 'en' ? 'Kids + Parents Dual Track' : '孩子线 + 家长线同步升级'}
+                {lang === 'en' ? 'First session: Dec 19 · Wuhan' : '首期 12 月 19 日 · 武汉'}
               </span>
             </div>
           </div>
@@ -85,8 +85,8 @@ export function MoziBanner({ lang }: MoziBannerProps) {
 
               <div className="mozi-promo-metrics">
                 <div>
-                  <strong>4</strong>
-                  <span>{lang === 'en' ? 'Tiered Tracks' : '档进阶课程'}</span>
+                  <strong>6</strong>
+                  <span>{lang === 'en' ? 'Projects a day' : '件作品 / 天'}</span>
                 </div>
                 <div>
                   <strong>1:4</strong>
@@ -124,7 +124,7 @@ export function MoziBanner({ lang }: MoziBannerProps) {
               <span>WodeMac</span>
             </div>
             <h3 id="wodemac-ad-title">
-              {lang === 'en' ? 'Leading AI tools on one Mac' : '一台 Mac，用上全球顶尖 AI'}
+              {lang === 'en' ? 'Leading AI tools on one Mac' : '一台 Mac，用上全球前沿 AI'}
             </h3>
             <ul className="wodemac-ad-models" aria-label={lang === 'en' ? 'AI tools' : 'AI 工具'}>
               <li>Claude</li>

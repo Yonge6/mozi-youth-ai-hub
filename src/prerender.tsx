@@ -6,7 +6,7 @@ import { GOOGLE_GAMES, GOOGLE_VIDEOS } from './data/google-media';
 export const SITE_URL = 'https://moziai.wonderelian.com/';
 export const GUIDE_PATH = 'google-ai/';
 const GUIDE_URL = SITE_URL + GUIDE_PATH;
-const SITE_NAME = '墨子 AI 造物';
+const SITE_NAME = '墨子AI造物';
 const GUIDE_TITLE = 'Google AI 青少年入门指南｜官方视频、互动游戏与课程';
 const GUIDE_DESCRIPTION = '从 Quick, Draw!、AI Quests 到 Teachable Machine，按学段开始学 AI。查看 Google 官方视频、游戏链接和家长教师常见问题。';
 const SHARE_IMAGE = SITE_URL + 'covers/ai-literacy-hub.jpg';

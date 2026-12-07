@@ -26,9 +26,9 @@ await Promise.all([
   <url><loc>${guideUrl}</loc></url>
 </urlset>
 `),
-  writeFile(new URL('llms.txt', output), `# 墨子 AI 造物
+  writeFile(new URL('llms.txt', output), `# 墨子AI造物
 
-> 面向小学、初中和高中学生，以及家长和教师的人工智能学习资源导航。由墨子 AI 造物选编，第三方课程、视频和游戏由各来源机构发布。
+> 面向小学、初中和高中学生，以及家长和教师的人工智能学习资源导航。由墨子AI造物选编，第三方课程、视频和游戏由各来源机构发布。
 
 ## 站内入口
 

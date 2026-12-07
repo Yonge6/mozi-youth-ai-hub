@@ -42,7 +42,7 @@ export function MoziContact({ lang }: { lang: LangMode }) {
   return (
     <section id="contact" className="mozi-contact" aria-labelledby="mozi-contact-title">
       <div className="mozi-contact-card">
-        <h2 id="mozi-contact-title">{isEnglish ? 'Contact Mozi AI Maker' : '联系墨子 AI 造物'}</h2>
+        <h2 id="mozi-contact-title">{isEnglish ? 'Contact Mozi AI Maker' : '联系墨子AI造物'}</h2>
         <p className="mozi-contact-intro">
           {isEnglish
             ? 'Ask Elian Yong about in-person classes, student projects or upcoming sessions.'

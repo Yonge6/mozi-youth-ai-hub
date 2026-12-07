@@ -108,7 +108,7 @@ export interface SiteStrings {
 
 export const SITE_STRINGS: SiteStrings = {
   brandTitle: {
-    zh: '墨子AI造物 · 全球顶尖青少年 AI 教育导航',
+    zh: '墨子AI造物 · 全球青少年 AI 课程导航',
     en: 'Mozi AI Maker · Global Youth AI Hub',
   },
   brandSub: {
@@ -128,7 +128,7 @@ export const SITE_STRINGS: SiteStrings = {
       en: 'Top Global Universities & Tech Leaders · Free K–12 AI Resources',
     },
     titlePrefix: {
-      zh: '全球顶尖青少年 AI 课程',
+      zh: '全球青少年 AI 课程',
       en: 'Global Youth AI',
     },
     titleHighlight: {
@@ -136,7 +136,7 @@ export const SITE_STRINGS: SiteStrings = {
       en: 'Learning Hub',
     },
     subtitle: {
-      zh: '精选哈佛大学（× Common Sense）、MIT、斯坦福、Google、赫尔辛基大学、Code.org 等全球最权威的免费青少年 AI 课程、零代码实验与开源教案。按家长、学生、老师视角和学段清晰分类，并附双语字幕与词汇卡。',
+      zh: '精选哈佛大学（× Common Sense）、MIT、斯坦福、Google、赫尔辛基大学、Code.org 等机构的免费青少年 AI 课程、零代码实验与开源教案。按家长、学生、老师视角和学段清晰分类，并附双语字幕与词汇卡。',
       en: 'Curating the world’s best free youth AI courses, code-free labs, and open lesson plans from Harvard, MIT, Stanford, Google, University of Helsinki, and Code.org—organized for parents, students, and teachers.',
     },
     stats: {
@@ -209,7 +209,7 @@ export const SITE_STRINGS: SiteStrings = {
     badge: { zh: '解决英文门槛 · 零成本合规方案', en: 'Overcoming the Language Barrier · Practical & Legal' },
     title: { zh: '英文课程如何看「中英双语字幕」？', en: 'How to Add Bilingual Subtitles to English Courses' },
     desc: {
-      zh: '海外顶尖高校与科技机构的原版视频多托管在官方平台；通过以下 3 种合规方法，家长、学生和老师即可实现无障碍中英双语学习。',
+      zh: '海外高校与科技机构的原版视频多托管在官方平台；通过以下 3 种合规方法，家长、学生和老师即可实现无障碍中英双语学习。',
       en: 'Official videos from global universities and tech leaders stay hosted on their platforms. Use these 3 practical, copyright-safe methods for seamless bilingual learning.',
     },
     cards: [
@@ -303,12 +303,12 @@ export const SITE_STRINGS: SiteStrings = {
   },
   footer: {
     brand: {
-      zh: '墨子AI造物 · 全球顶尖青少年 AI 教育导航',
+      zh: '墨子AI造物 · 全球青少年 AI 课程导航',
       en: 'Mozi AI Maker · Global Youth AI Hub',
     },
     note: {
-      zh: '本站为非官方信息汇总与学习导航站，旨在帮助中国家长、学生与老师系统发现全球顶尖免费青少年 AI 教育资源。所有课程内容、视频、平台服务及商标均归 Google、哈佛大学、Common Sense Media、MIT RAISE、斯坦福大学、赫尔辛基大学、Code.org、AI4K12 等原版权方所有。',
-      en: 'An unofficial curated directory helping families, students, and educators discover the world’s best free youth AI programs. All courses, videos, services, and trademarks belong to their respective owners (Google, Harvard, Common Sense Media, MIT RAISE, Stanford, University of Helsinki, Code.org, AI4K12, etc.).',
+      zh: '本站为非官方信息汇总与学习导航站，旨在帮助中国家长、学生与老师系统发现全球免费的青少年 AI 教育资源。所有课程内容、视频、平台服务及商标均归 Google、哈佛大学、Common Sense Media、MIT RAISE、斯坦福大学、赫尔辛基大学、Code.org、AI4K12 等原版权方所有。',
+      en: 'An unofficial curated directory helping families, students, and educators discover free youth AI programs from around the world. All courses, videos, services, and trademarks belong to their respective owners (Google, Harvard, Common Sense Media, MIT RAISE, Stanford, University of Helsinki, Code.org, AI4K12, etc.).',
     },
     countLabel: { zh: '收录全球官方资源', en: 'Global Resources Indexed' },
     backToTop: { zh: '回到顶部', en: 'Back to top' },
