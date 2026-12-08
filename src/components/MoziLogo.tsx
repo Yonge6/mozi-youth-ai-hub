@@ -49,7 +49,7 @@ export function MoziLogo({
         fill={`url(#${idPrefix}-wl)`}
       />
       <path
-        d="M2 47 C10 38 21 34 33 36 C27 44 17 51 5 52 Z"
+        d="M2 51 C10 40 21 35 33 36 C27 45 16 52 2 51 Z"
         fill={`url(#${idPrefix}-tl)`}
       />
     </svg>
