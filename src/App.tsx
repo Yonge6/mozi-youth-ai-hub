@@ -62,6 +62,8 @@ const QUICK_FILTERS = [
   { provider: 'google', coding: 'all', zh: 'Google', en: 'Google', count: COURSES.filter((c) => (c.providerGroup ?? 'google') === 'google').length },
   { provider: 'university', coding: 'all', zh: '名校', en: 'Universities', count: COURSES.filter((c) => c.providerGroup === 'university').length },
   { provider: 'global-edu', coding: 'all', zh: '教育机构', en: 'Education', count: COURSES.filter((c) => c.providerGroup === 'global-edu').length },
+  { provider: 'web-tools', coding: 'all', zh: '互动网站', en: 'Interactive Sites', count: COURSES.filter((c) => c.providerGroup === 'web-tools').length },
+  { provider: 'open-source', coding: 'all', zh: '开源项目', en: 'Open Source', count: COURSES.filter((c) => c.providerGroup === 'open-source').length },
   { provider: 'all', coding: 'coding', zh: 'Python', en: 'Python', count: COURSES.filter((c) => !c.noCodeRequired).length },
 ] as const;
 

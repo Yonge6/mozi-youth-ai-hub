@@ -1,14 +1,15 @@
 import type { BiText } from './i18n';
+import { EXTRA_COURSES } from './courses-extra';
 
 export type RoleKey = 'all' | 'parent' | 'student' | 'teacher';
 
 export type AgeGroup = 'primary' | 'middle' | 'high' | 'educator';
 
-export type ResourceFormat = 'game' | 'hands-on' | 'course' | 'guide';
+export type ResourceFormat = 'game' | 'hands-on' | 'course' | 'guide' | 'open-source';
 
 export type CodingLevel = 'all' | 'no-code' | 'coding';
 
-export type ProviderGroup = 'all' | 'google' | 'university' | 'global-edu';
+export type ProviderGroup = 'all' | 'google' | 'university' | 'global-edu' | 'web-tools' | 'open-source';
 
 export interface GlossaryTerm {
   en: string;
@@ -93,12 +94,12 @@ export const ROLE_CONFIGS: Record<RoleKey, RoleConfig> = {
     label: { zh: '全部视角', en: 'All Roles' },
     shortLabel: { zh: '全部视角', en: 'All Roles' },
     tagline: {
-      zh: '一站总览 23 项免费的青少年与教育 AI 资源',
-      en: 'Explore 23 Top Global Free Youth & K–12 AI Resources',
+      zh: '一站总览免费的青少年与教育 AI 资源',
+      en: 'Explore Free Youth & K–12 AI Resources from Around the World',
     },
     description: {
-      zh: '汇聚 Google、哈佛大学（× Common Sense）、MIT、斯坦福、赫尔辛基大学、Code.org 等机构的免费青少年 AI 课程、零代码实验与课堂教案。切换身份视角即可获取定制建议。',
-      en: 'Curated free youth AI courses, code-free labs, and lesson plans from Google, Harvard (× Common Sense), MIT, Stanford, University of Helsinki, and Code.org.',
+      zh: '汇聚 Google、哈佛大学（× Common Sense）、MIT、斯坦福、赫尔辛基大学、Code.org 等机构的免费青少年 AI 课程、零代码实验与课堂教案，以及 3D 互动学习网站和清华、港大等团队的开源教育项目。切换身份视角即可获取定制建议。',
+      en: 'Curated free youth AI courses, code-free labs, and lesson plans from Google, Harvard (× Common Sense), MIT, Stanford, University of Helsinki, and Code.org, plus interactive 3D learning sites and open-source education projects from Tsinghua, HKU and others.',
     },
     quickSteps: [
       {
@@ -220,6 +221,7 @@ export const FORMAT_OPTIONS: Array<{ key: ResourceFormat | 'all'; label: BiText 
   { key: 'hands-on', label: { zh: '动手实验', en: 'Hands-On Lab' } },
   { key: 'course', label: { zh: '系统课程', en: 'Structured Course' } },
   { key: 'guide', label: { zh: '教案与指南', en: 'Guides & Plans' } },
+  { key: 'open-source', label: { zh: '开源项目', en: 'Open Source' } },
 ];
 
 export const CODING_LEVEL_OPTIONS: Array<{ key: CodingLevel; label: BiText }> = [
@@ -233,9 +235,11 @@ export const PROVIDER_GROUP_OPTIONS: Array<{ key: ProviderGroup; label: BiText }
   { key: 'university', label: { zh: '哈佛 · MIT · 斯坦福 · 赫尔辛基', en: 'Harvard · MIT · Stanford · Helsinki' } },
   { key: 'google', label: { zh: 'Google / DeepMind', en: 'Google / DeepMind' } },
   { key: 'global-edu', label: { zh: 'Code.org · ML for Kids · AI4K12', en: 'Code.org · ML for Kids · AI4K12' } },
+  { key: 'web-tools', label: { zh: '互动学习网站', en: 'Interactive Learning Sites' } },
+  { key: 'open-source', label: { zh: '清华 · 港大等开源项目', en: 'Open-Source Projects (Tsinghua, HKU…)' } },
 ];
 
-export const COURSES: CourseResource[] = [
+const BASE_COURSES: CourseResource[] = [
   {
     id: 'ai-quests',
     title: {
@@ -1966,6 +1970,9 @@ export const COURSES: CourseResource[] = [
   },
 ];
 
+// 互动学习网站和开源项目单独放在 courses-extra.ts
+export const COURSES: CourseResource[] = [...BASE_COURSES, ...EXTRA_COURSES];
+
 export interface RoadmapStage {
   stage: BiText;
   age: BiText;
@@ -2049,8 +2056,8 @@ export const CHINA_TIPS: Array<{ title: BiText; body: BiText }> = [
   {
     title: { zh: '网络准备与本土生态迁移', en: 'Network Access & Transferable Skills' },
     body: {
-      zh: '本站所有链接均直指全球高校与机构官网，中国大陆用户访问部分海外站点请确保合法合规的网络环境。课程传授的底层思维（数据质量、算法偏见、五步提示词）完全适用于国内大模型生态。',
-      en: 'All links point directly to official global institutions. Core principles—data quality, fairness, and structured prompting—transfer seamlessly to domestic Chinese AI tools.',
+      zh: '本站所有链接均直指各资源的官网或官方开源仓库，中国大陆用户访问部分海外站点请确保合法合规的网络环境。课程传授的底层思维（数据质量、算法偏见、五步提示词）完全适用于国内大模型生态。',
+      en: 'All links point directly to each resource’s official site or repository. Core principles—data quality, fairness, and structured prompting—transfer seamlessly to domestic Chinese AI tools.',
     },
   },
 ];
