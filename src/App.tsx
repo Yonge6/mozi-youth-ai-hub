@@ -97,7 +97,7 @@ export default function App() {
   const [lang, setLang] = useState<LangMode>('zh');
   const [preferencesReady, setPreferencesReady] = useState(false);
   const [matcherRole, setMatcherRole] = useState<Exclude<RoleKey, 'all'>>('parent');
-  const [matcherAge, setMatcherAge] = useState<'all' | 'primary' | 'middle' | 'high'>('all');
+  const [matcherAge, setMatcherAge] = useState<'all' | 'early' | 'primary' | 'middle' | 'high'>('all');
 
   // Streamlined Catalog Filters
   const [selectedProvider, setSelectedProvider] = useState<ProviderGroup>('all');
@@ -272,8 +272,9 @@ export default function App() {
     );
   };
 
-  const handleApplyMatcherToCatalog = (age: 'all' | 'primary' | 'middle' | 'high') => {
+  const handleApplyMatcherToCatalog = (age: 'all' | 'early' | 'primary' | 'middle' | 'high') => {
     setSelectedAge(age);
+    setSelectedProvider('all');
     setShowAllCourses(true);
     setShowMoreFilters(false);
     document.getElementById('catalog')?.scrollIntoView();

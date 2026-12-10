@@ -17,7 +17,7 @@ import {
 import type { LangMode } from '../data/i18n';
 
 type MatcherRole = Exclude<RoleKey, 'all'>;
-type MatcherAge = 'all' | 'primary' | 'middle' | 'high';
+type MatcherAge = 'all' | 'early' | 'primary' | 'middle' | 'high';
 
 interface CourseMatcherProps {
   role: MatcherRole;
@@ -32,16 +32,19 @@ interface CourseMatcherProps {
 }
 
 const CURATED_PICKS: Record<string, string[]> = {
+  'parent:early': ['storycraft', 'mit-day-of-ai', 'quick-draw'],
   'parent:primary': ['quick-draw', 'teachable-machine', 'be-internet-awesome'],
   'parent:middle': ['ai-quests', 'experience-ai', 'harvard-common-sense'],
   'parent:high': ['teachable-machine', 'ai-literacy-hub', 'elements-of-ai'],
   'parent:all': ['quick-draw', 'teachable-machine', 'ai-quests'],
 
+  'student:early': ['quick-draw', 'mit-day-of-ai'],
   'student:primary': ['quick-draw', 'teachable-machine', 'code-org-ai'],
   'student:middle': ['ai-quests', 'teachable-machine', 'experience-ai'],
   'student:high': ['teachable-machine', 'ml-crash-course', 'kaggle-learn-ai'],
   'student:all': ['quick-draw', 'ai-quests', 'teachable-machine'],
 
+  'teacher:early': ['mit-day-of-ai', 'storycraft', 'ai4k12'],
   'teacher:primary': ['teachable-machine', 'be-internet-awesome', 'mit-day-of-ai'],
   'teacher:middle': ['experience-ai', 'ai-quests', 'harvard-common-sense'],
   'teacher:high': ['teachable-machine', 'ai-literacy-hub', 'stanford-craft'],
@@ -62,7 +65,8 @@ const ROLE_OPTIONS: Array<{
 
 const AGE_OPTIONS: Array<{ key: MatcherAge; zh: string; en: string; short: Record<LangMode, string> }> = [
   { key: 'all', zh: '不限学段', en: 'All Ages', short: { zh: '不限', en: 'All' } },
-  { key: 'primary', zh: '小学 (8–11岁)', en: 'Primary (8–11)', short: { zh: '小学', en: 'Primary' } },
+  { key: 'early', zh: '启蒙 (3–6岁)', en: 'Early (3–6)', short: { zh: '启蒙', en: 'Early' } },
+  { key: 'primary', zh: '小学 (6–11岁)', en: 'Primary (6–11)', short: { zh: '小学', en: 'Primary' } },
   { key: 'middle', zh: '初中 (11–14岁)', en: 'Middle (11–14)', short: { zh: '初中', en: 'Middle' } },
   { key: 'high', zh: '高中 (15–18岁)', en: 'High (15–18)', short: { zh: '高中', en: 'High' } },
 ];

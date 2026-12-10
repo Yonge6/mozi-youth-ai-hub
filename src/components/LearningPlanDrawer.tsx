@@ -62,8 +62,8 @@ export function LearningPlanDrawer({
 
     const header =
       lang === 'en'
-        ? `My Global Youth AI Learning Plan (${courses.length} free courses):`
-        : `【青少年 AI 免费学习清单】共挑选 ${courses.length} 门全球免费课程：`;
+        ? `My Free AI Learning Plan (${courses.length} free courses):`
+        : `【孩子的 AI 免费学习清单】共挑选 ${courses.length} 门全球免费课程：`;
 
     const lines = courses.map((c, idx) => {
       if (lang === 'en') {
@@ -81,8 +81,8 @@ export function LearningPlanDrawer({
 
     const footer =
       lang === 'en'
-        ? '\nCurated via Mozi AI Maker · Global Youth AI Hub'
-        : '\n整理自「墨子AI造物 · 全球青少年 AI 课程导航」';
+        ? '\nCurated via Mozi AI Maker · Global Kids & Teens AI Hub'
+        : '\n整理自「墨子AI造物 · 全球儿童与青少年 AI 课程导航」';
 
     try {
       await navigator.clipboard.writeText(`${header}\n\n${lines.join('\n\n')}${footer}`);

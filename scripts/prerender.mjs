@@ -28,11 +28,11 @@ await Promise.all([
 `),
   writeFile(new URL('llms.txt', output), `# 墨子AI造物
 
-> 面向小学、初中和高中学生，以及家长和教师的人工智能学习资源导航。由墨子AI造物选编，第三方课程、视频和游戏由各来源机构发布。
+> 面向学龄前启蒙到小学、初中和高中的孩子，以及家长和教师的人工智能学习资源导航。由墨子AI造物选编，第三方课程、视频和游戏由各来源机构发布。
 
 ## 站内入口
 
-- [青少年免费 AI 课程](${SITE_URL})：按学段、代码门槛、中文支持和教案筛选资源。
+- [儿童和青少年免费 AI 课程](${SITE_URL})：从启蒙到高中，按学段、代码门槛、中文支持和教案筛选资源。
 - [Google AI 青少年入门指南](${guideUrl})：分学段的入门活动、官方视频、游戏和常见问题。
 - [Google AI 视频原始来源](${guideUrl}#videos)：包含 Experience AI、Teachable Machine 和 Google Research 等资源。
 - [Google 互动游戏官方入口](${guideUrl}#games)：包含 Quick, Draw!、AI Quests 和 Google Arts & Culture 等资源。

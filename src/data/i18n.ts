@@ -108,8 +108,8 @@ export interface SiteStrings {
 
 export const SITE_STRINGS: SiteStrings = {
   brandTitle: {
-    zh: '墨子AI造物 · 全球青少年 AI 课程导航',
-    en: 'Mozi AI Maker · Global Youth AI Hub',
+    zh: '墨子AI造物 · 全球儿童与青少年 AI 课程导航',
+    en: 'Mozi AI Maker · Global Kids & Teens AI Hub',
   },
   brandSub: {
     zh: '哈佛 · MIT · 斯坦福 · Google · Code.org 免费资源库',
@@ -125,19 +125,19 @@ export const SITE_STRINGS: SiteStrings = {
   hero: {
     badge: {
       zh: '全球名校与科技巨头免费官方资源 · 覆盖小学至高中及教师',
-      en: 'Top Global Universities & Tech Leaders · Free K–12 AI Resources',
+      en: 'Top Global Universities & Tech Leaders · Free AI Resources from Early Years to High School',
     },
     titlePrefix: {
-      zh: '全球青少年 AI 课程',
-      en: 'Global Youth AI',
+      zh: '全球儿童与青少年 AI 课程',
+      en: 'Global Kids & Teens AI',
     },
     titleHighlight: {
       zh: '一站式中文导航',
       en: 'Learning Hub',
     },
     subtitle: {
-      zh: '精选哈佛大学（× Common Sense）、MIT、斯坦福、Google、赫尔辛基大学、Code.org 等机构的免费青少年 AI 课程、零代码实验与开源教案。按家长、学生、老师视角和学段清晰分类，并附双语字幕与词汇卡。',
-      en: 'Curating free youth AI courses, code-free labs, and open lesson plans from Harvard, MIT, Stanford, Google, University of Helsinki, and Code.org—organized for parents, students, and teachers.',
+      zh: '精选哈佛大学（× Common Sense）、MIT、斯坦福、Google、赫尔辛基大学、Code.org 等机构的免费儿童与青少年 AI 课程、零代码实验与开源教案。按家长、学生、老师视角和学段清晰分类，并附双语字幕与词汇卡。',
+      en: 'Curating free AI courses for kids and teens, code-free labs, and open lesson plans from Harvard, MIT, Stanford, Google, University of Helsinki, and Code.org—organized for parents, students, and teachers.',
     },
     stats: {
       verified: { zh: '全球核验核心资源', en: 'Verified Global Resources' },
@@ -288,10 +288,10 @@ export const SITE_STRINGS: SiteStrings = {
     ],
   },
   roadmap: {
-    title: { zh: '从 Google AI 开始的分学段路线', en: 'Start with Google AI by age' },
+    title: { zh: '从启蒙到高中的分学段路线', en: 'A learning path from early years to high school' },
     desc: {
-      zh: '小学从小游戏入门，初中用视频和任务理解原理，高中再做模型和编程项目。',
-      en: 'Start with games in primary school, try videos and missions in middle school, then build models and write code in high school.',
+      zh: '学龄前亲子一起编故事，小学从小游戏入门，初中用视频和任务理解原理，高中再做模型和编程项目。',
+      en: 'Make up stories together before school, start with games in primary school, try videos and missions in middle school, then build models and write code in high school.',
     },
   },
   tips: {
@@ -303,12 +303,12 @@ export const SITE_STRINGS: SiteStrings = {
   },
   footer: {
     brand: {
-      zh: '墨子AI造物 · 全球青少年 AI 课程导航',
-      en: 'Mozi AI Maker · Global Youth AI Hub',
+      zh: '墨子AI造物 · 全球儿童与青少年 AI 课程导航',
+      en: 'Mozi AI Maker · Global Kids & Teens AI Hub',
     },
     note: {
-      zh: '本站为非官方信息汇总与学习导航站，旨在帮助中国家长、学生与老师系统发现全球免费的青少年 AI 教育资源。所有课程内容、视频、平台服务及商标均归 Google、哈佛大学、Common Sense Media、MIT RAISE、斯坦福大学、赫尔辛基大学、Code.org、AI4K12 等原版权方所有。',
-      en: 'An unofficial curated directory helping families, students, and educators discover free youth AI programs from around the world. All courses, videos, services, and trademarks belong to their respective owners (Google, Harvard, Common Sense Media, MIT RAISE, Stanford, University of Helsinki, Code.org, AI4K12, etc.).',
+      zh: '本站为非官方信息汇总与学习导航站，旨在帮助中国家长、学生与老师系统发现全球免费的儿童与青少年 AI 教育资源。所有课程内容、视频、平台服务及商标均归 Google、哈佛大学、Common Sense Media、MIT RAISE、斯坦福大学、赫尔辛基大学、Code.org、AI4K12 等原版权方所有。',
+      en: 'An unofficial curated directory helping families, students, and educators discover free AI programs for kids and teens from around the world. All courses, videos, services, and trademarks belong to their respective owners (Google, Harvard, Common Sense Media, MIT RAISE, Stanford, University of Helsinki, Code.org, AI4K12, etc.).',
     },
     countLabel: { zh: '收录全球官方资源', en: 'Global Resources Indexed' },
     backToTop: { zh: '回到顶部', en: 'Back to top' },

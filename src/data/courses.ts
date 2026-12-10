@@ -3,7 +3,7 @@ import { EXTRA_COURSES } from './courses-extra';
 
 export type RoleKey = 'all' | 'parent' | 'student' | 'teacher';
 
-export type AgeGroup = 'primary' | 'middle' | 'high' | 'educator';
+export type AgeGroup = 'early' | 'primary' | 'middle' | 'high' | 'educator';
 
 export type ResourceFormat = 'game' | 'hands-on' | 'course' | 'guide' | 'open-source';
 
@@ -94,12 +94,12 @@ export const ROLE_CONFIGS: Record<RoleKey, RoleConfig> = {
     label: { zh: '全部视角', en: 'All Roles' },
     shortLabel: { zh: '全部视角', en: 'All Roles' },
     tagline: {
-      zh: '一站总览免费的青少年与教育 AI 资源',
-      en: 'Explore Free Youth & K–12 AI Resources from Around the World',
+      zh: '从启蒙到高中，一站总览免费的 AI 学习资源',
+      en: 'Free AI Learning from Early Years to High School, from Around the World',
     },
     description: {
-      zh: '汇聚 Google、哈佛大学（× Common Sense）、MIT、斯坦福、赫尔辛基大学、Code.org 等机构的免费青少年 AI 课程、零代码实验与课堂教案，以及 3D 互动学习网站和清华、港大等团队的开源教育项目。切换身份视角即可获取定制建议。',
-      en: 'Curated free youth AI courses, code-free labs, and lesson plans from Google, Harvard (× Common Sense), MIT, Stanford, University of Helsinki, and Code.org, plus interactive 3D learning sites and open-source education projects from Tsinghua, HKU and others.',
+      zh: '汇聚 Google、哈佛大学（× Common Sense）、MIT、斯坦福、赫尔辛基大学、Code.org 等机构的免费儿童与青少年 AI 课程、零代码实验与课堂教案，以及 3D 互动学习网站和清华、港大等团队的开源教育项目。切换身份视角即可获取定制建议。',
+      en: 'Curated free AI courses for kids and teens, code-free labs, and lesson plans from Google, Harvard (× Common Sense), MIT, Stanford, University of Helsinki, and Code.org, plus interactive 3D learning sites and open-source education projects from Tsinghua, HKU and others.',
     },
     quickSteps: [
       {
@@ -131,6 +131,10 @@ export const ROLE_CONFIGS: Record<RoleKey, RoleConfig> = {
       en: 'From Code.org (with official Chinese UI) and Google code-free games to Harvard × Common Sense family lessons and university certificates.',
     },
     quickSteps: [
+      {
+        zh: '3–6 岁启蒙：亲子一起用 StoryCraft 做双语绘本，或做 MIT Day of AI 的低龄“不插电”活动',
+        en: 'Ages 3–6: make a bilingual picture book together with StoryCraft, or try MIT Day of AI unplugged activities for young children',
+      },
       {
         zh: '小学高年级首选：原生支持中文的「Code.org 海洋 AI」或「Machine Learning for Kids」',
         en: 'Best for ages 8–11: Code.org AI for Oceans or Machine Learning for Kids (both offer Chinese UI)',
@@ -209,7 +213,8 @@ export const ROLE_CONFIGS: Record<RoleKey, RoleConfig> = {
 
 export const AGE_GROUP_OPTIONS: Array<{ key: AgeGroup | 'all'; label: BiText }> = [
   { key: 'all', label: { zh: '全部学段', en: 'All Ages' } },
-  { key: 'primary', label: { zh: '小学高年级 (8–11岁)', en: 'Upper Primary (8–11)' } },
+  { key: 'early', label: { zh: '启蒙 (3–6岁)', en: 'Early Years (3–6)' } },
+  { key: 'primary', label: { zh: '小学 (6–11岁)', en: 'Primary (6–11)' } },
   { key: 'middle', label: { zh: '初中 (11–14岁)', en: 'Middle School (11–14)' } },
   { key: 'high', label: { zh: '高中 (15–18岁)', en: 'High School (15–18)' } },
   { key: 'educator', label: { zh: '家长与教师进修', en: 'Parents & Educators' } },
@@ -489,8 +494,8 @@ const BASE_COURSES: CourseResource[] = [
       zh: '全球很多人玩过的 20 秒 AI 涂鸦小游戏。学生在 20 秒内画出指定物体，神经网络实时猜测你画的是什么，游戏结束后还能查看全球数千万份涂鸦数据集。',
       en: 'A viral 20-second sketching game powered by a neural network. Draw prompts while AI guesses live, then inspect how your sketch compares to millions of global drawings.',
     },
-    ageGroups: ['primary', 'middle'],
-    ageLabel: { zh: '8–14 岁（低龄启蒙首选）', en: 'Ages 8–14 (Best Icebreaker)' },
+    ageGroups: ['early', 'primary', 'middle'],
+    ageLabel: { zh: '5–14 岁（低龄可由家长陪着玩）', en: 'Ages 5–14 (Younger kids with a parent)' },
     roles: ['student', 'parent', 'teacher'],
     format: 'game',
     formatLabel: { zh: '游戏化探索', en: 'Gamified' },
@@ -1457,7 +1462,7 @@ const BASE_COURSES: CourseResource[] = [
       zh: '麻省理工学院面向全球中小学生打造的免费全学段 AI 课程体系，按 5–8 岁、8–11 岁、11–14 岁、14–18 岁精细分层，涵盖零代码互动实验、生成式 AI 与社会影响专题。',
       en: 'MIT’s flagship free K–12 AI curriculum carefully tiered for ages 5–8, 8–11, 11–14, and 14–18—featuring hands-on activities, slides, videos, and ethics discussions.',
     },
-    ageGroups: ['primary', 'middle', 'high'],
+    ageGroups: ['early', 'primary', 'middle', 'high'],
     ageLabel: { zh: '5–18 岁（小学到高中全覆盖）', en: 'Ages 5–18 (Full K–12)' },
     roles: ['teacher', 'parent', 'student'],
     format: 'course',
@@ -1909,7 +1914,7 @@ const BASE_COURSES: CourseResource[] = [
       zh: '被广泛参考的中小学 AI 教育课程标准框架。提炼出「感知、表示与推理、学习、自然交互、社会影响」五大核心理念，并按 K-2 / 3-5 / 6-8 / 9-12 年级给出清晰的学习进阶图谱。',
       en: 'The authoritative U.S. national K–12 AI education framework by AAAI & CSTA—organizing what every student should learn across K-2, 3-5, 6-8, and 9-12 around Five Big Ideas in AI.',
     },
-    ageGroups: ['educator', 'primary', 'middle', 'high'],
+    ageGroups: ['early', 'educator', 'primary', 'middle', 'high'],
     ageLabel: { zh: '教师、教研员与规划型家长（覆盖 K–12）', en: 'Educators & Parents (All K–12 Bands)' },
     roles: ['teacher', 'parent'],
     format: 'guide',
@@ -1978,15 +1983,30 @@ export interface RoadmapStage {
   age: BiText;
   title: BiText;
   goal: BiText;
-  accent: 'amber' | 'blue' | 'green';
+  accent: 'coral' | 'amber' | 'blue' | 'green';
   courseIds: string[];
   advice: BiText;
 }
 
 export const ROADMAP_STAGES: RoadmapStage[] = [
   {
-    stage: { zh: '第一阶段 · 兴趣启蒙', en: 'Stage 1 · Spark Curiosity' },
-    age: { zh: '8–11 岁（小学高年级）', en: 'Ages 8–11 (Upper Primary)' },
+    stage: { zh: '启蒙 · 亲子一起玩', en: 'Early Years · Play Together' },
+    age: { zh: '3–6 岁（学龄前）', en: 'Ages 3–6 (Preschool)' },
+    title: { zh: '和孩子一起编故事、做绘本', en: 'Make up stories and picture books together' },
+    goal: {
+      zh: '家长陪着，让孩子出主意、AI 来画，做一本属于自己的双语绘本；再玩几个不用电脑的“小机器人听指令”游戏。',
+      en: 'With a parent, the child invents the story and AI draws it; then play a few screen-free “robot follows instructions” games.',
+    },
+    accent: 'coral',
+    courseIds: ['storycraft', 'mit-day-of-ai', 'quick-draw'],
+    advice: {
+      zh: '这个年龄的重点是好奇和表达，不追求学会原理；屏幕时间短一点，家长全程陪着。StoryCraft 适合 3–5 岁，要家长先在电脑上装好；MIT 活动包和猜画游戏 5 岁起更合适。',
+      en: 'At this age the goal is curiosity and expression, not theory. Keep screen time short and stay alongside. StoryCraft suits ages 3–5 but a parent must install it first; the MIT activities and the drawing game fit better from age 5.',
+    },
+  },
+  {
+    stage: { zh: '小学 · 兴趣入门', en: 'Primary · Spark Curiosity' },
+    age: { zh: '6–11 岁（小学）', en: 'Ages 6–11 (Primary)' },
     title: { zh: '先玩猜画，再训练一个小模型', en: 'Play a drawing game, then train a model' },
     goal: {
       zh: '用 Quick, Draw! 感受图像识别，再跟着 Teachable Machine 做一次零代码训练。',
@@ -2000,7 +2020,7 @@ export const ROADMAP_STAGES: RoadmapStage[] = [
     },
   },
   {
-    stage: { zh: '第二阶段 · 原理与素养', en: 'Stage 2 · Core Literacy' },
+    stage: { zh: '初中 · 原理与素养', en: 'Middle School · Core Literacy' },
     age: { zh: '11–14 岁（初中阶段）', en: 'Ages 11–14 (Middle School)' },
     title: { zh: '用视频和游戏理解 AI 原理', en: 'Learn how AI works through videos and games' },
     goal: {
@@ -2015,7 +2035,7 @@ export const ROADMAP_STAGES: RoadmapStage[] = [
     },
   },
   {
-    stage: { zh: '第三阶段 · 进阶与实战', en: 'Stage 3 · Apply & Code' },
+    stage: { zh: '高中 · 进阶与实战', en: 'High School · Apply & Code' },
     age: { zh: '15–18 岁（高中阶段）', en: 'Ages 15–18 (High School)' },
     title: { zh: '从零代码作品走到 Python 实战', en: 'Go from no-code projects to Python' },
     goal: {

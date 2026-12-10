@@ -64,7 +64,7 @@ export function HeroBento({ lang }: HeroBentoProps) {
 
           <div className="hero-wide-content">
             <div className="mozi-chip mozi-chip--butter">
-              {lang === 'en' ? 'Free AI learning · Ages 5–18' : '小学至高中 · 官方免费课程'}
+              {lang === 'en' ? 'Free AI learning · Ages 3–18' : '启蒙到高中 · 免费课程'}
             </div>
 
             <h1 className="mozi-h1">
@@ -75,7 +75,7 @@ export function HeroBento({ lang }: HeroBentoProps) {
                 </>
               ) : (
                 <>
-                  <span>青少年免费 AI 课程</span>
+                  <span>儿童和青少年免费 AI 课</span>
                   <span className="grad-text">看视频、玩游戏、动手学</span>
                 </>
               )}

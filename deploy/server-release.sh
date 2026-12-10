@@ -1,5 +1,5 @@
 #!/bin/bash
-# 在 wonderelian.com 共用服务器上发布 moziai.wonderelian.com（青少年 AI 课程导航）。
+# 在 wonderelian.com 共用服务器上发布 moziai.wonderelian.com（儿童与青少年 AI 课程导航）。
 # 由阿里云控制台命令助手运行：server-release.sh <包的网址> <包的 sha256> <版本名>
 # 线上目录是 /srv/wonderelian/moziai.wonderelian.com；旧版备份成 .moziai-before-<版本名>，核对不过自动换回。
 set -euo pipefail

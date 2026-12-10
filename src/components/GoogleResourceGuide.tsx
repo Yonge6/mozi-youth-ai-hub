@@ -28,7 +28,7 @@ export function GoogleResourceGuide() {
       <header className="resource-guide-header">
         <div className="container">
           <a href="../"><MoziLogo size={29} idPrefix="guide-logo" />墨子AI造物</a>
-          <a href="../#catalog">青少年 AI 课程库</a>
+          <a href="../#catalog">儿童与青少年 AI 课程库</a>
         </div>
       </header>
       <main className="container resource-guide">

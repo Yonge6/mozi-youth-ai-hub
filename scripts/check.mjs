@@ -46,6 +46,11 @@ for (const file of files) {
       problems.push(`index.html 的导航里没有主站 ${page} 的入口\n    → 栏目在 src/data/site-nav.ts，要和主站 src/partials/nav.html 一致。`);
   }
   if (!/<a[^>]*href="https:\/\/beian\.miit\.gov\.cn\/?"[^>]*>\s*京ICP备19022034号-4\s*<\/a>/.test(home)) problems.push('index.html 页脚没有备案号\n    → 页脚要有“京ICP备19022034号-4”，链接到 beian.miit.gov.cn。');
+  // 网站覆盖启蒙（3–6 岁）到高中，站名不能只写“青少年”
+  const title = (home.match(/<title>([^<]*)<\/title>/) || ['', ''])[1];
+  if (!title.includes('儿童')) problems.push(`index.html 的标题“${title}”只写了青少年\n    → 本站覆盖启蒙到高中，标题写“儿童和青少年”。`);
+  if (/全球青少年 AI|Global Youth AI/.test(home)) problems.push('index.html 里还有“全球青少年 AI / Global Youth AI”的站名\n    → 改成“全球儿童与青少年 AI 课程导航 / Global Kids & Teens AI Hub”（在 src/data/i18n.ts）。');
+  if (!/启蒙 \(3–6岁\)/.test(home)) problems.push('index.html 的学段选项里没有“启蒙 (3–6岁)”\n    → 学段在 src/data/courses.ts 的 AGE_GROUP_OPTIONS 和 CourseMatcher 的 AGE_OPTIONS。');
   for (const m of home.matchAll(/href="#([\w-]+)"/g)) {
     if (m[1] !== 'top' && !new RegExp(`\\sid="${m[1]}"`).test(home)) problems.push(`index.html 的页内链接 #${m[1]} 没有对应位置\n    → 改链接，或给版块加上这个 id。`);
   }

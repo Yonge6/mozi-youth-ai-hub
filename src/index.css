@@ -1848,7 +1848,7 @@ input {
    ============================================================================ */
 .roadmap-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 16px;
 }
 
@@ -1860,6 +1860,7 @@ input {
   gap: 10px;
 }
 
+.roadmap-card--coral { background: var(--coral-soft); }
 .roadmap-card--amber { background: var(--butter-soft); }
 .roadmap-card--blue { background: var(--kid-soft); }
 .roadmap-card--green { background: var(--parent-soft); }
@@ -4262,7 +4263,7 @@ input {
   }
 
   .matcher-pills--age {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 
   .matcher-role-btn,
