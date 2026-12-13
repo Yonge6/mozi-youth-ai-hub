@@ -1,5 +1,5 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
-import { GUIDE_PATH, SITE_URL, renderGuide, renderHome } from '../.prerender/prerender.js';
+import { GUIDE_PATH, SITE_URL, renderGuide, renderHome, resourceCounts } from '../.prerender/prerender.js';
 
 const output = new URL('../dist/', import.meta.url);
 const homepage = new URL('index.html', output);
@@ -17,6 +17,7 @@ const guideUrl = SITE_URL + GUIDE_PATH;
 await mkdir(guide, { recursive: true });
 
 await Promise.all([
+  writeFile(new URL('resource-counts.json', output), JSON.stringify(resourceCounts) + '\n'),
   writeFile(homepage, template.replace(root, () => `<div id="root">${content}</div>`).replace('</head>', () => `  ${schema}\n  </head>`)),
   writeFile(new URL('index.html', guide), renderGuide('../' + stylesheet)),
   writeFile(new URL('robots.txt', output), `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}sitemap.xml\n`),

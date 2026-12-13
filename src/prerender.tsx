@@ -1,7 +1,16 @@
 import { renderToStaticMarkup, renderToString } from 'react-dom/server';
 import App from './App';
 import { GoogleResourceGuide } from './components/GoogleResourceGuide';
+import { COURSES } from './data/courses';
 import { GOOGLE_GAMES, GOOGLE_VIDEOS } from './data/google-media';
+
+// WonderElian reads the full catalog totals, independent of pagination and filters.
+export const resourceCounts = {
+  version: 1,
+  games: GOOGLE_GAMES.length,
+  videos: GOOGLE_VIDEOS.length,
+  courses: COURSES.length,
+};
 
 export const SITE_URL = 'https://moziai.wonderelian.com/';
 export const GUIDE_PATH = 'google-ai/';

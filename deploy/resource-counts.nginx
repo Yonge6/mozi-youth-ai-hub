@@ -1,0 +1,8 @@
+# Inside the moziai.wonderelian.com HTTPS server, alongside location /.
+location = /resource-counts.json {
+    default_type application/json;
+    add_header Access-Control-Allow-Origin "https://wonderelian.com" always;
+    add_header Cache-Control "no-store" always;
+    add_header X-Content-Type-Options nosniff always;
+    try_files $uri =404;
+}

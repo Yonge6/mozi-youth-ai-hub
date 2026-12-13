@@ -19,7 +19,7 @@ rm -f "$NEW/manifest.sha256"; chmod -R a+rX "$NEW"
 echo "新版本 $(find "$NEW" -type f | wc -l) 个文件，全部核对通过"
 mv "$LIVE" "$OLD" && mv "$NEW" "$LIVE"
 check() { curl -fsS -m 15 --resolve moziai.wonderelian.com:443:127.0.0.1 "https://moziai.wonderelian.com/$1" -o "$TMP/r" && cmp -s "$TMP/r" "$LIVE/$1"; }
-if check index.html && check llms.txt; then
+if check index.html && check llms.txt && check resource-counts.json; then
   echo "PREV=$OLD"; echo "已切到新版本 $NAME"; echo WONDER_DEPLOY_OK
 else
   rm -rf "$LIVE"; mv "$OLD" "$LIVE"; echo "按访客方式核对不通过，已换回上一版"; exit 1
