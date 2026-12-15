@@ -211,9 +211,13 @@ export default function App() {
     // ?lang= 只用一次：读完就从地址里拿掉，之后以访客自己切换的为准
     try {
       const url = new URL(window.location.href);
-      if (url.searchParams.has('lang') || url.searchParams.has('night')) {
+      // 主站的课程卡带着 ?course=<课程 id> 过来：直接打开这门课的详情
+      const fromCourse = COURSES.find((c) => c.id === url.searchParams.get('course'));
+      if (fromCourse) setSelectedCourse(fromCourse);
+      if (url.searchParams.has('lang') || url.searchParams.has('night') || url.searchParams.has('course')) {
         url.searchParams.delete('lang');
         url.searchParams.delete('night');
+        url.searchParams.delete('course');
         window.history.replaceState(null, '', url.pathname + url.search + url.hash);
       }
     } catch {
