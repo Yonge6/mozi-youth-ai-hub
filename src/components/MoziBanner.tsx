@@ -2,7 +2,7 @@ import { ArrowUpRight, Sparkles } from 'lucide-react';
 import type { LangMode } from '../data/i18n';
 import { MoziContact } from './MoziContact';
 import { MoziLogo } from './MoziLogo';
-import { mainSiteUrl } from '../data/site-nav';
+import { SITE_CTA, mainSiteUrl } from '../data/site-nav';
 
 interface MoziBannerProps {
   lang: LangMode;
@@ -23,21 +23,21 @@ export function MoziBanner({ lang }: MoziBannerProps) {
               <Sparkles size={13} />
               <span>
                 {lang === 'en'
-                  ? 'From online practice to real projects'
-                  : '学完免费课，来线下做真作品'}
+                  ? 'Bring AI home'
+                  : '学完 AI 课，回到家里用起来'}
               </span>
             </div>
 
             <h2 className="mozi-promo-title">
               {lang === 'en' ? (
                 <>
-                  Ready to Build Real AI Projects?
+                  Homework and parenting, with a little help from AI
                   <br />
-                  Explore <span className="grad-text">Mozi AI Maker</span>
+                  Meet <span className="grad-text">Mozi AI Maker</span>
                 </>
               ) : (
                 <>
-                  想用 AI 做出真作品？
+                  陪作业、带孩子，让 AI 帮一把
                   <br />
                   欢迎了解 <span className="grad-text">墨子AI造物</span>
                 </>
@@ -46,22 +46,19 @@ export function MoziBanner({ lang }: MoziBannerProps) {
 
             <p className="mozi-promo-desc">
               {lang === 'en'
-                ? 'An in-person AI Maker Day: in one day, kids make six AI projects of their own and collect them in a portfolio page. Parents join a closed-door session the same day, then come back to see the kids present.'
-                : '线下 AI 创作一日营：孩子一天用 AI 做出六件自己的作品，装进自己的作品集网页。家长同一天参加闭门会，下午回到教室看孩子上台展示。'}
+                ? 'Two ways in. The family learning plan helps with homework from Grade 3: explain less, and let your child think one step further. The AI parent community is for parents from pregnancy through age 18, sharing how to use AI in everyday family life.'
+                : '两个入口：AI 家庭学习计划，陪三年级起的孩子写作业，少讲一遍，让孩子多想一步；AI 育儿交流群，孕期到孩子 18 岁的家长都能来，一起聊怎么用 AI 带孩子。'}
             </p>
 
             <div className="mozi-promo-chips">
               <span className="ghost-chip">
-                {lang === 'en' ? 'Grade 3 and up' : '小学三年级以上'}
+                {lang === 'en' ? 'Learning · Grade 3 and up' : '家庭学习 · 三年级起'}
               </span>
               <span className="ghost-chip">
-                {lang === 'en' ? 'Closed-door session for parents' : '家长同天参加闭门会'}
+                {lang === 'en' ? 'Community · pregnancy to 18' : '育儿群 · 孕期到 18 岁'}
               </span>
               <span className="ghost-chip">
-                {lang === 'en' ? 'Six projects in one day' : '一天六件作品'}
-              </span>
-              <span className="ghost-chip">
-                {lang === 'en' ? 'Touring China · first stop Shenzhen' : '全国巡回 · 首站深圳'}
+                {lang === 'en' ? 'Yixiu · emotions and growth' : '一休 · 情绪与成长'}
               </span>
             </div>
           </div>
@@ -78,39 +75,32 @@ export function MoziBanner({ lang }: MoziBannerProps) {
                   </div>
                   <div className="mozi-promo-sub">
                     {lang === 'en'
-                      ? 'Raising inventors for the AI era'
-                      : '培养 AI 时代的发明家'}
+                      ? 'Use AI to lighten the load and make time to create.'
+                      : '让 AI 为家庭减负，把时间还给创造。'}
                   </div>
                 </div>
               </div>
 
-              <div className="mozi-promo-metrics">
-                <div>
-                  <strong>6</strong>
-                  <span>{lang === 'en' ? 'Projects a day' : '件作品 / 天'}</span>
-                </div>
-                <div>
-                  <strong>1:4</strong>
-                  <span>{lang === 'en' ? 'Mentor Ratio' : '导师配比'}</span>
-                </div>
-                <div>
-                  <strong>≤12</strong>
-                  <span>{lang === 'en' ? 'Class Size' : '人小班'}</span>
-                </div>
-              </div>
-
               <a
-                href={mainSiteUrl('day.html', lang)}
+                href={mainSiteUrl('study.html', lang)}
                 className="mozi-btn mozi-btn--dark mozi-promo-btn"
               >
                 <span>
-                  {lang === 'en' ? 'See Maker Day' : '看看一日体验'}
+                  {lang === 'en' ? 'See the family learning plan' : '看看家庭学习计划'}
                 </span>
                 <ArrowUpRight size={17} />
               </a>
 
+              <a
+                href={mainSiteUrl(SITE_CTA.path, lang)}
+                className="mozi-btn mozi-promo-btn"
+              >
+                <span>{lang === 'en' ? 'Join the parent group' : '申请进育儿群'}</span>
+                <ArrowUpRight size={17} />
+              </a>
+
               <a className="mozi-promo-contact" href="#contact">
-                {lang === 'en' ? 'Contact & bookings' : '咨询与预约'}
+                {lang === 'en' ? 'Add Elian on WeChat' : '加永歌微信聊聊'}
               </a>
             </div>
           </div>

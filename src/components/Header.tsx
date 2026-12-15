@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
-import { Bookmark, Lock, Menu, X } from 'lucide-react';
+import { Bookmark, Menu, X } from 'lucide-react';
 import type { LangMode } from '../data/i18n';
 import { MoziLogo } from './MoziLogo';
 import { LampCord } from './LampCord';
-import { MAIN_SITE, SITE_NAV, mainSiteUrl } from '../data/site-nav';
+import { MAIN_SITE, SITE_CTA, SITE_NAV, mainSiteUrl } from '../data/site-nav';
 
 interface HeaderProps {
   lang: LangMode;
@@ -59,7 +59,7 @@ export function Header({
           <div className="brand-text">
             <span className="brand-title">{lang === 'en' ? 'Mozi AI Maker' : '墨子AI造物'}</span>
             <span className="brand-sub">
-              {lang === 'en' ? 'Raising inventors for the AI era' : '培养AI时代的发明家'}
+              {lang === 'en' ? 'Use AI to lighten the load' : '让 AI 为家庭减负'}
             </span>
           </div>
         </a>
@@ -76,8 +76,7 @@ export function Header({
                 {link[lang]}
               </a>
             ) : (
-              <a key={link.key} href={mainSiteUrl(link.path, lang)} className={link.key === 'partner' ? 'lock' : undefined}>
-                {link.key === 'partner' && <Lock size={13} aria-hidden="true" />}
+              <a key={link.key} href={mainSiteUrl(link.path, lang)}>
                 {link[lang]}
               </a>
             )
@@ -112,8 +111,8 @@ export function Header({
             )}
           </button>
 
-          <a className="mozi-cta-pill" href={mainSiteUrl('#book', lang)}>
-            {lang === 'en' ? 'Book a visit' : '预约体验'}
+          <a className="mozi-cta-pill" href={mainSiteUrl(SITE_CTA.path, lang)}>
+            {SITE_CTA[lang]}
           </a>
 
           <button

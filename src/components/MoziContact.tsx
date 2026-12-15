@@ -45,8 +45,8 @@ export function MoziContact({ lang }: { lang: LangMode }) {
         <h2 id="mozi-contact-title">{isEnglish ? 'Contact Mozi AI Maker' : '联系墨子AI造物'}</h2>
         <p className="mozi-contact-intro">
           {isEnglish
-            ? 'Ask Elian Yong about in-person classes, student projects or upcoming sessions.'
-            : '想了解线下课程、孩子的作品辅导或开课安排，可以加微信联系 Elian 永歌。'}
+            ? 'Add Elian Yong on WeChat. Add the note “学习” for the family learning plan, or “进群” to join the parent group.'
+            : '加 Elian 永歌的微信：想参加家庭学习计划备注“学习”，想进育儿群备注“进群”。'}
         </p>
 
         <div className="mozi-wechat">
@@ -91,8 +91,8 @@ export function MoziContact({ lang }: { lang: LangMode }) {
 
         <p className="mozi-contact-location">
           {isEnglish
-            ? 'Maker Day tours major cities across China, starting in Shenzhen. Register on WeChat, and once enough families in your city sign up, we schedule a session there.'
-            : '一日体验在全国重点城市巡回，首站深圳。其他城市可先在微信上登记，同城家庭够一场就排期。'}
+            ? 'Family workshops, based in Wuhan, are being planned. You can register your interest on WeChat.'
+            : '亲子活动以武汉为基地，正在筹备中，可以先在微信上登记。'}
         </p>
       </div>
 

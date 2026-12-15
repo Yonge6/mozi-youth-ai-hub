@@ -36,7 +36,7 @@ import { BilingualVideoPlayer } from './components/BilingualVideoPlayer';
 import { LearningPlanDrawer } from './components/LearningPlanDrawer';
 import { MoziBanner } from './components/MoziBanner';
 import { BilingualText } from './components/BilingualText';
-import { MAIN_SITE, PAGE_SECTIONS, mainSiteUrl } from './data/site-nav';
+import { MAIN_SITE, PAGE_SECTIONS, SITE_FOOTER, mainSiteUrl } from './data/site-nav';
 
 /** Start the catalog with Google's games and hands-on courses. */
 const FEATURED_ORDER = [
@@ -840,24 +840,24 @@ export default function App() {
                 <BilingualText text={SITE_STRINGS.footer.note} lang={lang} />
               </p>
             </div>
-            <div>
-              <h4>{lang === 'en' ? 'Programmes' : '课程'}</h4>
-              <ul>
-                <li><a href={mainSiteUrl('day.html', lang)}>{lang === 'en' ? 'Maker Day' : '一日体验'}</a></li>
-                <li><a href={mainSiteUrl('courses.html', lang)}>{lang === 'en' ? 'Programmes' : '课程体系'}</a></li>
-                <li><a href={mainSiteUrl('contests.html', lang)}>{lang === 'en' ? 'Contest calendar' : '比赛日历'}</a></li>
-                <li><a href="#top">{lang === 'en' ? 'Free AI courses' : '免费 AI 课'}</a></li>
-              </ul>
-            </div>
-            <div>
-              <h4>{lang === 'en' ? 'About' : '了解我们'}</h4>
-              <ul>
-                <li><a href={mainSiteUrl('parents.html', lang)}>{lang === 'en' ? 'For parents' : '家长须知'}</a></li>
-                <li><a href={mainSiteUrl('parents.html#faq', lang)}>{lang === 'en' ? 'FAQ' : '常见问题'}</a></li>
-                <li><a href={mainSiteUrl('about.html', lang)}>{lang === 'en' ? 'Our story' : '品牌故事'}</a></li>
-                <li><a href="#contact">{lang === 'en' ? 'Contact' : '微信联系'}</a></li>
-              </ul>
-            </div>
+            {SITE_FOOTER.map((col) => (
+              <div key={col.zh}>
+                <h4>{col[lang]}</h4>
+                <ul>
+                  {col.links.map((l) => (
+                    <li key={l.zh}>
+                      {l.path === null ? (
+                        <a href="#top">{l[lang]}</a>
+                      ) : l.path.startsWith('https://') ? (
+                        <a href={l.path} rel="noopener">{l[lang]}</a>
+                      ) : (
+                        <a href={mainSiteUrl(l.path, lang)}>{l[lang]}</a>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
           <div className="footer-meta">
             <span>© 2026 WonderElian</span>
