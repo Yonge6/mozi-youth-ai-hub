@@ -44,11 +44,18 @@ for (const file of files) {
   // 栏目和右上按钮照主站 src/partials/nav.html：主站源码在本机就逐项、按顺序对照，不在就用最后一次对齐时的清单
   const mainNavFile = new URL('../../site/src/partials/nav.html', import.meta.url);
   const mainNav = existsSync(mainNavFile) ? readFileSync(mainNavFile, 'utf8') : '';
-  const mainLinks = mainNav ? [...(mainNav.match(/<nav[\s\S]*?<\/nav>/) || [''])[0].matchAll(/href="([^"]+)"/g)].map((m) => m[1]) : ['study.html', 'online.html', 'wellbeing.html', 'parents.html', 'about.html'];
+  // 线上构建（GitHub Pages）只有本仓库、读不到主站源码，用这份备用清单。审查拦截过：主站加了栏目、这里没跟上，线上构建失败。
+  // 所以本机有主站源码时，备用清单也必须和主站一致，过期了先在本机拦住。
+  const FALLBACK_LINKS = ['study.html', 'boost.html', 'online.html', 'wellbeing.html', 'parents.html', 'about.html'];
+  const mainLinks = mainNav ? [...(mainNav.match(/<nav[\s\S]*?<\/nav>/) || [''])[0].matchAll(/href="([^"]+)"/g)].map((m) => m[1]) : FALLBACK_LINKS;
+  if (mainNav && FALLBACK_LINKS.join(' ') !== mainLinks.join(' '))
+    problems.push(`scripts/check.mjs 的备用导航清单过期了，线上构建读不到主站源码时会失败\n    主站：${mainLinks.join(' ')}\n    清单：${FALLBACK_LINKS.join(' ')}\n    → 把 FALLBACK_LINKS 改成和主站一样。`);
   // 按钮按 class 找、再单独读 href，不依赖属性先后
   const ctaTag = mainNav ? [...mainNav.replace(/<nav[\s\S]*?<\/nav>/, '').matchAll(/<a\b[^>]*>/g)].map((m) => m[0]).find((a) => /\bclass="[^"]*\bbtn\b[^"]*"/.test(a)) : '';
-  const mainCta = mainNav ? ((ctaTag || '').match(/\bhref="([^"]+)"/) || ['', ''])[1] : 'online.html#book';
+  const FALLBACK_CTA = 'online.html#book';
+  const mainCta = mainNav ? ((ctaTag || '').match(/\bhref="([^"]+)"/) || ['', ''])[1] : FALLBACK_CTA;
   if (mainNav && !mainCta) problems.push('主站 site/src/partials/nav.html 里找不到右上角按钮（class 含 btn 的链接）\n    → 先看主站页头是不是改了写法，再改这里的读取方式。');
+  else if (mainNav && mainCta !== FALLBACK_CTA) problems.push(`scripts/check.mjs 的备用按钮地址过期了（主站是 ${mainCta}，这里是 ${FALLBACK_CTA}），线上构建会失败\n    → 把 FALLBACK_CTA 改成和主站一样。`);
   const hubLinks = [...nav.matchAll(/href="https:\/\/mozi\.wonderelian\.com\/([^"?#]*)(?:\?lang=(?:zh|en))?(#[^"]*)?"/g)].map((m) => m[1] + (m[2] || ''));
   if (hubLinks.join(' ') !== mainLinks.join(' '))
     problems.push(`index.html 的导航栏目和主站不一致\n    主站：${mainLinks.join(' ')}\n    本站：${hubLinks.join(' ')}\n    → 改 src/data/site-nav.ts 的 SITE_NAV，顺序也要一样。`);

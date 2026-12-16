@@ -5,6 +5,7 @@ export const MAIN_SITE = 'https://mozi.wonderelian.com/';
 // 英文照主站 src/assets/i18n-en.js 的译法
 export const SITE_NAV = [
   { key: 'study', path: 'study.html', zh: '家庭学习', en: 'Learning' },
+  { key: 'boost', path: 'boost.html', zh: '学科提效', en: 'Study boost' },
   { key: 'online', path: 'online.html', zh: '育儿群', en: 'Community' },
   { key: 'wellbeing', path: 'wellbeing.html', zh: '一休专栏', en: 'Wellbeing' },
   { key: 'parents', path: 'parents.html', zh: '家长须知', en: 'Parent guide' },
@@ -19,6 +20,7 @@ export const SITE_CTA = { path: 'online.html#book', zh: '申请进群', en: 'Joi
 export const SITE_FOOTER = [
   { zh: '和我们一起', en: 'Get involved', links: [
     { path: 'study.html', zh: 'AI 家庭学习计划', en: 'Family learning plan' },
+    { path: 'boost.html', zh: 'AI 学科提效', en: 'Study boost' },
     { path: 'online.html', zh: 'AI 育儿交流群', en: 'AI parent community' },
     { path: 'day.html', zh: '亲子活动', en: 'Family workshops' },
     { path: 'club.html', zh: '家庭创造者俱乐部', en: 'Family Creators Club' },
